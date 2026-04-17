@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.3.24",
-    "lastTouchedAt": "2026-04-10T12:20:20.320Z"
+    "lastTouchedAt": "2026-04-17T08:53:50.371Z"
   },
   "wizard": {
     "lastRunAt": "2026-03-30T14:54:56.160Z",
@@ -61,6 +61,7 @@
           {
             "id": "miaoda-model-auto",
             "name": "妙搭",
+            "api": "openai-completions",
             "reasoning": false,
             "input": [
               "text"
@@ -77,6 +78,7 @@
           {
             "id": "miaoda-auto-multimodal",
             "name": "妙搭多模态",
+            "api": "openai-completions",
             "reasoning": false,
             "input": [
               "text",
@@ -94,6 +96,125 @@
           {
             "id": "miaoda-model-flash",
             "name": "妙搭 Flash",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          },
+          {
+            "id": "glm-5",
+            "name": "GLM-5.1",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 30000
+          },
+          {
+            "id": "qwen-3.6-plus",
+            "name": "Qwen 3.6",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 16000
+          },
+          {
+            "id": "minimax-m2.7",
+            "name": "MiniMax M2.7",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 16000
+          },
+          {
+            "id": "doubao-seed-2.0-pro",
+            "name": "豆包 Seed 2.0 Pro",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 16000
+          }
+        ]
+      },
+      "GPT": {
+        "baseUrl": "https://beecode.cc/v1",
+        "apiKey": "sk-9ced69486588a6358cfd20c42bcb2ebd5233eb2faffe4bffab8775559265e45c",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "gpt-5.4",
+            "name": "gpt-5.4",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          }
+        ]
+      },
+      "gemini": {
+        "baseUrl": "https://yunwu.ai/v1",
+        "apiKey": "sk-NByVN44IV3DBSDSG2zrMmONTcCOuk3EdtylInNp8ykW0l2Bc",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "gemini-3.1-flash-lite-preview",
+            "name": "gemini-3.1-flash-lite-preview",
+            "api": "openai-completions",
             "reasoning": false,
             "input": [
               "text"
@@ -114,9 +235,12 @@
   "agents": {
     "defaults": {
       "model": {
-        "primary": "miaoda/miaoda-model-auto"
+        "primary": "GPT/gpt-5.4"
       },
-      "imageModel": "miaoda/miaoda-auto-multimodal",
+      "imageModel": {
+        "primary": "miaoda/miaoda-auto-multimodal",
+        "fallbacks": []
+      },
       "imageGenerationModel": {
         "primary": "miaoda/miaoda-image-gen"
       },
@@ -129,6 +253,24 @@
         },
         "miaoda/miaoda-model-flash": {
           "alias": "Miaoda Flash"
+        },
+        "miaoda/glm-5": {
+          "alias": "GLM-5.1"
+        },
+        "miaoda/qwen-3.6-plus": {
+          "alias": "Qwen 3.6"
+        },
+        "miaoda/minimax-m2.7": {
+          "alias": "MiniMax M2.7"
+        },
+        "miaoda/doubao-seed-2.0-pro": {
+          "alias": "豆包 Seed 2.0 Pro"
+        },
+        "GPT/gpt-5.4": {
+          "alias": "gpt-5.4"
+        },
+        "gemini/gemini-3.1-flash-lite-preview": {
+          "alias": "gemini-3.1-flash-lite-preview"
         }
       },
       "workspace": "/home/gem/workspace/agent/workspace",
@@ -157,7 +299,42 @@
       "subagents": {
         "maxConcurrent": 8
       }
-    }
+    },
+    "list": [
+      {
+        "id": "main",
+        "subagents": {
+          "allowAgents": [
+            "*"
+          ]
+        },
+        "default": true
+      },
+      {
+        "id": "workflow-optimizer",
+        "name": "workflow-optimizer",
+        "workspace": "/home/gem/workspace/agent/workspace-workflow-optimizer",
+        "agentDir": "/home/gem/workspace/agent/agents/workflow-optimizer/agent",
+        "tools": {
+          "deny": [
+            "feishu_bitable_app",
+            "feishu_bitable_app_table",
+            "feishu_bitable_app_table_field",
+            "feishu_bitable_app_table_record",
+            "feishu_bitable_app_table_view",
+            "feishu_calendar_calendar",
+            "feishu_calendar_event",
+            "feishu_calendar_event_attendee",
+            "feishu_calendar_freebusy",
+            "feishu_sheet",
+            "feishu_task_comment",
+            "feishu_task_subtask",
+            "feishu_task_task",
+            "feishu_task_tasklist"
+          ]
+        }
+      }
+    ]
   },
   "tools": {
     "profile": "full",
@@ -198,22 +375,7 @@
       "feishu_wiki_space",
       "feishu_wiki_space_node"
     ],
-    "deny": [
-      "web_fetch",
-      "tts",
-      "agents_list",
-      "feishu_task_task",
-      "feishu_task_tasklist",
-      "feishu_task_comment",
-      "feishu_task_subtask",
-      "feishu_bitable_app_table_view",
-      "feishu_doc_comments",
-      "feishu_doc_media",
-      "feishu_drive_file",
-      "feishu_wiki_space",
-      "feishu_wiki_space_node",
-      "feishu_sheet"
-    ],
+    "deny": [],
     "web": {
       "search": {
         "provider": "miaoda"
@@ -239,6 +401,16 @@
       "visibility": "all"
     }
   },
+  "bindings": [
+    {
+      "type": "route",
+      "agentId": "workflow-optimizer",
+      "match": {
+        "channel": "feishu",
+        "accountId": "bot-cli_a96b491a7fbbdbd4"
+      }
+    }
+  ],
   "messages": {
     "ackReactionScope": "group-mentions"
   },
@@ -249,7 +421,7 @@
     "ownerDisplay": "raw"
   },
   "session": {
-    "dmScope": "per-channel-peer"
+    "dmScope": "per-account-channel-peer"
   },
   "channels": {
     "feishu": {
@@ -261,7 +433,7 @@
         "id": "/channels_feishu_app_secret"
       },
       "domain": "feishu",
-      "requireMention": true,
+      "requireMention": false,
       "dmPolicy": "allowlist",
       "allowFrom": [
         "ou_09a66f8f740a74d20369671da437aa06"
@@ -280,6 +452,39 @@
       "footer": {
         "elapsed": false,
         "status": false
+      },
+      "accounts": {
+        "bot-cli_a96b491a7fbbdbd4": {
+          "allowFrom": [
+            "ou_6577d4610ef5e0ec1851b237df9dac49"
+          ],
+          "appId": "cli_a96b491a7fbbdbd4",
+          "appSecret": "XDpggH0Rc5uV2HwyNyu1deeOnF71Mt6K",
+          "dmPolicy": "allowlist",
+          "enabled": true,
+          "groupAllowFrom": [
+            "ou_6577d4610ef5e0ec1851b237df9dac49"
+          ],
+          "groupPolicy": "allowlist",
+          "groups": {
+            "*": {
+              "enabled": true
+            }
+          },
+          "requireMention": true,
+          "streaming": true,
+          "uat": true
+        },
+        "default": {
+          "dmPolicy": "allowlist",
+          "allowFrom": [
+            "ou_09a66f8f740a74d20369671da437aa06"
+          ],
+          "groupPolicy": "allowlist",
+          "groupAllowFrom": [
+            "ou_09a66f8f740a74d20369671da437aa06"
+          ]
+        }
       }
     }
   },
@@ -294,6 +499,7 @@
     "bind": "loopback",
     "controlUi": {
       "allowedOrigins": [
+        "http://localhost:8080",
         "https://f4x6dn8llc-app_4jy01jxgqynxr-1862469647761479.aiforce.run",
         "https://miaoda.feishu.cn"
       ],
@@ -420,7 +626,7 @@
         "enabled": false
       },
       "feishu-task": {
-        "enabled": false
+        "enabled": true
       },
       "gh-issues": {
         "enabled": false

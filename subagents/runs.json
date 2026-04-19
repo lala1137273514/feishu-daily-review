@@ -1,0 +1,175 @@
+{
+  "version": 2,
+  "runs": {
+    "a993919f-6678-4695-a3ff-872c3d68156e": {
+      "runId": "a993919f-6678-4695-a3ff-872c3d68156e",
+      "childSessionKey": "agent:main:subagent:39cb87a3-65c0-496e-b016-411d137fe2d5",
+      "controllerSessionKey": "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "requesterSessionKey": "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "requesterOrigin": {
+        "channel": "feishu",
+        "to": "user:ou_09a66f8f740a74d20369671da437aa06",
+        "accountId": "default"
+      },
+      "requesterDisplayKey": "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "task": "你是 wiki 执行 agent。请按 team/wiki-exec-plan.md 中的计划执行以下操作：\n\n1. 先读取 team/wiki-exec-plan.md 了解完整计划\n2. 逐个按计划中的页面，串行创建飞书云文档（feishu_create_doc），每个文档的：\n   - title = 页面标题\n   - markdown = 对应的 Markdown 内容\n   - folder_token = 计划中指定的 folder_token\n3. 串行执行，一个成功后再下一个，遇到限频等几秒重试\n4. folder locked 时跳过并记录，最后补写\n5. 所有文档创建完成后，更新导航：\n   - feishu_update_doc(mode=overwrite, doc_id=LHL4d4mX4oGGjQxpksLcKGK8nue) 更新 Wiki Index（用计划中的\"导航更新指令\"部分）\n   - feishu_update_doc(mode=append, doc_id=QeBHdsMS4oWhiGxiDEPck9bxn7f) 追加 Wiki Log\n6. 执行完成后，报告：创建了哪些页（带链接）、导航是否更新成功、有无失败需补写\n\n关键规则：\n- 严禁并发调用 feishu_create_doc\n- 不要修改计划内容，只按计划执行",
+      "cleanup": "keep",
+      "expectsCompletionMessage": true,
+      "spawnMode": "run",
+      "model": "gongs/glm-5.1",
+      "workspaceDir": "/home/gem/workspace/agent/workspace",
+      "runTimeoutSeconds": 0,
+      "createdAt": 1776524905981,
+      "startedAt": 1776524906396,
+      "sessionStartedAt": 1776524905981,
+      "accumulatedRuntimeMs": 0,
+      "cleanupHandled": true,
+      "retainAttachmentsOnKeep": false,
+      "endedAt": 1776524908735,
+      "outcome": {
+        "status": "ok"
+      },
+      "endedReason": "subagent-complete",
+      "frozenResultText": null,
+      "frozenResultCapturedAt": 1776524910399,
+      "endedHookEmittedAt": 1776524989166,
+      "cleanupCompletedAt": 1776524989167
+    },
+    "56f19d8a-38d4-47a2-99de-32cde1ece184": {
+      "runId": "56f19d8a-38d4-47a2-99de-32cde1ece184",
+      "childSessionKey": "agent:main:subagent:5aa27138-d68b-4c86-93a7-5c3b79ffaf75",
+      "controllerSessionKey": "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "requesterSessionKey": "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "requesterOrigin": {
+        "channel": "feishu",
+        "to": "user:ou_09a66f8f740a74d20369671da437aa06",
+        "accountId": "default"
+      },
+      "requesterDisplayKey": "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "task": "你是一个执行agent。请完成以下操作，严格串行执行：\n\n第一步：创建飞书云文档\n- 调用 feishu_create_doc，参数如下：\n  - title: \"Plan-then-Dispatch 测试文档\"\n  - folder_token: \"IYv3fEjeklArIrd1WQ9c3Iymnqe\"\n  - markdown: \"# Plan-then-Dispatch 测试文档\\n\\n这是一份测试文档，用于验证 subagent 调度模式是否正常工作。\\n\\n> ⚠️ 这是测试文档，测试完成后应删除。\\n\\n## 测试流程\\n1. 主agent写出执行计划\\n2. spawn subagent\\n3. subagent 按计划创建飞书文档\\n4. subagent 更新导航\\n5. 返回结果\"\n\n第二步：等第一步成功返回后，更新 Wiki Log\n- 调用 feishu_update_doc，参数如下：\n  - doc_id: \"QeBHdsMS4oWhiGxiDEPck9bxn7f\"\n  - mode: \"append\"\n  - markdown: \"## [2026-04-18] test | Plan-then-Dispatch 测试文档\\n- source: 内部测试\\n- new pages: [[sources/Plan-then-Dispatch 测试文档]]\\n- 备注：这是调度模式测试，完成后应删除\"\n\n第三步：报告结果\n- 创建了哪个文档（带链接）\n- Wiki Log 是否更新成功",
+      "cleanup": "keep",
+      "expectsCompletionMessage": true,
+      "spawnMode": "run",
+      "model": "gongs/glm-5.1",
+      "workspaceDir": "/home/gem/workspace/agent/workspace",
+      "runTimeoutSeconds": 0,
+      "createdAt": 1776524973754,
+      "startedAt": 1776524974344,
+      "sessionStartedAt": 1776524973754,
+      "accumulatedRuntimeMs": 0,
+      "cleanupHandled": true,
+      "retainAttachmentsOnKeep": false,
+      "endedAt": 1776524976435,
+      "outcome": {
+        "status": "ok"
+      },
+      "endedReason": "subagent-complete",
+      "frozenResultText": null,
+      "frozenResultCapturedAt": 1776524978095,
+      "endedHookEmittedAt": 1776525188720,
+      "cleanupCompletedAt": 1776525188721
+    },
+    "468a9af6-b17c-44ed-ab6f-440c08443116": {
+      "runId": "468a9af6-b17c-44ed-ab6f-440c08443116",
+      "childSessionKey": "agent:main:subagent:d994d3e8-478e-47a7-aa0b-da6b6ddf2020",
+      "controllerSessionKey": "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "requesterSessionKey": "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "requesterOrigin": {
+        "channel": "feishu",
+        "to": "user:ou_09a66f8f740a74d20369671da437aa06",
+        "accountId": "default"
+      },
+      "requesterDisplayKey": "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "task": "创建飞书云文档，参数如下：\n- title: \"Plan-then-Dispatch 测试文档\"\n- folder_token: \"IYv3fEjeklArIrd1WQ9c3Iymnqe\"\n- markdown 内容：\n\n# Plan-then-Dispatch 测试文档\n\n这是一份测试文档，用于验证 subagent 调度模式是否正常工作。\n\n> ⚠️ 这是测试文档，测试完成后应删除。\n\n## 测试流程\n1. 主agent写出执行计划\n2. spawn subagent\n3. subagent 按计划创建飞书文档\n4. subagent 更新导航\n5. 返回结果\n\n创建成功后，再更新 Wiki Log：\n- feishu_update_doc(mode=append, doc_id=QeBHdsMS4oWhiGxiDEPck9bxn7f)\n- markdown: \"## [2026-04-18] test | Plan-then-Dispatch 测试文档\\n- source: 内部测试\\n- new pages: [[sources/Plan-then-Dispatch 测试文档]]\\n- 备注：调度模式测试\"\n\n串行执行，严禁并发。完成后报告结果。",
+      "cleanup": "keep",
+      "expectsCompletionMessage": true,
+      "spawnMode": "run",
+      "model": "Miaoda Auto",
+      "workspaceDir": "/home/gem/workspace/agent/workspace",
+      "runTimeoutSeconds": 0,
+      "createdAt": 1776525128556,
+      "startedAt": 1776525129268,
+      "sessionStartedAt": 1776525128556,
+      "accumulatedRuntimeMs": 0,
+      "cleanupHandled": true,
+      "retainAttachmentsOnKeep": false,
+      "endedAt": 1776525129753,
+      "outcome": {
+        "status": "ok"
+      },
+      "endedReason": "subagent-complete",
+      "frozenResultText": null,
+      "frozenResultCapturedAt": 1776525131307,
+      "endedHookEmittedAt": 1776525195296,
+      "cleanupCompletedAt": 1776525195296
+    },
+    "9f316c3c-d2cc-4943-b6e1-4c74160f988c": {
+      "runId": "9f316c3c-d2cc-4943-b6e1-4c74160f988c",
+      "childSessionKey": "agent:main:subagent:27ec6510-0b0c-45e5-b49c-61463386eb73",
+      "controllerSessionKey": "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "requesterSessionKey": "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "requesterOrigin": {
+        "channel": "feishu",
+        "to": "user:ou_09a66f8f740a74d20369671da437aa06",
+        "accountId": "default"
+      },
+      "requesterDisplayKey": "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "task": "创建飞书云文档。调用 feishu_create_doc，参数：\n- title: \"Plan-then-Dispatch 测试文档\"\n- folder_token: \"IYv3fEjeklArIrd1WQ9c3Iymnqe\"\n- markdown: \"# Plan-then-Dispatch 测试文档\\n\\n这是一份测试文档，验证subagent调度模式。\\n\\n> ⚠️ 测试完成后应删除。\\n\\n## 测试流程\\n1. 主agent规划\\n2. subagent执行\\n3. 更新导航\\n4. 报告结果\"\n\n创建成功后，再调用 feishu_update_doc 更新 Wiki Log：\n- mode: \"append\"\n- doc_id: \"QeBHdsMS4oWhiGxiDEPck9bxn7f\"\n- markdown: \"## [2026-04-18] test | Plan-then-Dispatch 测试\\n- source: 内部测试\\n- new pages: [[sources/Plan-then-Dispatch 测试文档]]\\n- 备注：调度模式测试\"\n\n串行执行。完成后报告：创建了哪个文档（带链接）、Wiki Log是否更新成功。",
+      "cleanup": "keep",
+      "expectsCompletionMessage": true,
+      "spawnMode": "run",
+      "model": "Qwen 3.6",
+      "workspaceDir": "/home/gem/workspace/agent/workspace",
+      "runTimeoutSeconds": 0,
+      "createdAt": 1776525180032,
+      "startedAt": 1776525180637,
+      "sessionStartedAt": 1776525180032,
+      "accumulatedRuntimeMs": 0,
+      "cleanupHandled": true,
+      "retainAttachmentsOnKeep": false,
+      "endedAt": 1776525181107,
+      "outcome": {
+        "status": "ok"
+      },
+      "endedReason": "subagent-complete",
+      "frozenResultText": null,
+      "frozenResultCapturedAt": 1776525182807,
+      "endedHookEmittedAt": 1776525226167,
+      "cleanupCompletedAt": 1776525226167
+    },
+    "15a0bc51-d8e7-46a0-888b-7229fb0e0a5b": {
+      "runId": "15a0bc51-d8e7-46a0-888b-7229fb0e0a5b",
+      "childSessionKey": "agent:main:subagent:1d92b639-9d96-4430-806b-498c12f61568",
+      "controllerSessionKey": "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "requesterSessionKey": "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "requesterOrigin": {
+        "channel": "feishu",
+        "to": "user:ou_09a66f8f740a74d20369671da437aa06",
+        "accountId": "default"
+      },
+      "requesterDisplayKey": "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "task": "创建飞书云文档。调用 feishu_create_doc，参数：\n- title: \"Plan-then-Dispatch 测试文档\"\n- folder_token: \"IYv3fEjeklArIrd1WQ9c3Iymnqe\"\n- markdown: \"# Plan-then-Dispatch 测试文档\\n\\n这是一份测试文档，验证subagent调度模式。\\n\\n> ⚠️ 测试完成后应删除。\\n\\n## 测试流程\\n1. 主agent规划\\n2. subagent执行\\n3. 更新导航\\n4. 报告结果\"\n\n创建成功后，再调用 feishu_update_doc 更新 Wiki Log：\n- mode: \"append\"\n- doc_id: \"QeBHdsMS4oWhiGxiDEPck9bxn7f\"\n- markdown: \"## [2026-04-18] test | Plan-then-Dispatch 测试\\n- source: 内部测试\\n- new pages: [[sources/Plan-then-Dispatch 测试文档]]\\n- 备注：调度模式测试\"\n\n串行执行，一个完成再做下一个。完成后报告：创建了哪个文档（带链接）、Wiki Log是否更新成功。",
+      "cleanup": "keep",
+      "expectsCompletionMessage": true,
+      "spawnMode": "run",
+      "model": "kimi-k2.5",
+      "workspaceDir": "/home/gem/workspace/agent/workspace",
+      "runTimeoutSeconds": 0,
+      "createdAt": 1776525358700,
+      "startedAt": 1776525360183,
+      "sessionStartedAt": 1776525358700,
+      "accumulatedRuntimeMs": 0,
+      "cleanupHandled": true,
+      "retainAttachmentsOnKeep": false,
+      "endedAt": 1776525413244,
+      "outcome": {
+        "status": "ok"
+      },
+      "endedReason": "subagent-complete",
+      "frozenResultText": "创建文档需要用户授权。由于当前环境需要用户 OAuth 授权，无法直接完成此任务。\n\n**任务执行结果：**\n\n❌ **创建文档失败**\n- 原因：需要用户授权 (`need_user_authorization`)\n- 尝试的方法：\n  1. 使用 folder_token 创建到指定文件夹 → 失败\n  2. 使用 wiki_node 创建到知识库 → 失败\n\n由于无法创建文档，Wiki Log 更新步骤也未执行。\n\n**建议：**\n主 agent 可能需要：\n1. 引导用户完成飞书 OAuth 授权流程\n2. 或者使用其他方式（如直接 API 调用）创建文档\n\n---\n\n**报告给主 agent：**\n- 任务未能完成，卡在授权环节\n- 需要用户授权后才能创建飞书云文档\n- 建议检查授权状态或引导用户完成授权流程",
+      "frozenResultCapturedAt": 1776525413367,
+      "endedHookEmittedAt": 1776525508892,
+      "cleanupCompletedAt": 1776525508892
+    }
+  }
+}

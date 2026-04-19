@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.3.24",
-    "lastTouchedAt": "2026-04-16T08:21:39.503Z"
+    "lastTouchedAt": "2026-04-17T15:13:58.443Z"
   },
   "wizard": {
     "lastRunAt": "2026-03-30T14:54:56.160Z",
@@ -235,7 +235,7 @@
   "agents": {
     "defaults": {
       "model": {
-        "primary": "gemini/gemini-3.1-flash-lite-preview"
+        "primary": "GPT/gpt-5.4"
       },
       "imageModel": {
         "primary": "miaoda/miaoda-auto-multimodal",
@@ -299,7 +299,42 @@
       "subagents": {
         "maxConcurrent": 8
       }
-    }
+    },
+    "list": [
+      {
+        "id": "main",
+        "default": true,
+        "subagents": {
+          "allowAgents": [
+            "*"
+          ]
+        }
+      },
+      {
+        "id": "workflow-optimizer",
+        "name": "workflow-optimizer",
+        "workspace": "/home/gem/workspace/agent/workspace-workflow-optimizer",
+        "agentDir": "/home/gem/workspace/agent/agents/workflow-optimizer/agent",
+        "tools": {
+          "deny": [
+            "feishu_bitable_app",
+            "feishu_bitable_app_table",
+            "feishu_bitable_app_table_field",
+            "feishu_bitable_app_table_record",
+            "feishu_bitable_app_table_view",
+            "feishu_calendar_calendar",
+            "feishu_calendar_event",
+            "feishu_calendar_event_attendee",
+            "feishu_calendar_freebusy",
+            "feishu_sheet",
+            "feishu_task_comment",
+            "feishu_task_subtask",
+            "feishu_task_task",
+            "feishu_task_tasklist"
+          ]
+        }
+      }
+    ]
   },
   "tools": {
     "profile": "full",
@@ -366,6 +401,16 @@
       "visibility": "all"
     }
   },
+  "bindings": [
+    {
+      "type": "route",
+      "agentId": "workflow-optimizer",
+      "match": {
+        "channel": "feishu",
+        "accountId": "bot-cli_a96b491a7fbbdbd4"
+      }
+    }
+  ],
   "messages": {
     "ackReactionScope": "group-mentions"
   },
@@ -376,7 +421,7 @@
     "ownerDisplay": "raw"
   },
   "session": {
-    "dmScope": "per-channel-peer"
+    "dmScope": "per-account-channel-peer"
   },
   "channels": {
     "feishu": {
@@ -407,6 +452,39 @@
       "footer": {
         "elapsed": false,
         "status": false
+      },
+      "accounts": {
+        "bot-cli_a96b491a7fbbdbd4": {
+          "allowFrom": [
+            "ou_6577d4610ef5e0ec1851b237df9dac49"
+          ],
+          "appId": "cli_a96b491a7fbbdbd4",
+          "appSecret": "XDpggH0Rc5uV2HwyNyu1deeOnF71Mt6K",
+          "dmPolicy": "allowlist",
+          "enabled": true,
+          "groupAllowFrom": [
+            "ou_6577d4610ef5e0ec1851b237df9dac49"
+          ],
+          "groupPolicy": "allowlist",
+          "groups": {
+            "*": {
+              "enabled": true
+            }
+          },
+          "requireMention": true,
+          "streaming": true,
+          "uat": true
+        },
+        "default": {
+          "dmPolicy": "allowlist",
+          "allowFrom": [
+            "ou_09a66f8f740a74d20369671da437aa06"
+          ],
+          "groupPolicy": "allowlist",
+          "groupAllowFrom": [
+            "ou_09a66f8f740a74d20369671da437aa06"
+          ]
+        }
       }
     }
   },
@@ -563,9 +641,10 @@
   },
   "plugins": {
     "allow": [
-      "openclaw-lark",
       "openclaw-extension-miaoda",
-      "openclaw-extension-miaoda-coding"
+      "openclaw-extension-miaoda-coding",
+      "openclaw-lark",
+      "openclaw-mem0-plugin"
     ],
     "entries": {
       "feishu": {
@@ -587,6 +666,9 @@
       },
       "openclaw-extension-miaoda-coding": {
         "enabled": true
+      },
+      "openclaw-mem0-plugin": {
+        "enabled": false
       }
     },
     "installs": {
@@ -607,14 +689,14 @@
         "source": "npm",
         "spec": "@lark-apaas/openclaw-extension-miaoda",
         "installPath": "./extensions/openclaw-extension-miaoda",
-        "version": "1.0.8",
+        "version": "1.0.11",
         "resolvedName": "@lark-apaas/openclaw-extension-miaoda",
-        "resolvedVersion": "1.0.8",
-        "resolvedSpec": "@lark-apaas/openclaw-extension-miaoda@1.0.8",
-        "integrity": "sha512-qPslCVQrDgROr7g4WimrEdKaG7fmPuz8ak4aUwvvGazd6zL+x5NoKeYgy9KIg+asbnW8dXE/BSSuqg0ZiSugVQ==",
-        "shasum": "5bf0b6ef7240972acd734a1274b33760de02ec60",
-        "resolvedAt": "2026-04-10T12:20:15.356Z",
-        "installedAt": "2026-04-10T12:20:15.849Z"
+        "resolvedVersion": "1.0.11",
+        "resolvedSpec": "@lark-apaas/openclaw-extension-miaoda@1.0.11",
+        "integrity": "sha512-GDWfPp3ENhjacZjhXl07oeDG9wjh85AHKjpEWq8Hv/5KAX+LukDG56jWr2ivcJjYflcJw14VEzxNa3FfF3cUyA==",
+        "shasum": "2234923a71b5444d6c72e42adfefdd3dd5d062e2",
+        "resolvedAt": "2026-04-17T15:12:46.432Z",
+        "installedAt": "2026-04-17T15:13:30.696Z"
       },
       "openclaw-extension-miaoda-coding": {
         "source": "npm",
@@ -628,6 +710,19 @@
         "shasum": "058eadf5bc71ae87f79b5096b9d96f4afb89a9db",
         "resolvedAt": "2026-04-09T11:33:36.208Z",
         "installedAt": "2026-04-09T11:33:37.171Z"
+      },
+      "openclaw-mem0-plugin": {
+        "source": "npm",
+        "spec": "@shareclz/openclaw-mem0-plugin",
+        "installPath": "/home/gem/workspace/agent/extensions/openclaw-mem0-plugin",
+        "version": "1.1.3",
+        "resolvedName": "@shareclz/openclaw-mem0-plugin",
+        "resolvedVersion": "1.1.3",
+        "resolvedSpec": "@shareclz/openclaw-mem0-plugin@1.1.3",
+        "integrity": "sha512-olfrHsKhHN5LZkgBIktODxd8xNjxneP/EbbxtEWDfdZ/367iTO+af/motEksyeoojgbiHjf0Yy5umQWBeasxXA==",
+        "shasum": "a7c4481a7f1194a83758a1aaf1423084adbfb808",
+        "resolvedAt": "2026-04-17T15:12:06.250Z",
+        "installedAt": "2026-04-17T15:12:20.672Z"
       }
     }
   }

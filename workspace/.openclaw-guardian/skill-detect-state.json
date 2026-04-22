@@ -3,90 +3,90 @@
     "skill_name": "feishu-wiki-maintainer",
     "skill_hash": "77a0846d5778662077fdcddc012226652995a735b33536eb3e4cb314c057228d",
     "is_detected": true,
-    "last_detect_ts": 1776813670833
+    "last_detect_ts": 1776900480581
   },
   "superpowers": {
     "skill_name": "superpowers",
     "skill_hash": "469f74e9ec9ea0a0f2ce3610b6957223db55e0b185193bfd8cd7baa06229e3de",
     "is_detected": true,
-    "last_detect_ts": 1776813671304
+    "last_detect_ts": 1776900480701
   },
   "orchestrator-v4": {
     "skill_name": "orchestrator-v4",
     "skill_hash": "5fd73be5493d3e78f80222c9617b35fc5cbe902622ffd6b64625b98327d5c45b",
     "is_detected": true,
-    "last_detect_ts": 1776813671428
+    "last_detect_ts": 1776900480796
   },
   "plan-mode": {
     "skill_name": "plan",
     "skill_hash": "18870d7adf2e4b53c86cd58f0eb0dfcf3285eade9704eabc00e805a839bf968e",
     "is_detected": true,
-    "last_detect_ts": 1776813671561
+    "last_detect_ts": 1776900480894
   },
   "workflowhub": {
     "skill_name": "work-style-memory",
     "skill_hash": "87ce936c86828643c4ea968b7773577cadc88bb5b7a0cffd291dde9ed41386f6",
     "is_detected": true,
-    "last_detect_ts": 1776813671694
+    "last_detect_ts": 1776900481026
   },
   "miaoda-doc-parse": {
     "skill_name": "miaoda-doc-parse",
     "skill_hash": "7231819ac3d12a7973b39fb1eae7720b6bf2e0eeffce7fe1ae9ee896b194a9ac",
     "is_detected": true,
-    "last_detect_ts": 1776813671853
+    "last_detect_ts": 1776900481129
   },
   "miaoda-image-understanding": {
     "skill_name": "miaoda-image-understanding",
     "skill_hash": "d3833100a0d781ba8b40db40ce0eb4f81678269a40bee0e808c92e37f914974d",
     "is_detected": true,
-    "last_detect_ts": 1776813672001
+    "last_detect_ts": 1776900481235
   },
   "miaoda-openclaw-guide": {
     "skill_name": "miaoda-openclaw-guide",
     "skill_hash": "10db1c13597eb01325208ff52555fd0e12e36940f7170bcaf3955dce5f246280",
     "is_detected": true,
-    "last_detect_ts": 1776813672142
+    "last_detect_ts": 1776900481331
   },
   "miaoda-skillhub": {
     "skill_name": "miaoda-skillhub",
     "skill_hash": "70a0373222049cf4ec3f4f3affd6897080b85863a3e2818667350c81fcc24b6f",
     "is_detected": true,
-    "last_detect_ts": 1776813672279
+    "last_detect_ts": 1776900481425
   },
   "miaoda-speech-to-text": {
     "skill_name": "miaoda-speech-to-text",
     "skill_hash": "dd3749c6d3a2dc9f956de8dad441f928ce930ea8184d00109377225fbe6dbe96",
     "is_detected": true,
-    "last_detect_ts": 1776813672415
+    "last_detect_ts": 1776900481512
   },
   "miaoda-text-gen-image": {
     "skill_name": "miaoda-text-gen-image",
     "skill_hash": "3d4f18cb60e49c05493f5bccef2132ab58f3e90014d59d48687a914d412b8e9b",
     "is_detected": true,
-    "last_detect_ts": 1776813672570
+    "last_detect_ts": 1776900481610
   },
   "miaoda-web-fetch": {
     "skill_name": "miaoda-web-fetch",
     "skill_hash": "a823253d7af63489686c6d5602f348d0f721acfacd2b302f0ee0bba2a52f9634",
     "is_detected": true,
-    "last_detect_ts": 1776813672704
+    "last_detect_ts": 1776900481712
   },
   "miaoda-web-search": {
     "skill_name": "miaoda-web-search",
     "skill_hash": "fc55af2721ded2f473da6ad580b081642a5f67808d655182577a24c6453f5e2c",
     "is_detected": true,
-    "last_detect_ts": 1776813672828
+    "last_detect_ts": 1776900481789
   },
   "miaoda-coding": {
     "skill_name": "miaoda-coding",
     "skill_hash": "d9d93838e7bd59a54efa3bbe3f4567b9370a4e253c0cf526c8e827ccde6df302",
     "is_detected": true,
-    "last_detect_ts": 1776813674168
+    "last_detect_ts": 1776900481848
   },
   "miaoda-database-skill": {
     "skill_name": "miaoda-database-skill",
     "skill_hash": "4bd93439f61b8c495031b9e36aaa594944e5dd35ef7fd954a34a8ca9c5acc49b",
     "is_detected": true,
-    "last_detect_ts": 1776813674304
+    "last_detect_ts": 1776900481945
   }
 }

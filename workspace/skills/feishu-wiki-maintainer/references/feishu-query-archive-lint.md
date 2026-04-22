@@ -1,95 +1,63 @@
-# Feishu Query / Archive / Lint Rules
+# Feishu Wiki Query 规则
 
-## Query
+## 触发条件
 
-### 触发场景
-- “我们之前怎么定义 X？”
-- “总结一下和 Y 相关的内容”
-- “基于 wiki 比较 A 和 B”
-- “现在知识库里关于 Z 有哪些结论？”
+### 严格触发
+- 用户的问题关键词出现在 Wiki Index 中 → 执行 Query 流程
 
-### 查询流程
-1. 先读 `index`
-2. 根据问题类型定位相关页面：
-   - 能力问题 → `capabilities/` 优先，再看 `concepts/` 与 `sources/`
-   - 场景问题 → `scenarios/` 优先，再看 `capabilities/` 与 `sources/`
-   - 法务 / 边界问题 → `concepts/` 优先，再看 `synthesis/` 与 `sources/`
-   - 路线图 / 综合问题 → `synthesis/` 优先，再回 `sources/`
-3. 优先使用现有 wiki 页回答，不足时再回原始资料
-4. 回答时尽量点明依据了哪些 wiki 页面
-5. 普通 query 默认不写文档
+### 不触发
+- 用户的问题与 wiki 已沉淀知识无交集 → 正常回答，不走 Query SOP
+- 用户只是分享了一个链接 → 先问意图，不自动 ingest 或 query
 
-## Archive
+## 查询流程
 
-### 何时归档
-当用户明确要求以下动作时，执行 archive：
-- “保存到 wiki”
-- “归档这个总结”
-- “把这个结论沉淀进去”
-- “写成一篇知识库文档”
+1. **读 Wiki Index**（必须，不可跳过）
+2. 判断问题类型，选择搜索优先路径：
+   - 能力问题 → capabilities → concepts → sources
+   - 场景问题 → scenarios → capabilities → sources
+   - 概念/边界 → concepts → synthesis → sources
+   - 法务/合规 → concepts → synthesis → sources
+   - 综合/路线图 → synthesis → sources → capabilities/concepts
+   - 数据/表格 → datasets → sources
+   - 实体/是什么 → entities → concepts → sources
+   - 映射/对应关系 → synthesis → concepts → capabilities
+3. 读取最相关的 1-3 个 wiki 页面（feishu_fetch_doc）
+4. wiki 足够 → 直接回答；不足 → 回溯 source/原始资料
+5. 普通 query 不默认写文档
 
-### 归档规则
-- Archive 产物默认写入 `synthesis/`
-- Archive 是新的综合页，不默认覆盖已有页
-- Archive 页面需要说明：
-  - 本页回答了什么问题
-  - 基于哪些已存在 wiki 页
-  - 当前结论是什么
-  - 哪些地方仍有不确定性
+## 回答格式
 
-### Archive 后动作
-- 更新 `index`
-- 更新 `log`
-- 在 `log` 中标明本次属于 query/archive
+每次 Query 回答必须包含以下部分（按顺序）：
 
-## Lint
+### 1. 回答正文
+直接回答用户的问题，内容完整、结构清晰。
 
-### 目标
-Lint 用来检查知识库是否“越来越像一个能复用的知识系统”，而不只是堆文档。
+### 2. 引用来源（必须）
+```
+**引用来源**：
+- `目录/页面标题` — 一句话说明该页面贡献了什么信息
+```
+每个条目必须包含：目录类型 + 页面标题 + 贡献说明。
+不要只写页面名而不说明贡献了什么，不要把引用混在正文中。
 
-### 自动修复（可执行）
-- `index` 缺失已存在页面 → 补 entry
-- `index` 指向不存在页面 → 标记缺失，不直接删
-- 明显重复命名但标题表达不一致 → 报告并建议统一
-- 已知失败页在本轮补成功后 → 从待补列表中移除
+### 3. 知识缺口（条件触发）
+Wiki 中缺少相关知识时如实报告：
+```
+**知识缺口**：
+- Wiki 中目前缺少「XX」的内容，如有相关资料可以做一轮 ingest 补充
+```
 
-### 报告优先（默认不直接改）
-- 重复概念
-- 孤儿页
-- source 页很多，但没有沉淀出 capability / concept / synthesis
-- 页面过长或承载多个主题
-- 法务页被误拆成产品场景页
-- 旧页面结论被新 source 影响但未刷新
-- Archive 页面引用的基础知识已明显变化
+### 4. 归档建议（条件触发）
+回答综合了 ≥3 个 wiki 页且有长期沉淀价值时：
+```
+**归档建议**：本次回答综合了 N 个页面，适合沉淀为 synthesis 页。需要归档吗？
+```
+归档建议不主动执行，只向用户提议，确认后才进入 Archive 流程。
 
-### Lint 后动作
-- 更新 `log`
-- 若变更了 `index`，同步记录
-- 默认向用户报告，不直接大改页面结构
-
-## 导航层约束
-
-### index
-至少包含：
-- 按目录分类的页面列表
-- 每页一句话说明
-- 当前知识覆盖范围一眼可扫
-
-### log
-至少记录：
-- 日期
-- 操作类型（ingest / query / archive / lint / workflow-upgrade）
-- 本轮新增页
-- 本轮关键发现
-- TODO / 待补页
-
-## Initialization
-
-首次正式 ingest 时，如果还没有完整导航层：
-- 创建飞书文档版 `Wiki Index`
-- 创建飞书文档版 `Wiki Log`
-- 后续所有正式 ingest / archive / lint 都优先更新这两个文档
-
-若用户只是 query 或 lint，而导航层尚未建立：
-- 先提示“建议先完成至少一轮 ingest 初始化 wiki”
-- 不要为了 query 临时伪造完整知识库
+## 搜索中的禁止事项
+- 不要跳过 Wiki Index 直接回原始资料
+- 不要把 query 退化成重新阅读所有 source
+- 不要在没有用户要求时把每次 query 都写成文档
+- 不要把"当前 wiki 没写清楚"误说成"没有相关知识"
+- 不要在引用来源中只写页面名而不说明贡献了什么
+- 不要把引用来源混在正文中间而不是放在末尾独立区块

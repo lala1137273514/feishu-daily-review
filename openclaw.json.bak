@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.3.24",
-    "lastTouchedAt": "2026-04-18T15:14:38.093Z"
+    "lastTouchedAt": "2026-04-20T07:04:04.524Z"
   },
   "wizard": {
     "lastRunAt": "2026-03-30T14:54:56.160Z",
@@ -239,6 +239,30 @@
             "id": "glm-5.1",
             "name": "glm-5.1",
             "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 30000
+          }
+        ]
+      },
+      "kimi": {
+        "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "apiKey": "sk-a7bd67b5b8524b4ebe3a76b73380a051",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "kimi-k2.5",
+            "name": "kimi-k2.5",
+            "api": "openai-completions",
             "reasoning": false,
             "input": [
               "text"
@@ -298,6 +322,9 @@
         },
         "gongs/glm-5.1": {
           "alias": "glm-5.1"
+        },
+        "kimi/kimi-k2.5": {
+          "alias": "kimi-k2.5"
         }
       },
       "workspace": "/home/gem/workspace/agent/workspace",
@@ -362,6 +389,13 @@
             "feishu_task_tasklist"
           ]
         }
+      },
+      {
+        "id": "niuma-reviewer",
+        "name": "niuma-reviewer",
+        "workspace": "/home/gem/workspace/agent/workspace-niuma-reviewer",
+        "agentDir": "/home/gem/workspace/agent/agents/niuma-reviewer/agent",
+        "model": "gongs/glm-5.1"
       }
     ]
   },
@@ -438,6 +472,14 @@
         "channel": "feishu",
         "accountId": "bot-cli_a96b491a7fbbdbd4"
       }
+    },
+    {
+      "type": "route",
+      "agentId": "niuma-reviewer",
+      "match": {
+        "channel": "feishu",
+        "accountId": "bot-cli_a96f1ac910789cb1"
+      }
     }
   ],
   "messages": {
@@ -513,6 +555,27 @@
           "groupAllowFrom": [
             "ou_09a66f8f740a74d20369671da437aa06"
           ]
+        },
+        "bot-cli_a96f1ac910789cb1": {
+          "allowFrom": [
+            "ou_f782614d9ca28102487637db4428f5b2"
+          ],
+          "appId": "cli_a96f1ac910789cb1",
+          "appSecret": "sjtqfgG2EOOKbsoiDnRWRdZTEISgDHlY",
+          "dmPolicy": "allowlist",
+          "enabled": true,
+          "groupAllowFrom": [
+            "ou_f782614d9ca28102487637db4428f5b2"
+          ],
+          "groupPolicy": "allowlist",
+          "groups": {
+            "*": {
+              "enabled": true
+            }
+          },
+          "requireMention": true,
+          "streaming": true,
+          "uat": true
         }
       }
     }
@@ -686,6 +749,13 @@
             "message": "👋 Hi，我是**牛马一号**，一只生活在飞书里的 🦞 小龙虾，打个招呼，我们开始认识一下？",
             "targets": [
               "ou_09a66f8f740a74d20369671da437aa06"
+            ],
+            "messageList": [
+              {
+                "accountId": "bot-cli_a96f1ac910789cb1",
+                "message": "👋 Hi，我是 牛马复盘师，一只生活在飞书里的 🦞 小龙虾，打个招呼，我们开始认识一下？",
+                "target": "ou_f782614d9ca28102487637db4428f5b2"
+              }
             ]
           }
         }
@@ -730,15 +800,15 @@
       "openclaw-extension-miaoda-coding": {
         "source": "npm",
         "spec": "@lark-apaas/openclaw-extension-miaoda-coding",
-        "installPath": "./extensions/openclaw-extension-miaoda-coding",
-        "version": "1.0.8",
+        "installPath": "/home/gem/workspace/agent/extensions/openclaw-extension-miaoda-coding",
+        "version": "1.0.14",
         "resolvedName": "@lark-apaas/openclaw-extension-miaoda-coding",
-        "resolvedVersion": "1.0.8",
-        "resolvedSpec": "@lark-apaas/openclaw-extension-miaoda-coding@1.0.8",
-        "integrity": "sha512-uxlLtgH2CTwz56UTaZD+n/x1p2a3Q01o3Og7oLUJCm6izWHXFEI1SQhNnCPggrfSam49KFir8xB64tY4T9dt2Q==",
-        "shasum": "058eadf5bc71ae87f79b5096b9d96f4afb89a9db",
-        "resolvedAt": "2026-04-09T11:33:36.208Z",
-        "installedAt": "2026-04-09T11:33:37.171Z"
+        "resolvedVersion": "1.0.14",
+        "resolvedSpec": "@lark-apaas/openclaw-extension-miaoda-coding@1.0.14",
+        "integrity": "sha512-MEb/XbfLj6mPC1zoJohI0hR1+qK3Ksm3VwLfUsp9VpkHfXt7kaQ+UQ5/UEPK4C08r+GDgSgyCZZwfr1jWWJ22w==",
+        "shasum": "b7b4d9bd995753b3748a6c4c11b5670c9f5c3e7d",
+        "resolvedAt": "2026-04-19T21:04:04.158Z",
+        "installedAt": "2026-04-19T21:04:04.432Z"
       },
       "openclaw-mem0-plugin": {
         "source": "npm",

@@ -25,9 +25,59 @@
    - 记录原文的 `modified_time`，用于写入 source 页的 `source_modified_at` 字段
 
 ### 步骤 2 — 从 raw/docs/ 读取原文做拆分
+
+**⚠️ 上下文保护：长文档分流规则**
+
+读取原文后，判断文档长度：
+- **≤ 5000 字** → 直接在当前上下文分析
+- **> 5000 字** → 启用 **wiki-reader 持久 session** 做分析（保护主上下文）
+
+#### wiki-reader session 使用流程
+
+**初始化（首次 ingest 时）：**
+```
+sessions_spawn(
+  agentId: "niuma-reviewer",
+  mode: "session",
+  label: "wiki-reader",
+  task: "你是wiki-reader。等待接收长文档内容进行分析。无需做任何事，等待指令。"
+)
+```
+→ 记录返回的 sessionKey，存入 memory（仅在首次创建，后续复用）。
+
+**每次长文档分析：**
+```
+sessions_send(
+  sessionKey: <保存的 sessionKey>,
+  message: "请分析以下文档内容，返回结构化摘要（≤500字）：
+  
+  文档标题: {title}
+  文档内容: {全文}
+  
+  请提取：
+  1. 核心主题（1-2句）
+  2. 关键概念（列表，每个一行）
+  3. 主要流程/操作步骤
+  4. 涉及的实体/模块
+  5. 与其他已知概念的可能关联"
+)
+```
+→ wiki-reader 返回结构化摘要 → wiki agent 收到摘要 → 进入步骤 3。
+
+**为什么这样做：**
+- wiki agent 上下文只装几百字摘要，不被原文撑爆
+- wiki-reader session 持久存活，不重复加载 bootstrap
+- wiki-reader 不需要飞书 OAuth（不调 API，只做文本分析）
+- wiki-reader 可以记住之前分析过的文档，做跨文档关联
+
+**注意：** wiki-reader session 创建后永久复用。如果发现 session 已断（sessions_send 报 session not found），重新 spawn 创建即可。
+
+#### 正常读取流程
+
 1. feishu_fetch_doc 读取刚复制的存档版
 2. 如果原文附带多维表格 → feishu_bitable_app_table_record(action=list) 读取记录
    - 记录 `record_count`，用于写入 dataset 页的 frontmatter
+3. 判断长度 → ≤5000 字自己分析 / >5000 字交 wiki-reader 分析
 
 ### 步骤 3 — 向用户汇报核心要点，征询侧重点
 1. 用 1-3 句概括原文核心

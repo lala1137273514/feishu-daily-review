@@ -81,6 +81,17 @@ Ingest / Lint / Archive / Rebuild 采用 **Plan-then-Execute** 两阶段模式�
 - **主 agent**：所有飞书写操作（create_doc / update_doc / delete）
 - **subagent**：只用于纯读操作（Lint 中列文件/读内容/比对）
 
+### 长文档处理：wiki-reader 持久 session
+
+Ingest 长文档（>5000字）时，用 `sessions_spawn(mode="session", label="wiki-reader")` 创建一个持久分析 session。后续所有长文档都通过 `sessions_send` 扔给它分析，wiki agent 只接收摘要（≤500字），保护主上下文不被原文撑爆。
+- wiki-reader 只做文本分析，不调飞书 API，不需 OAuth
+- session 持久存活，不重复加载 bootstrap，省 token
+- 详见 `references/feishu-ingest-sop.md` 步骤 2
+
+### 进度播报
+
+写操作必须逐页播报进度（`📝 已创建 {目录}/{标题} ({序号}/{总数})`），超时 30 秒发告警，连续 3 次超时停止本轮。详见 `references/feishu-write-strategy.md`。
+
 ---
 
 ## 当前环境

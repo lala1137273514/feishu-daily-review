@@ -61,7 +61,7 @@
           "maxTokens": 8192
         },
         {
-          "id": "glm-5",
+          "id": "glm-5.1",
           "name": "GLM-5.1",
           "api": "openai-completions",
           "reasoning": true,
@@ -100,6 +100,23 @@
           "name": "MiniMax M2.7",
           "api": "openai-completions",
           "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 200000,
+          "maxTokens": 16000
+        },
+        {
+          "id": "kimi-k2.6",
+          "name": "KIMI K2.6",
+          "api": "openai-completions",
+          "reasoning": true,
           "input": [
             "text"
           ],
@@ -189,7 +206,7 @@
           "id": "glm-5.1",
           "name": "glm-5.1",
           "api": "openai-completions",
-          "reasoning": false,
+          "reasoning": true,
           "input": [
             "text"
           ],
@@ -200,7 +217,7 @@
             "cacheWrite": 0
           },
           "contextWindow": 200000,
-          "maxTokens": 8192
+          "maxTokens": 30000
         }
       ]
     },

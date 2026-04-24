@@ -1,7 +1,7 @@
 {
   "meta": {
-    "lastTouchedVersion": "2026.3.24",
-    "lastTouchedAt": "2026-04-20T07:04:04.524Z"
+    "lastTouchedVersion": "2026.4.11",
+    "lastTouchedAt": "2026-04-24T11:16:51.858Z"
   },
   "wizard": {
     "lastRunAt": "2026-03-30T14:54:56.160Z",
@@ -111,7 +111,7 @@
             "maxTokens": 8192
           },
           {
-            "id": "glm-5",
+            "id": "glm-5.1",
             "name": "GLM-5.1",
             "api": "openai-completions",
             "reasoning": true,
@@ -150,6 +150,23 @@
             "name": "MiniMax M2.7",
             "api": "openai-completions",
             "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 16000
+          },
+          {
+            "id": "kimi-k2.6",
+            "name": "KIMI K2.6",
+            "api": "openai-completions",
+            "reasoning": true,
             "input": [
               "text"
             ],
@@ -302,9 +319,6 @@
         "miaoda/miaoda-model-flash": {
           "alias": "Miaoda Flash"
         },
-        "miaoda/glm-5": {
-          "alias": "GLM-5.1"
-        },
         "miaoda/qwen-3.6-plus": {
           "alias": "Qwen 3.6"
         },
@@ -325,6 +339,12 @@
         },
         "kimi/kimi-k2.5": {
           "alias": "kimi-k2.5"
+        },
+        "miaoda/kimi-k2.6": {
+          "alias": "KIMI K2.6"
+        },
+        "miaoda/glm-5.1": {
+          "alias": "GLM-5.1"
         }
       },
       "workspace": "/home/gem/workspace/agent/workspace",
@@ -509,10 +529,7 @@
       "allowFrom": [
         "ou_09a66f8f740a74d20369671da437aa06"
       ],
-      "groupPolicy": "allowlist",
-      "groupAllowFrom": [
-        "ou_09a66f8f740a74d20369671da437aa06"
-      ],
+      "groupPolicy": "open",
       "groups": {
         "*": {
           "enabled": true
@@ -577,6 +594,9 @@
           "streaming": true,
           "uat": true
         }
+      },
+      "uat": {
+        "enabled": false
       }
     }
   },
@@ -736,7 +756,11 @@
       "openclaw-extension-miaoda",
       "openclaw-extension-miaoda-coding",
       "openclaw-lark",
-      "openclaw-mem0-plugin"
+      "openclaw-mem0-plugin",
+      "openclaw-guardian-plugin",
+      "kimi",
+      "browser",
+      "memory-core"
     ],
     "entries": {
       "feishu": {
@@ -768,6 +792,15 @@
       },
       "openclaw-mem0-plugin": {
         "enabled": false
+      },
+      "openclaw-guardian-plugin": {
+        "enabled": true
+      },
+      "kimi": {
+        "enabled": true
+      },
+      "browser": {
+        "enabled": true
       }
     },
     "installs": {
@@ -822,6 +855,19 @@
         "shasum": "a7c4481a7f1194a83758a1aaf1423084adbfb808",
         "resolvedAt": "2026-04-17T15:12:06.250Z",
         "installedAt": "2026-04-17T15:12:20.672Z"
+      },
+      "openclaw-guardian-plugin": {
+        "source": "npm",
+        "spec": "@lark-tns/openclaw-guardian-plugin",
+        "installPath": "/home/gem/workspace/agent/extensions/openclaw-guardian-plugin",
+        "version": "2026.4.19",
+        "resolvedName": "@lark-tns/openclaw-guardian-plugin",
+        "resolvedVersion": "2026.4.19",
+        "resolvedSpec": "@lark-tns/openclaw-guardian-plugin@2026.4.19",
+        "integrity": "sha512-gntLdoDkduj0BUQPPuCutTS6TxoaNgmYOdBnT2QZh81KOMWjx8Q6D2liKrsE9N+tMla/I8X727vtuChDno5Ryg==",
+        "shasum": "b6ff207400aa29943d399bf14cc87b20ac536c21",
+        "resolvedAt": "2026-04-21T23:20:56.949Z",
+        "installedAt": "2026-04-21T23:20:57.137Z"
       }
     }
   }

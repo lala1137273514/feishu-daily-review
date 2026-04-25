@@ -1,9 +1,9 @@
 {
   "agent:niuma-reviewer:feishu:bot-cli_a96f1ac910789cb1:direct:ou_f782614d9ca28102487637db4428f5b2": {
     "sessionId": "8ada4f88-86de-48c6-897a-af33141d35a4",
-    "updatedAt": 1777051671978,
+    "updatedAt": 1777085839145,
     "systemSent": true,
-    "abortedLastRun": true,
+    "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
       "channel": "feishu",
@@ -54,12 +54,12 @@
       "version": 0
     },
     "status": "done",
-    "startedAt": 1777051661535,
+    "startedAt": 1777085807763,
     "modelProvider": "deepseek",
     "model": "deepseek-v4-pro",
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1777051661518,
+      "generatedAt": 1777085807716,
       "sessionId": "8ada4f88-86de-48c6-897a-af33141d35a4",
       "sessionKey": "agent:niuma-reviewer:feishu:bot-cli_a96f1ac910789cb1:direct:ou_f782614d9ca28102487637db4428f5b2",
       "provider": "deepseek",
@@ -520,15 +520,13 @@
     "totalTokensFresh": true,
     "cacheRead": 0,
     "cacheWrite": 0,
-    "endedAt": 1777051671336,
-    "runtimeMs": 9801,
     "contextTokens": 200000,
-    "inputTokens": 68098,
-    "outputTokens": 680,
+    "inputTokens": 400668,
+    "outputTokens": 2023,
     "estimatedCostUsd": 0,
-    "totalTokens": 35425,
-    "abortCutoffMessageSid": "om_x100b518e3687bca0c2adbcfbe7fc1a4",
-    "abortCutoffTimestamp": 1777051524739
+    "totalTokens": 101182,
+    "endedAt": 1777085839121,
+    "runtimeMs": 31358
   },
   "agent:niuma-reviewer:subagent:20f20ca5-a666-4538-879a-11d1eae2f6fe": {
     "sessionId": "19919c32-68ed-4bf5-88c6-1598a3d13592",

@@ -3156,7 +3156,7 @@
   },
   "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06": {
     "sessionId": "2b6cbaa4-1005-4cd1-a02d-2d828b12eab1",
-    "updatedAt": 1777051590906,
+    "updatedAt": 1777083053565,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
@@ -3500,10 +3500,10 @@
       "version": 0
     },
     "status": "done",
-    "startedAt": 1777051579258,
+    "startedAt": 1777083030872,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1777051577175,
+      "generatedAt": 1777083028705,
       "sessionId": "2b6cbaa4-1005-4cd1-a02d-2d828b12eab1",
       "sessionKey": "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06",
       "provider": "deepseek",
@@ -4135,16 +4135,16 @@
     "modelProvider": "deepseek",
     "model": "deepseek-v4-pro",
     "contextTokens": 200000,
-    "inputTokens": 114864,
-    "outputTokens": 236,
+    "inputTokens": 115289,
+    "outputTokens": 51,
     "cacheRead": 0,
     "cacheWrite": 0,
     "estimatedCostUsd": 0,
-    "totalTokens": 114864,
+    "totalTokens": 115289,
     "memoryFlushAt": 1777036561977,
     "memoryFlushCompactionCount": 0,
-    "endedAt": 1777051590789,
-    "runtimeMs": 11531
+    "endedAt": 1777083047296,
+    "runtimeMs": 16424
   },
   "agent:main:feishu:group:oc_0e0dcc71a436532506fddfed0056d0c7": {
     "sessionId": "a39a76bd-e6eb-4d94-9c4c-1ea3cca64dd4",

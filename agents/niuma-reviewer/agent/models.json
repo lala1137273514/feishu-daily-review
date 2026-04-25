@@ -2,10 +2,10 @@
   "providers": {
     "miaoda": {
       "baseUrl": "https://innerapi.aiforce.cloud/innerapi/api/v1/sgw/model/proxy",
-      "apiKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiI0NTM1MTJfYXBwXzRqeTAxanhncXlueHJfcHJldmlldyIsImV4cCI6MTc3NzM1OTUxOSwibmJmIjoxNzc3MTAwMzE5LCJpYXQiOjE3NzcxMDAzMTksImp0aSI6ImI4MWVmZjI1LWZhNDItNWY4YS02MTQzLTk1YmZlZGQ3ZGFkOSIsInRlbmFudF9pZCI6NDUzNTEyLCJ1c2VyX2lkIjoxODYwNzgwMDAxMjM0MDQwLCJhcHBfaWQiOiJhcHBfNGp5MDFqeGdxeW54ciIsImFwcF9lbnYiOiJwcmV2aWV3IiwiYWNjZXNzX2tleSI6IjQ1MzUxMl9hcHBfNGp5MDFqeGdxeW54cl9wcmV2aWV3Iiwic2FuZGJveF9pZCI6IjE4NjI0Njk2NDc3NjE0NzkifQ.rkTPfqbE3e5h76OjNtCWyv6v5AtbK_bn0FJ00qkc9qw",
+      "apiKey": "secretref-managed",
       "api": "openai-completions",
       "headers": {
-        "x-api-key": "453512_app_4jy01jxgqynxr_preview"
+        "x-api-key": "secretref-managed"
       },
       "models": [
         {
@@ -337,7 +337,7 @@
             "cacheRead": 0,
             "cacheWrite": 0
           },
-          "contextWindow": 200000,
+          "contextWindow": 1000000,
           "maxTokens": 8192
         }
       ]
@@ -374,6 +374,7 @@
         {
           "id": "deepseek-v4-pro",
           "name": "deepseek-v4-pro",
+          "api": "openai-completions",
           "reasoning": false,
           "input": [
             "text"
@@ -385,8 +386,7 @@
             "cacheWrite": 0
           },
           "contextWindow": 200000,
-          "maxTokens": 8192,
-          "api": "openai-completions"
+          "maxTokens": 8192
         }
       ]
     }

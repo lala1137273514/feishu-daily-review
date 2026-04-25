@@ -991,18 +991,22 @@
   },
   "agent:main:main": {
     "sessionId": "65817d1a-cd31-4d20-b035-e77e6e080f90",
-    "updatedAt": 1777102818548,
+    "updatedAt": 1777111922544,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
-      "channel": "webchat"
+      "channel": "webchat",
+      "to": "heartbeat"
     },
     "lastChannel": "webchat",
     "origin": {
-      "provider": "webchat",
+      "provider": "heartbeat",
       "surface": "webchat",
-      "chatType": "direct"
+      "chatType": "direct",
+      "label": "heartbeat",
+      "from": "heartbeat",
+      "to": "heartbeat"
     },
     "sessionFile": "/home/gem/workspace/agent/agents/main/sessions/65817d1a-cd31-4d20-b035-e77e6e080f90.jsonl",
     "compactionCount": 0,
@@ -1558,15 +1562,15 @@
       ],
       "version": 0
     },
-    "status": "failed",
-    "startedAt": 1777102801654,
+    "status": "running",
+    "startedAt": 1777111920526,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1777102781174,
+      "generatedAt": 1777111917610,
       "sessionId": "65817d1a-cd31-4d20-b035-e77e6e080f90",
       "sessionKey": "agent:main:main",
-      "provider": "deepseek",
-      "model": "deepseek-v4-pro",
+      "provider": "miaoda",
+      "model": "miaoda-model-flash",
       "workspaceDir": "/home/gem/workspace/agent/workspace",
       "bootstrapMaxChars": 20000,
       "bootstrapTotalMaxChars": 150000,
@@ -1582,9 +1586,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 39310,
+        "chars": 37103,
         "projectContextChars": 11670,
-        "nonProjectContextChars": 27640
+        "nonProjectContextChars": 25433
       },
       "injectedWorkspaceFiles": [
         {
@@ -1779,7 +1783,7 @@
       },
       "tools": {
         "listChars": 0,
-        "schemaChars": 48232,
+        "schemaChars": 39458,
         "entries": [
           {
             "name": "read",
@@ -1801,13 +1805,13 @@
           },
           {
             "name": "exec",
-            "summaryChars": 539,
+            "summaryChars": 446,
             "schemaChars": 1098,
             "propertiesCount": 12
           },
           {
             "name": "process",
-            "summaryChars": 416,
+            "summaryChars": 322,
             "schemaChars": 961,
             "propertiesCount": 12
           },
@@ -1818,21 +1822,9 @@
             "propertiesCount": 18
           },
           {
-            "name": "nodes",
-            "summaryChars": 118,
-            "schemaChars": 1589,
-            "propertiesCount": 32
-          },
-          {
-            "name": "cron",
-            "summaryChars": 3726,
-            "schemaChars": 6700,
-            "propertiesCount": 13
-          },
-          {
             "name": "message",
             "summaryChars": 123,
-            "schemaChars": 5639,
+            "schemaChars": 5651,
             "propertiesCount": 105
           },
           {
@@ -1840,12 +1832,6 @@
             "summaryChars": 387,
             "schemaChars": 1195,
             "propertiesCount": 10
-          },
-          {
-            "name": "gateway",
-            "summaryChars": 494,
-            "schemaChars": 497,
-            "propertiesCount": 12
           },
           {
             "name": "sessions_list",
@@ -2117,18 +2103,17 @@
     "totalTokensFresh": false,
     "cacheRead": 0,
     "cacheWrite": 0,
-    "inputTokens": 300632,
-    "outputTokens": 847,
+    "inputTokens": 349471,
+    "outputTokens": 2082,
     "estimatedCostUsd": 0,
-    "modelProvider": "deepseek",
-    "model": "deepseek-v4-pro",
-    "contextTokens": 1000000,
-    "endedAt": 1777102803526,
-    "runtimeMs": 1872
+    "modelProvider": "miaoda",
+    "model": "miaoda-model-flash",
+    "contextTokens": 200000,
+    "lastTo": "heartbeat"
   },
   "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06": {
     "sessionId": "8685a712-e68d-489e-9bcb-ceff9673a409",
-    "updatedAt": 1777102039069,
+    "updatedAt": 1777117675826,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
@@ -2142,11 +2127,11 @@
     "lastAccountId": "default",
     "origin": {
       "label": "ou_09a66f8f740a74d20369671da437aa06",
-      "provider": "feishu",
+      "provider": "heartbeat",
       "surface": "feishu",
       "chatType": "direct",
-      "from": "feishu:ou_09a66f8f740a74d20369671da437aa06",
-      "to": "user:ou_09a66f8f740a74d20369671da437aa06",
+      "from": "ou_09a66f8f740a74d20369671da437aa06",
+      "to": "ou_09a66f8f740a74d20369671da437aa06",
       "accountId": "default"
     },
     "sessionFile": "/home/gem/workspace/agent/agents/main/sessions/8685a712-e68d-489e-9bcb-ceff9673a409.jsonl",
@@ -2666,20 +2651,17 @@
       ],
       "version": 0
     },
-    "status": "done",
-    "startedAt": 1777101852758,
-    "fallbackNoticeSelectedModel": "gpt/gpt-5.4",
-    "fallbackNoticeActiveModel": "GPT/gpt-5.4",
-    "fallbackNoticeReason": "selected model unavailable",
-    "modelProvider": "deepseek",
-    "model": "deepseek-v4-pro",
+    "status": "running",
+    "startedAt": 1777117674072,
+    "modelProvider": "miaoda",
+    "model": "miaoda-model-flash",
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1777101850668,
-      "sessionId": "e328c2ff-4f7a-4030-aa5b-26fcea91e5ac",
+      "generatedAt": 1777117670820,
+      "sessionId": "8685a712-e68d-489e-9bcb-ceff9673a409",
       "sessionKey": "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
-      "provider": "deepseek",
-      "model": "deepseek-v4-pro",
+      "provider": "miaoda",
+      "model": "miaoda-model-flash",
       "workspaceDir": "/home/gem/workspace/agent/workspace",
       "bootstrapMaxChars": 20000,
       "bootstrapTotalMaxChars": 150000,
@@ -2695,9 +2677,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 38486,
+        "chars": 36502,
         "projectContextChars": 11670,
-        "nonProjectContextChars": 26816
+        "nonProjectContextChars": 24832
       },
       "injectedWorkspaceFiles": [
         {
@@ -2884,7 +2866,7 @@
       },
       "tools": {
         "listChars": 0,
-        "schemaChars": 48232,
+        "schemaChars": 41736,
         "entries": [
           {
             "name": "read",
@@ -2906,13 +2888,13 @@
           },
           {
             "name": "exec",
-            "summaryChars": 539,
+            "summaryChars": 446,
             "schemaChars": 1098,
             "propertiesCount": 12
           },
           {
             "name": "process",
-            "summaryChars": 416,
+            "summaryChars": 322,
             "schemaChars": 961,
             "propertiesCount": 12
           },
@@ -2923,21 +2905,9 @@
             "propertiesCount": 18
           },
           {
-            "name": "nodes",
-            "summaryChars": 118,
-            "schemaChars": 1589,
-            "propertiesCount": 32
-          },
-          {
-            "name": "cron",
-            "summaryChars": 3726,
-            "schemaChars": 6700,
-            "propertiesCount": 13
-          },
-          {
             "name": "message",
-            "summaryChars": 129,
-            "schemaChars": 5639,
+            "summaryChars": 123,
+            "schemaChars": 5651,
             "propertiesCount": 105
           },
           {
@@ -2945,12 +2915,6 @@
             "summaryChars": 387,
             "schemaChars": 1195,
             "propertiesCount": 10
-          },
-          {
-            "name": "gateway",
-            "summaryChars": 494,
-            "schemaChars": 497,
-            "propertiesCount": 12
           },
           {
             "name": "sessions_list",
@@ -3175,6 +3139,12 @@
             "propertiesCount": 5
           },
           {
+            "name": "feishu_drive_file",
+            "summaryChars": 703,
+            "schemaChars": 2278,
+            "propertiesCount": 16
+          },
+          {
             "name": "feishu_im_bot_image",
             "summaryChars": 241,
             "schemaChars": 384,
@@ -3219,11 +3189,13 @@
         ]
       }
     },
-    "totalTokensFresh": true,
-    "endedAt": 1777101879248,
-    "runtimeMs": 26490,
-    "cacheRead": 0,
-    "cacheWrite": 0
+    "totalTokensFresh": false,
+    "cacheRead": 106111,
+    "cacheWrite": 0,
+    "contextTokens": 200000,
+    "inputTokens": 76793,
+    "outputTokens": 425,
+    "estimatedCostUsd": 0
   },
   "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06": {
     "sessionId": "089e4a64-4573-43a6-90d6-fda651140709",

@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.4.11",
-    "lastTouchedAt": "2026-04-25T07:51:08.380Z"
+    "lastTouchedAt": "2026-04-25T11:48:04.750Z"
   },
   "wizard": {
     "lastRunAt": "2026-03-30T14:54:56.160Z",
@@ -326,6 +326,50 @@
           "allowAgents": [
             "*"
           ]
+        },
+        "tools": {
+          "alsoAllow": [
+            "feishu_bitable_app",
+            "feishu_bitable_app_table",
+            "feishu_bitable_app_table_field",
+            "feishu_bitable_app_table_record",
+            "feishu_bitable_app_table_view",
+            "feishu_calendar_calendar",
+            "feishu_calendar_event",
+            "feishu_calendar_event_attendee",
+            "feishu_calendar_freebusy",
+            "feishu_chat",
+            "feishu_chat_members",
+            "feishu_create_doc",
+            "feishu_doc_comments",
+            "feishu_doc_media",
+            "feishu_drive_file",
+            "feishu_fetch_doc",
+            "feishu_get_user",
+            "feishu_im_bot_image",
+            "feishu_im_user_fetch_resource",
+            "feishu_im_user_get_messages",
+            "feishu_im_user_get_thread_messages",
+            "feishu_im_user_message",
+            "feishu_im_user_search_messages",
+            "feishu_oauth",
+            "feishu_oauth_batch_auth",
+            "feishu_search_doc_wiki",
+            "feishu_search_user",
+            "feishu_sheet",
+            "feishu_task_comment",
+            "feishu_task_subtask",
+            "feishu_task_task",
+            "feishu_task_tasklist",
+            "feishu_update_doc",
+            "feishu_wiki_space",
+            "feishu_wiki_space_node"
+          ],
+          "deny": [
+            "web_fetch",
+            "tts",
+            "agents_list"
+          ]
         }
       },
       {
@@ -340,7 +384,121 @@
         "name": "niuma-reviewer",
         "workspace": "/home/gem/workspace/agent/workspace-niuma-reviewer",
         "agentDir": "/home/gem/workspace/agent/agents/niuma-reviewer/agent",
-        "model": "GLM/glm-5.1"
+        "model": "GLM/glm-5.1",
+        "skills": [
+          "miaoda-coding",
+          "miaoda-database-skill",
+          "feishu-bitable",
+          "feishu-calendar",
+          "feishu-channel-rules",
+          "feishu-create-doc",
+          "feishu-fetch-doc",
+          "feishu-im-read",
+          "feishu-task",
+          "feishu-troubleshoot",
+          "feishu-update-doc",
+          "1password",
+          "apple-notes",
+          "apple-reminders",
+          "bear-notes",
+          "blogwatcher",
+          "blucli",
+          "bluebubbles",
+          "camsnap",
+          "clawhub",
+          "coding-agent",
+          "discord",
+          "eightctl",
+          "gemini",
+          "gh-issues",
+          "gifgrep",
+          "github",
+          "gog",
+          "goplaces",
+          "healthcheck",
+          "himalaya",
+          "imsg",
+          "mcporter",
+          "model-usage",
+          "nano-pdf",
+          "node-connect",
+          "notion",
+          "obsidian",
+          "openai-whisper",
+          "openai-whisper-api",
+          "openhue",
+          "oracle",
+          "ordercli",
+          "peekaboo",
+          "sag",
+          "session-logs",
+          "sherpa-onnx-tts",
+          "skill-creator",
+          "slack",
+          "songsee",
+          "sonoscli",
+          "spotify-player",
+          "summarize",
+          "taskflow",
+          "taskflow-inbox-triage",
+          "things-mac",
+          "tmux",
+          "trello",
+          "video-frames",
+          "voice-call",
+          "wacli",
+          "weather",
+          "xurl",
+          "miaoda-doc-parse",
+          "miaoda-image-understanding",
+          "miaoda-openclaw-guide",
+          "miaoda-skillhub",
+          "miaoda-speech-to-text",
+          "miaoda-text-gen-image",
+          "miaoda-web-fetch",
+          "miaoda-web-search",
+          "feishu-wiki-maintainer"
+        ],
+        "tools": {
+          "alsoAllow": [
+            "feishu_bitable_app",
+            "feishu_bitable_app_table",
+            "feishu_bitable_app_table_field",
+            "feishu_bitable_app_table_record",
+            "feishu_bitable_app_table_view",
+            "feishu_calendar_calendar",
+            "feishu_calendar_event",
+            "feishu_calendar_event_attendee",
+            "feishu_calendar_freebusy",
+            "feishu_chat",
+            "feishu_chat_members",
+            "feishu_create_doc",
+            "feishu_doc_comments",
+            "feishu_doc_media",
+            "feishu_drive_file",
+            "feishu_fetch_doc",
+            "feishu_get_user",
+            "feishu_im_bot_image",
+            "feishu_im_user_fetch_resource",
+            "feishu_im_user_get_messages",
+            "feishu_im_user_get_thread_messages",
+            "feishu_im_user_message",
+            "feishu_im_user_search_messages",
+            "feishu_oauth",
+            "feishu_oauth_batch_auth",
+            "feishu_search_doc_wiki",
+            "feishu_search_user",
+            "feishu_sheet",
+            "feishu_task_comment",
+            "feishu_task_subtask",
+            "feishu_task_task",
+            "feishu_task_tasklist",
+            "feishu_update_doc",
+            "feishu_wiki_space",
+            "feishu_wiki_space_node"
+          ],
+          "deny": []
+        }
       }
     ]
   },
@@ -394,7 +552,6 @@
       "feishu_bitable_app_table_view",
       "feishu_doc_comments",
       "feishu_doc_media",
-      "feishu_drive_file",
       "feishu_wiki_space",
       "feishu_wiki_space_node",
       "feishu_sheet"
@@ -651,7 +808,7 @@
         "enabled": false
       },
       "voice-call": {
-        "enabled": false
+        "enabled": true
       },
       "wacli": {
         "enabled": false
@@ -660,7 +817,7 @@
         "enabled": false
       },
       "feishu-task": {
-        "enabled": false
+        "enabled": true
       },
       "gh-issues": {
         "enabled": false

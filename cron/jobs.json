@@ -1,4 +1,28 @@
 {
   "version": 1,
-  "jobs": []
+  "jobs": [
+    {
+      "id": "4735bfb0-f212-4f73-9ae4-b4929046d7a1",
+      "agentId": "main",
+      "sessionKey": "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "name": "王春推荐的书-购买提醒",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1777136769306,
+      "updatedAtMs": 1777136769306,
+      "schedule": {
+        "at": "2026-04-28T01:00:00.000Z",
+        "kind": "at"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "提醒：王春在4月24日给你推荐了两本书（发了一张图片）。请打开与王春的聊天查看图片，然后去购买/下单这两本书。"
+      },
+      "state": {
+        "nextRunAtMs": 1777338000000
+      }
+    }
+  ]
 }

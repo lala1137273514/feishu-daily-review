@@ -4851,7 +4851,7 @@
   },
   "agent:niuma-reviewer:feishu:group:oc_7b41ac19ae12a361b393c24a089b0d0d": {
     "sessionId": "1a88406c-b7f7-4535-8b50-c3256d0dc1d2",
-    "updatedAt": 1777128359006,
+    "updatedAt": 1777132942772,
     "systemSent": true,
     "abortedLastRun": false,
     "displayName": "feishu:g-oc_7b41ac19ae12a361b393c24a089b0d0d",
@@ -5468,7 +5468,7 @@
       "version": 0
     },
     "status": "done",
-    "startedAt": 1777128247490,
+    "startedAt": 1777132840145,
     "fallbackNoticeSelectedModel": "glm/glm-5.1",
     "fallbackNoticeActiveModel": "GLM/glm-5.1",
     "fallbackNoticeReason": "selected model unavailable",
@@ -5476,7 +5476,7 @@
     "model": "glm-5.1",
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1777128247462,
+      "generatedAt": 1777132840110,
       "sessionId": "1a88406c-b7f7-4535-8b50-c3256d0dc1d2",
       "sessionKey": "agent:niuma-reviewer:feishu:group:oc_7b41ac19ae12a361b393c24a089b0d0d",
       "provider": "glm",
@@ -6026,7 +6026,7 @@
         ]
       }
     },
-    "cacheRead": 54783,
+    "cacheRead": 92991,
     "cacheWrite": 0,
     "totalTokensFresh": true,
     "reasoningLevel": "on",
@@ -6055,11 +6055,11 @@
       }
     ],
     "contextTokens": 200000,
-    "inputTokens": 110189,
-    "outputTokens": 3848,
+    "inputTokens": 93572,
+    "outputTokens": 2040,
     "estimatedCostUsd": 0,
-    "totalTokens": 87152,
-    "endedAt": 1777128358975,
-    "runtimeMs": 111485
+    "totalTokens": 93382,
+    "endedAt": 1777132942735,
+    "runtimeMs": 102590
   }
 }

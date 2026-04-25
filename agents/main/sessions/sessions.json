@@ -991,7 +991,7 @@
   },
   "agent:main:main": {
     "sessionId": "65817d1a-cd31-4d20-b035-e77e6e080f90",
-    "updatedAt": 1777102167589,
+    "updatedAt": 1777102818548,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
@@ -1558,11 +1558,11 @@
       ],
       "version": 0
     },
-    "status": "running",
-    "startedAt": 1777102167500,
+    "status": "failed",
+    "startedAt": 1777102801654,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1777101904141,
+      "generatedAt": 1777102781174,
       "sessionId": "65817d1a-cd31-4d20-b035-e77e6e080f90",
       "sessionKey": "agent:main:main",
       "provider": "deepseek",
@@ -2114,16 +2114,17 @@
         ]
       }
     },
-    "totalTokensFresh": true,
+    "totalTokensFresh": false,
     "cacheRead": 0,
     "cacheWrite": 0,
     "inputTokens": 300632,
     "outputTokens": 847,
     "estimatedCostUsd": 0,
-    "totalTokens": 60759,
     "modelProvider": "deepseek",
     "model": "deepseek-v4-pro",
-    "contextTokens": 200000
+    "contextTokens": 1000000,
+    "endedAt": 1777102803526,
+    "runtimeMs": 1872
   },
   "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06": {
     "sessionId": "8685a712-e68d-489e-9bcb-ceff9673a409",

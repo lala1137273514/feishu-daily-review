@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.4.11",
-    "lastTouchedAt": "2026-04-25T07:19:32.825Z"
+    "lastTouchedAt": "2026-04-25T07:41:28.498Z"
   },
   "wizard": {
     "lastRunAt": "2026-03-30T14:54:56.160Z",
@@ -228,7 +228,7 @@
   "agents": {
     "defaults": {
       "model": {
-        "primary": "GLM/glm-5.1"
+        "primary": "deepseek/deepseek-v4-pro"
       },
       "imageModel": "miaoda/miaoda-auto-multimodal",
       "imageGenerationModel": {
@@ -294,7 +294,7 @@
       {
         "id": "main",
         "default": true,
-        "model": "GLM/glm-5.1",
+        "model": "deepseek/deepseek-v4-pro",
         "subagents": {
           "allowAgents": [
             "*"
@@ -306,14 +306,14 @@
         "name": "workflow-optimizer",
         "workspace": "/home/gem/workspace/agent/workspace-workflow-optimizer",
         "agentDir": "/home/gem/workspace/agent/agents/workflow-optimizer/agent",
-        "model": "GLM/glm-5.1"
+        "model": "deepseek/deepseek-v4-pro"
       },
       {
         "id": "niuma-reviewer",
         "name": "niuma-reviewer",
         "workspace": "/home/gem/workspace/agent/workspace-niuma-reviewer",
         "agentDir": "/home/gem/workspace/agent/agents/niuma-reviewer/agent",
-        "model": "GLM/glm-5.1"
+        "model": "deepseek/deepseek-v4-pro"
       }
     ]
   },
@@ -666,7 +666,8 @@
       "openclaw-mem0-plugin",
       "openclaw-guardian-plugin",
       "openclaw-extension-miaoda",
-      "memory-core"
+      "memory-core",
+      "deepseek"
     ],
     "entries": {
       "feishu": {
@@ -697,6 +698,9 @@
             ]
           }
         }
+      },
+      "deepseek": {
+        "enabled": true
       }
     },
     "installs": {

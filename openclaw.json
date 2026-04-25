@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.4.11",
-    "lastTouchedAt": "2026-04-25T07:27:30.116Z"
+    "lastTouchedAt": "2026-04-25T07:51:12.121Z"
   },
   "wizard": {
     "lastRunAt": "2026-03-30T14:54:56.160Z",
@@ -223,7 +223,7 @@
           }
         ]
       },
-      "deepseek": {
+      "Deepseek": {
         "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
         "apiKey": "sk-a7bd67b5b8524b4ebe3a76b73380a051",
         "api": "openai-completions",
@@ -231,7 +231,7 @@
           {
             "id": "deepseek-v4-pro",
             "name": "deepseek-v4-pro",
-            "reasoning": true,
+            "reasoning": false,
             "input": [
               "text"
             ],
@@ -241,7 +241,7 @@
               "cacheRead": 0,
               "cacheWrite": 0
             },
-            "contextWindow": 1000000,
+            "contextWindow": 200000,
             "maxTokens": 8192,
             "api": "openai-completions"
           }
@@ -252,7 +252,7 @@
   "agents": {
     "defaults": {
       "model": {
-        "primary": "deepseek/deepseek-v4-pro"
+        "primary": "Deepseek/deepseek-v4-pro"
       },
       "imageModel": "miaoda/miaoda-auto-multimodal",
       "imageGenerationModel": {
@@ -286,7 +286,7 @@
         "GLM/glm-5.1": {
           "alias": "glm-5.1"
         },
-        "deepseek/deepseek-v4-pro": {
+        "Deepseek/deepseek-v4-pro": {
           "alias": "deepseek-v4-pro"
         }
       },
@@ -321,7 +321,7 @@
       {
         "id": "main",
         "default": true,
-        "model": "deepseek/deepseek-v4-pro",
+        "model": "Deepseek/deepseek-v4-pro",
         "subagents": {
           "allowAgents": [
             "*"
@@ -333,14 +333,14 @@
         "name": "workflow-optimizer",
         "workspace": "/home/gem/workspace/agent/workspace-workflow-optimizer",
         "agentDir": "/home/gem/workspace/agent/agents/workflow-optimizer/agent",
-        "model": "deepseek/deepseek-v4-pro"
+        "model": "Deepseek/deepseek-v4-pro"
       },
       {
         "id": "niuma-reviewer",
         "name": "niuma-reviewer",
         "workspace": "/home/gem/workspace/agent/workspace-niuma-reviewer",
         "agentDir": "/home/gem/workspace/agent/agents/niuma-reviewer/agent",
-        "model": "deepseek/deepseek-v4-pro"
+        "model": "Deepseek/deepseek-v4-pro"
       }
     ]
   },

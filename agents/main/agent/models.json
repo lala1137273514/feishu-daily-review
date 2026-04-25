@@ -327,6 +327,30 @@
           "id": "deepseek-v4-pro",
           "name": "deepseek-v4-pro",
           "api": "openai-completions",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 8192
+        }
+      ]
+    },
+    "GLM": {
+      "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "apiKey": "sk-a7bd67b5b8524b4ebe3a76b73380a051",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "glm-5.1",
+          "name": "glm-5.1",
+          "api": "openai-completions",
           "reasoning": false,
           "input": [
             "text"

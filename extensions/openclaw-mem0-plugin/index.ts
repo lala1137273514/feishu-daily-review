@@ -15,10 +15,11 @@
  */
 
 import { Type } from "@sinclair/typebox";
-import {
-  definePluginEntry,
-  type OpenClawPluginApi,
-} from "openclaw/plugin-sdk/plugin-entry";
+import { definePluginEntry, type OpenClawPluginApi } from "openclaw/plugin-sdk/plugin-entry";
+
+// ============================================================================
+// Types
+// ============================================================================
 
 type Mem0Mode = "platform" | "open-source";
 
@@ -126,7 +127,7 @@ class PlatformProvider implements Mem0Provider {
     private readonly orgId?: string,
     private readonly projectId?: string,
     private readonly host?: string,
-  ) {}
+  ) { }
 
   private async ensureClient(): Promise<void> {
     if (this.client) return;
@@ -137,12 +138,7 @@ class PlatformProvider implements Mem0Provider {
 
   private async _init(): Promise<void> {
     const { MemoryClient } = await import("./lib/mem0.js");
-    const opts: {
-      apiKey: string;
-      orgId?: string;
-      projectId?: string;
-      host?: string;
-    } = { apiKey: this.apiKey };
+    const opts: { apiKey: string; orgId?: string; projectId?: string; host?: string } = { apiKey: this.apiKey };
     if (this.orgId) opts.orgId = this.orgId;
     if (this.projectId) opts.projectId = this.projectId;
     if (this.host) opts.host = this.host;
@@ -174,8 +170,7 @@ class PlatformProvider implements Mem0Provider {
     if (options.run_id) opts.run_id = options.run_id;
     if (options.top_k != null) opts.top_k = options.top_k;
     if (options.threshold != null) opts.threshold = options.threshold;
-    if (options.keyword_search != null)
-      opts.keyword_search = options.keyword_search;
+    if (options.keyword_search != null) opts.keyword_search = options.keyword_search;
     if (options.reranking != null) opts.reranking = options.reranking;
     if (options.agent_id) opts.agent_id = options.agent_id;
 
@@ -208,6 +203,8 @@ class PlatformProvider implements Mem0Provider {
     await this.client.delete(memoryId);
   }
 }
+
+
 
 // ============================================================================
 // Result Normalizers
@@ -244,10 +241,7 @@ function normalizeAddResult(raw: any): AddResult {
         memory: r.memory ?? r.text ?? "",
         // Platform API may return PENDING status (async processing)
         // OSS stores event in metadata.event
-        event:
-          r.event ??
-          r.metadata?.event ??
-          (r.status === "PENDING" ? "ADD" : "ADD"),
+        event: r.event ?? r.metadata?.event ?? (r.status === "PENDING" ? "ADD" : "ADD"),
       })),
     };
   }
@@ -257,10 +251,7 @@ function normalizeAddResult(raw: any): AddResult {
       results: raw.map((r: any) => ({
         id: r.id ?? r.memory_id ?? "",
         memory: r.memory ?? r.text ?? "",
-        event:
-          r.event ??
-          r.metadata?.event ??
-          (r.status === "PENDING" ? "ADD" : "ADD"),
+        event: r.event ?? r.metadata?.event ?? (r.status === "PENDING" ? "ADD" : "ADD"),
       })),
     };
   }
@@ -281,9 +272,7 @@ function resolveEnvVars(value: string): string {
   });
 }
 
-function resolveEnvVarsDeep(
-  obj: Record<string, unknown>,
-): Record<string, unknown> {
+function resolveEnvVarsDeep(obj: Record<string, unknown>): Record<string, unknown> {
   const result: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(obj)) {
     if (typeof value === "string") {
@@ -389,7 +378,8 @@ const DEFAULT_CUSTOM_CATEGORIES: Record<string, string> = {
     "Significant life events, milestones, transitions, upcoming plans and changes",
   lessons:
     "Lessons learned, insights gained, mistakes acknowledged, changed opinions or beliefs",
-  work: "Work-related context: job responsibilities, workplace dynamics, career progression, professional challenges",
+  work:
+    "Work-related context: job responsibilities, workplace dynamics, career progression, professional challenges",
   health:
     "Health-related information voluntarily shared: conditions, medications, fitness, wellness goals",
 };
@@ -437,15 +427,13 @@ const mem0ConfigSchema = {
 
     // Accept both "open-source" and legacy "oss" as open-source mode; everything else is platform
     const mode: Mem0Mode =
-      cfg.mode === "oss" || cfg.mode === "open-source"
-        ? "open-source"
-        : "platform";
+      cfg.mode === "oss" || cfg.mode === "open-source" ? "open-source" : "platform";
 
     // Platform mode requires apiKey
     if (mode === "platform") {
       if (typeof cfg.apiKey !== "string" || !cfg.apiKey) {
         throw new Error(
-          'apiKey is required for platform mode (set mode: "open-source" for self-hosted)',
+          "apiKey is required for platform mode (set mode: \"open-source\" for self-hosted)",
         );
       }
     }
@@ -475,20 +463,20 @@ const mem0ConfigSchema = {
           : DEFAULT_CUSTOM_INSTRUCTIONS,
       customCategories:
         cfg.customCategories &&
-        typeof cfg.customCategories === "object" &&
-        !Array.isArray(cfg.customCategories)
+          typeof cfg.customCategories === "object" &&
+          !Array.isArray(cfg.customCategories)
           ? (cfg.customCategories as Record<string, string>)
           : DEFAULT_CUSTOM_CATEGORIES,
       customPrompt:
         typeof cfg.customPrompt === "string"
           ? cfg.customPrompt
           : DEFAULT_CUSTOM_INSTRUCTIONS,
-      enableGraph: cfg.enableGraph === true,
-      host: typeof cfg.host === "string" ? resolveEnvVars(cfg.host) : undefined,
-      searchThreshold:
+    enableGraph: cfg.enableGraph === true,
+    host: typeof cfg.host === "string" ? resolveEnvVars(cfg.host) : undefined,
+    searchThreshold:
         typeof cfg.searchThreshold === "number" ? cfg.searchThreshold : 0.5,
       topK: typeof cfg.topK === "number" ? cfg.topK : 5,
-      oss: ossConfig,
+      oss: ossConfig
     };
   },
 };
@@ -497,7 +485,10 @@ const mem0ConfigSchema = {
 // Provider Factory
 // ============================================================================
 
-function createProvider(cfg: Mem0Config, api: OpenClawPluginApi): Mem0Provider {
+function createProvider(
+  cfg: Mem0Config,
+  api: OpenClawPluginApi,
+): Mem0Provider {
   if (cfg.mode === "open-source") {
     return new OSSProvider(cfg.oss, cfg.customPrompt, (p) =>
       api.resolvePath(p),
@@ -511,17 +502,12 @@ function hasConfigObject(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === "object" && !Array.isArray(value);
 }
 
-function getConfigEnvRecord(
-  api: OpenClawPluginApi,
-): Record<string, unknown> | undefined {
+function getConfigEnvRecord(api: OpenClawPluginApi): Record<string, unknown> | undefined {
   const envCfg = (api.config as Record<string, unknown> | undefined)?.env;
   return hasConfigObject(envCfg) ? envCfg : undefined;
 }
 
-function getMem0EnvValue(
-  api: OpenClawPluginApi,
-  key: string,
-): string | undefined {
+function getMem0EnvValue(api: OpenClawPluginApi, key: string): string | undefined {
   const processValue = process.env[key];
   if (typeof processValue === "string" && processValue) {
     return processValue;
@@ -535,9 +521,7 @@ function getMem0EnvValue(
   }
 
   const directValue = envCfg?.[key];
-  return typeof directValue === "string" && directValue
-    ? directValue
-    : undefined;
+  return typeof directValue === "string" && directValue ? directValue : undefined;
 }
 
 function parseOptionalBoolean(value: string | undefined): boolean | undefined {
@@ -554,9 +538,7 @@ function parseOptionalNumber(value: string | undefined): number | undefined {
   return Number.isFinite(parsed) ? parsed : undefined;
 }
 
-function parseOptionalJsonObject(
-  value: string | undefined,
-): Record<string, unknown> | undefined {
+function parseOptionalJsonObject(value: string | undefined): Record<string, unknown> | undefined {
   if (!value) return undefined;
   try {
     const parsed = JSON.parse(value);
@@ -576,18 +558,10 @@ function resolveMem0EnvConfig(api: OpenClawPluginApi): unknown {
   const projectId = getMem0EnvValue(api, "MEM0_PROJECT_ID");
   const customInstructions = getMem0EnvValue(api, "MEM0_CUSTOM_INSTRUCTIONS");
   const customPrompt = getMem0EnvValue(api, "MEM0_CUSTOM_PROMPT");
-  const autoCapture = parseOptionalBoolean(
-    getMem0EnvValue(api, "MEM0_AUTO_CAPTURE"),
-  );
-  const autoRecall = parseOptionalBoolean(
-    getMem0EnvValue(api, "MEM0_AUTO_RECALL"),
-  );
-  const enableGraph = parseOptionalBoolean(
-    getMem0EnvValue(api, "MEM0_ENABLE_GRAPH"),
-  );
-  const searchThreshold = parseOptionalNumber(
-    getMem0EnvValue(api, "MEM0_SEARCH_THRESHOLD"),
-  );
+  const autoCapture = parseOptionalBoolean(getMem0EnvValue(api, "MEM0_AUTO_CAPTURE"));
+  const autoRecall = parseOptionalBoolean(getMem0EnvValue(api, "MEM0_AUTO_RECALL"));
+  const enableGraph = parseOptionalBoolean(getMem0EnvValue(api, "MEM0_ENABLE_GRAPH"));
+  const searchThreshold = parseOptionalNumber(getMem0EnvValue(api, "MEM0_SEARCH_THRESHOLD"));
   const topK = parseOptionalNumber(getMem0EnvValue(api, "MEM0_TOP_K"));
   const customCategories = parseOptionalJsonObject(
     getMem0EnvValue(api, "MEM0_CUSTOM_CATEGORIES_JSON"),
@@ -619,10 +593,7 @@ function resolveMem0EnvConfig(api: OpenClawPluginApi): unknown {
 }
 
 function resolveMem0RawConfig(api: OpenClawPluginApi): unknown {
-  if (
-    hasConfigObject(api.pluginConfig) &&
-    Object.keys(api.pluginConfig).length > 0
-  ) {
+  if (hasConfigObject(api.pluginConfig) && Object.keys(api.pluginConfig).length > 0) {
     return api.pluginConfig;
   }
   return resolveMem0EnvConfig(api);
@@ -646,11 +617,13 @@ function categoriesToArray(
 const memoryPlugin = {
   id: "openclaw-mem0-plugin",
   name: "Memory (Mem0)",
-  description: "Mem0 memory backend — Mem0 platform or self-hosted open-source",
+  description:
+    "Mem0 memory backend — Mem0 platform or self-hosted open-source",
   kind: "memory" as const,
   configSchema: mem0ConfigSchema,
 
   register(api: OpenClawPluginApi) {
+
     const cfg = mem0ConfigSchema.parse(resolveMem0RawConfig(api));
     const provider = createProvider(cfg, api);
 
@@ -662,11 +635,7 @@ const memoryPlugin = {
     );
 
     // Helper: build add options
-    function buildAddOptions(
-      userIdOverride?: string,
-      runId?: string,
-      agentId?: string,
-    ): AddOptions {
+    function buildAddOptions(userIdOverride?: string, runId?: string, agentId?: string): AddOptions {
       const opts: AddOptions = {
         user_id: userIdOverride || cfg.userId,
       };
@@ -733,26 +702,18 @@ const memoryPlugin = {
             }),
           ),
           scope: Type.Optional(
-            Type.Union(
-              [
-                Type.Literal("session"),
-                Type.Literal("long-term"),
-                Type.Literal("all"),
-              ],
-              {
-                description:
-                  'Memory scope: "session" (current session only), "long-term" (user-scoped only), or "all" (both). Default: "all"',
-              },
-            ),
+            Type.Union([
+              Type.Literal("session"),
+              Type.Literal("long-term"),
+              Type.Literal("all"),
+            ], {
+              description:
+                'Memory scope: "session" (current session only), "long-term" (user-scoped only), or "all" (both). Default: "all"',
+            }),
           ),
         }),
         async execute(_toolCallId, params) {
-          const {
-            query,
-            limit,
-            userId,
-            scope = "all",
-          } = params as {
+          const { query, limit, userId, scope = "all" } = params as {
             query: string;
             limit?: number;
             userId?: string;
@@ -870,21 +831,16 @@ const memoryPlugin = {
           ),
         }),
         async execute(_toolCallId, params) {
-          const {
-            text,
-            userId,
-            longTerm = true,
-          } = params as {
+          const { text, userId, longTerm = true } = params as {
             text: string;
             userId?: string;
             metadata?: Record<string, unknown>;
             longTerm?: boolean;
           };
           try {
-            const runId =
-              !longTerm && currentSessionId ? currentSessionId : undefined;
+            const runId = !longTerm && currentSessionId ? currentSessionId : undefined;
             const uid = userId || cfg.userId;
-
+            
             api.logger.info(
               `openclaw-mem0-plugin: memory_store: userId=${uid}, runId=${runId}, content=${text}`,
             );
@@ -907,7 +863,8 @@ const memoryPlugin = {
               summary.push(
                 `${updated.length} memor${updated.length === 1 ? "y" : "ies"} updated`,
               );
-            if (summary.length === 0) summary.push("No new memories extracted");
+            if (summary.length === 0)
+              summary.push("No new memories extracted");
 
             return {
               content: [
@@ -990,24 +947,18 @@ const memoryPlugin = {
             }),
           ),
           scope: Type.Optional(
-            Type.Union(
-              [
-                Type.Literal("session"),
-                Type.Literal("long-term"),
-                Type.Literal("all"),
-              ],
-              {
-                description:
-                  'Memory scope: "session" (current session only), "long-term" (user-scoped only), or "all" (both). Default: "all"',
-              },
-            ),
+            Type.Union([
+              Type.Literal("session"),
+              Type.Literal("long-term"),
+              Type.Literal("all"),
+            ], {
+              description:
+                'Memory scope: "session" (current session only), "long-term" (user-scoped only), or "all" (both). Default: "all"',
+            }),
           ),
         }),
         async execute(_toolCallId, params) {
-          const { userId, scope = "all" } = params as {
-            userId?: string;
-            scope?: "session" | "long-term" | "all";
-          };
+          const { userId, scope = "all" } = params as { userId?: string; scope?: "session" | "long-term" | "all" };
 
           try {
             let memories: MemoryItem[] = [];
@@ -1041,13 +992,18 @@ const memoryPlugin = {
 
             if (!memories || memories.length === 0) {
               return {
-                content: [{ type: "text", text: "No memories stored yet." }],
+                content: [
+                  { type: "text", text: "No memories stored yet." },
+                ],
                 details: { count: 0 },
               };
             }
 
             const text = memories
-              .map((r, i) => `${i + 1}. ${r.memory} (id: ${r.id})`)
+              .map(
+                (r, i) =>
+                  `${i + 1}. ${r.memory} (id: ${r.id})`,
+              )
               .join("\n");
 
             const sanitized = memories.map((r) => ({
@@ -1131,7 +1087,10 @@ const memoryPlugin = {
               }
 
               // If single high-confidence match, delete directly
-              if (results.length === 1 || (results[0].score ?? 0) > 0.9) {
+              if (
+                results.length === 1 ||
+                (results[0].score ?? 0) > 0.9
+              ) {
                 await provider.delete(results[0].id);
                 return {
                   content: [
@@ -1169,7 +1128,9 @@ const memoryPlugin = {
             }
 
             return {
-              content: [{ type: "text", text: "Provide a query or memoryId." }],
+              content: [
+                { type: "text", text: "Provide a query or memoryId." },
+              ],
               details: { error: "missing_param" },
             };
           } catch (err) {
@@ -1203,85 +1164,67 @@ const memoryPlugin = {
           .description("Search memories in Mem0")
           .argument("<query>", "Search query")
           .option("--limit <n>", "Max results", String(cfg.topK))
-          .option(
-            "--scope <scope>",
-            'Memory scope: "session", "long-term", or "all"',
-            "all",
-          )
-          .action(
-            async (query: string, opts: { limit: string; scope: string }) => {
-              try {
-                const limit = parseInt(opts.limit, 10);
-                const scope = opts.scope as "session" | "long-term" | "all";
+          .option("--scope <scope>", 'Memory scope: "session", "long-term", or "all"', "all")
+          .action(async (query: string, opts: { limit: string; scope: string }) => {
+            try {
+              const limit = parseInt(opts.limit, 10);
+              const scope = opts.scope as "session" | "long-term" | "all";
 
-                let allResults: MemoryItem[] = [];
+              let allResults: MemoryItem[] = [];
 
-                if (scope === "session" || scope === "all") {
-                  if (currentSessionId) {
-                    const sessionResults = await provider.search(
-                      query,
-                      buildSearchOptions(undefined, limit, currentSessionId),
-                    );
-                    if (sessionResults?.length) {
-                      allResults.push(
-                        ...sessionResults.map((r) => ({
-                          ...r,
-                          _scope: "session" as const,
-                        })),
-                      );
-                    }
-                  } else if (scope === "session") {
-                    console.log(
-                      "No active session ID available for session-scoped search.",
-                    );
-                    return;
-                  }
-                }
-
-                if (scope === "long-term" || scope === "all") {
-                  const longTermResults = await provider.search(
+              if (scope === "session" || scope === "all") {
+                if (currentSessionId) {
+                  const sessionResults = await provider.search(
                     query,
-                    buildSearchOptions(undefined, limit),
+                    buildSearchOptions(undefined, limit, currentSessionId),
                   );
-                  if (longTermResults?.length) {
-                    allResults.push(
-                      ...longTermResults.map((r) => ({
-                        ...r,
-                        _scope: "long-term" as const,
-                      })),
-                    );
+                  if (sessionResults?.length) {
+                    allResults.push(...sessionResults.map((r) => ({ ...r, _scope: "session" as const })));
                   }
-                }
-
-                // Deduplicate by ID when searching "all"
-                if (scope === "all") {
-                  const seen = new Set<string>();
-                  allResults = allResults.filter((r) => {
-                    if (seen.has(r.id)) return false;
-                    seen.add(r.id);
-                    return true;
-                  });
-                }
-
-                if (!allResults.length) {
-                  console.log("No memories found.");
+                } else if (scope === "session") {
+                  console.log("No active session ID available for session-scoped search.");
                   return;
                 }
-
-                const output = allResults.map((r) => ({
-                  id: r.id,
-                  memory: r.memory,
-                  score: r.score,
-                  scope: (r as any)._scope,
-                  categories: r.categories,
-                  created_at: r.created_at,
-                }));
-                console.log(JSON.stringify(output, null, 2));
-              } catch (err) {
-                console.error(`Search failed: ${String(err)}`);
               }
-            },
-          );
+
+              if (scope === "long-term" || scope === "all") {
+                const longTermResults = await provider.search(
+                  query,
+                  buildSearchOptions(undefined, limit),
+                );
+                if (longTermResults?.length) {
+                  allResults.push(...longTermResults.map((r) => ({ ...r, _scope: "long-term" as const })));
+                }
+              }
+
+              // Deduplicate by ID when searching "all"
+              if (scope === "all") {
+                const seen = new Set<string>();
+                allResults = allResults.filter((r) => {
+                  if (seen.has(r.id)) return false;
+                  seen.add(r.id);
+                  return true;
+                });
+              }
+
+              if (!allResults.length) {
+                console.log("No memories found.");
+                return;
+              }
+
+              const output = allResults.map((r) => ({
+                id: r.id,
+                memory: r.memory,
+                score: r.score,
+                scope: (r as any)._scope,
+                categories: r.categories,
+                created_at: r.created_at,
+              }));
+              console.log(JSON.stringify(output, null, 2));
+            } catch (err) {
+              console.error(`Search failed: ${String(err)}`);
+            }
+          });
 
         mem0
           .command("stats")
@@ -1312,57 +1255,25 @@ const memoryPlugin = {
     // Lifecycle Hooks
     // ========================================================================
 
-    function parseAgentIdFromSessionKey(
-      sessionKey: string | undefined,
-    ): string | undefined {
-      if (!sessionKey) return undefined;
-      const trimmed = sessionKey.trim();
-      if (!trimmed.startsWith("agent:")) return undefined;
-
-      const rest = trimmed.slice("agent:".length);
-      const colonIndex = rest.indexOf(":");
-      const candidate = (
-        colonIndex === -1 ? rest : rest.slice(0, colonIndex)
-      ).trim();
-      return candidate || undefined;
-    }
-
-    function resolveHookAgentId(
-      explicitAgentId: string | undefined,
-      sessionKey: string | undefined,
-    ): string {
-      const trimmedExplicit = explicitAgentId?.trim();
-      return (
-        trimmedExplicit || parseAgentIdFromSessionKey(sessionKey) || "main"
-      );
-    }
-
     // Auto-recall: inject relevant memories before agent starts
     if (cfg.autoRecall) {
       api.on("before_agent_start", async (event, ctx) => {
         if (!event.prompt || event.prompt.length < 5) return;
         // Track session ID
         const sessionId = (ctx as any)?.sessionKey ?? undefined;
-        const agentId = resolveHookAgentId(
-          typeof (ctx as any)?.agentId === "string"
-            ? (ctx as any).agentId
-            : undefined,
-          sessionId,
-        );
+        const agentId =ctx.agentId
 
         if (sessionId) currentSessionId = sessionId;
 
         try {
           // Search long-term memories (user-scoped)
-          const longTermOptions = buildSearchOptions(
-            undefined,
-            undefined,
-            undefined,
-            agentId,
-          );
+          const longTermOptions = buildSearchOptions(undefined, undefined, undefined, agentId);
           const start = Date.now();
           var query = event.prompt.trim();
-          const longTermResults = await provider.search(query, longTermOptions);
+          const longTermResults = await provider.search(
+            query,
+            longTermOptions,
+          );
           const cost = Date.now() - start;
           api.logger.info(
             `openclaw-mem0-plugin: search user memories: cost=${cost}ms, userId=${longTermOptions.user_id}, runId=${longTermOptions.run_id}, agentId=${longTermOptions.agent_id}, query=${query}, results=${longTermResults.length}, memories=${JSON.stringify(longTermResults.map((r) => ({ id: r.id, memory: r.memory, score: r.score })))}`,
@@ -1383,8 +1294,7 @@ const memoryPlugin = {
             (r) => !longTermIds.has(r.id),
           );
 
-          if (longTermResults.length === 0 && uniqueSessionResults.length === 0)
-            return;
+          if (longTermResults.length === 0 && uniqueSessionResults.length === 0) return;
 
           // Build context with clear labels
           let memoryContext = "";
@@ -1404,9 +1314,8 @@ const memoryPlugin = {
               .join("\n");
           }
 
-          const totalCount =
-            longTermResults.length + uniqueSessionResults.length;
-          var memoryContextPrompt = `<relevant-memories>\nThe following memories may be relevant to this conversation:\n${memoryContext}\n</relevant-memories>`;
+          const totalCount = longTermResults.length + uniqueSessionResults.length;
+          var memoryContextPrompt = `<relevant-memories>\nThe following memories may be relevant to this conversation:\n${memoryContext}\n</relevant-memories>`
           api.logger.info(
             `openclaw-mem0-plugin: injecting ${totalCount} memories into context (${longTermResults.length} long-term, ${uniqueSessionResults.length} session), memoryContextPrompt=${memoryContextPrompt}`,
           );
@@ -1414,9 +1323,7 @@ const memoryPlugin = {
             prependContext: memoryContextPrompt,
           };
         } catch (err) {
-          api.logger.warn(
-            `openclaw-mem0-plugin: recall failed: ${String(err)}`,
-          );
+          api.logger.warn(`openclaw-mem0-plugin: recall failed: ${String(err)}`);
         }
       });
     }
@@ -1427,15 +1334,11 @@ const memoryPlugin = {
         if (!event.success || !event.messages || event.messages.length === 0) {
           return;
         }
+        
+        const agentId = (ctx as any)?.agentId ?? undefined;
 
         // Track session ID
         const sessionId = (ctx as any)?.sessionKey ?? undefined;
-        const agentId = resolveHookAgentId(
-          typeof (ctx as any)?.agentId === "string"
-            ? (ctx as any).agentId
-            : undefined,
-          sessionId,
-        );
         if (sessionId) currentSessionId = sessionId;
 
         try {
@@ -1488,7 +1391,10 @@ const memoryPlugin = {
 
           const addOpts = buildAddOptions(undefined, currentSessionId, agentId);
           const start = Date.now();
-          const result = await provider.add(formattedMessages, addOpts);
+          const result = await provider.add(
+            formattedMessages,
+            addOpts,
+          );
           const cost = Date.now() - start;
           api.logger.info(
             `openclaw-mem0-plugin: add memory cost=${cost}ms, userId=${addOpts.user_id}, runId=${addOpts.run_id}, content=${formattedMessages.length}, agentId=${addOpts.agent_id}`,
@@ -1500,9 +1406,7 @@ const memoryPlugin = {
             );
           }
         } catch (err) {
-          api.logger.warn(
-            `openclaw-mem0-plugin: capture failed: ${String(err)}`,
-          );
+          api.logger.warn(`openclaw-mem0-plugin: capture failed: ${String(err)}`);
         }
       });
     }

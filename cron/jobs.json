@@ -23,6 +23,43 @@
       "state": {
         "nextRunAtMs": 1777338000000
       }
+    },
+    {
+      "id": "f22e6aec-e81d-48bd-b014-d8a754093274",
+      "agentId": "main",
+      "sessionKey": "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "name": "B站每日热点视频",
+      "description": "每天早上10点搜索哔哩哔哩热点视频，汇总发给用户",
+      "enabled": true,
+      "createdAtMs": 1777180345026,
+      "updatedAtMs": 1777184281534,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 10 * * *",
+        "tz": "Asia/Shanghai",
+        "staggerMs": 900000
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "帮我搜索哔哩哔哩（B站）今天的热点/热门视频。用 web_search 搜索「哔哩哔哩 热门视频」或「bilibili 热门排行榜」，找到当日最热的视频列表。汇总成简洁的列表发给用户：每条包含视频标题、播放量/热度、UP主、简要描述。控制在10条以内，挑最热门的。"
+      },
+      "delivery": {
+        "mode": "announce",
+        "to": "ou_09a66f8f740a74d20369671da437aa06",
+        "channel": "feishu"
+      },
+      "state": {
+        "nextRunAtMs": 1777255462344,
+        "lastRunAtMs": 1777184186107,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 95427,
+        "lastDelivered": true,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0
+      }
     }
   ]
 }

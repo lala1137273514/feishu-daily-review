@@ -14,17 +14,19 @@
 
 **澄清长度限制**：≤ 2 句 + 3 个选项
 
-### 步骤 1 — 存档原文到 raw/docs/（只读）
-1. 复制原文到 raw/docs/ 目录
-   - 飞书文档 → feishu_drive_file(action=copy, type=docx, folder_token=WqLsfGX0IlboQGdm4p8cwvk0nxu)
-   - Wiki 节点 → 先 feishu_wiki_space_node(action=get) 解析出 obj_token，再复制
-   - 多维表格 → feishu_drive_file(action=copy, type=bitable)
-2. 如果原文是会议纪要/录音转写 → 复制到 raw/transcripts/（folder_token=WM1DfyNozlwZqJdVLYkcIlLFnuc）
-3. 记录存档位置
-4. **获取原文元数据** → feishu_drive_file(action=get_meta, request_docs=[{doc_token: 原文token, doc_type: source_type}])
-   - 记录原文的 `modified_time`，用于写入 source 页的 `source_modified_at` 字段
+### 步骤 1 — 获取原文元数据
+1. **获取原文元数据** → feishu_drive_file(action=get_meta, request_docs=[{doc_token: 原文token, doc_type: source_type}])
+   - 记录原文的 `modified_time`（**必须是 ISO 8601 完整格式，含时分秒**，如 `2026-04-26T11:53:10Z`），用于写入 source 页的 `source_modified_at` 字段
+   - ⚠️ 禁止只写日期（如 `2026-04-19`），否则同一天内的多次更新无法区分
+2. **确定 source_folder_token** → 从原文元数据的 `parent_token` 获取原文所在文件夹 token
+   - 如果 parent_token 不在产品总文档文件夹（P7IwfC2U9lzngXdXgAqcej77nIb）的子目录中 → 向用户确认并手动指定
+   - 记录 `source_folder_token`，用于写入 source 页 frontmatter
+3. **记录原文所在文件夹的 modified_time** → 用于更新 Wiki Index 的 `## Folder Timestamps` 区块
+   - 同时记录所有从 source_root 到原文所在文件夹的路径上每个文件夹的 modified_time
 
-### 步骤 2 — 从 raw/docs/ 读取原文做拆分
+> ⚠️ **已废弃 raw/docs/ 存档步骤**。ingest 时直接读原文，不再复制到 raw/docs/。原文始终在产品总文档文件夹中，随时可读。
+
+### 步骤 2 — 直接读取原文做拆分
 
 **⚠️ 上下文保护：长文档分流规则**
 
@@ -74,10 +76,12 @@ sessions_send(
 
 #### 正常读取流程
 
-1. feishu_fetch_doc 读取刚复制的存档版
+1. feishu_fetch_doc 直接读取原文（doc_id = source_doc_token）
 2. 如果原文附带多维表格 → feishu_bitable_app_table_record(action=list) 读取记录
    - 记录 `record_count`，用于写入 dataset 页的 frontmatter
 3. 判断长度 → ≤5000 字自己分析 / >5000 字交 wiki-reader 分析
+
+> ⚠️ 不再从 raw/docs/ 存档版读取，直接读原文即可
 
 ### 步骤 3 — 向用户汇报核心要点，征询侧重点
 1. 用 1-3 句概括原文核心
@@ -116,13 +120,15 @@ sessions_send(
 
 **Source 页必须包含：**
 - `source_doc_token`: 原文token（步骤0或步骤1获取）
-- `source_modified_at`: 原文最后修改时间（步骤1获取）
+- `source_modified_at`: 原文最后修改时间（步骤1获取，**必须是 ISO 8601 完整格式含时分秒**，如 `2026-04-26T11:53:10Z`）
 - `source_type`: 原文类型（docx/sheet/bitable/wiki）
+- `source_folder_token`: 原文所在文件夹token（步骤1获取，用于文件夹覆盖率检查）
 - `ingest_version`: 首次为 v1，re-ingest时递增
-- `raw`: raw存档token
 - `version`: v1
 - `status`: current
 - `last_reviewed`: 今天日期
+
+> ⚠️ `raw` 字段已废弃，新创建的 source 页不再写入此字段。旧 source 页中的 `raw` 字段保留不删（兼容历史数据）。
 
 **非Source 页必须包含：**
 - `version`: v1
@@ -137,9 +143,13 @@ sessions_send(
 ### 步骤 7 — 更新导航
 1. feishu_update_doc(mode=append, doc_id=LHL4d4mX4oGGjQxpksLcKGK8nue) 追加 Wiki Index 条目
    - 每个条目附加 `v1` `current` `scope: v1.0` 等状态标记
-2. feishu_update_doc(mode=append, doc_id=QeBHdsMS4oWhiGxiDEPck9bxn7f) 追加 Wiki Log
+2. feishu_update_doc 更新 Wiki Index 的 `## Folder Timestamps` 区块
+   - 把步骤1中收集的所有文件夹 modified_time 写入/更新
+   - 如果是首次 → 全量写入
+   - 如果已有 → 更新有变化的文件夹时间
+3. feishu_update_doc(mode=append, doc_id=QeBHdsMS4oWhiGxiDEPck9bxn7f) 追加 Wiki Log
    - Log 条目包含 frontmatter tracking 信息
-3. 导航更新失败 → 向用户明确报告
+4. 导航更新失败 → 向用户明确报告
 
 ### 步骤 8 — 向用户报告
 1. 新建了哪些页（带链接）
@@ -174,9 +184,12 @@ sessions_send(
 3. 在 source 页的"版本记录"章节追加：
    - v2 (YYYY-MM-DD): 更新说明（简要描述改了什么）
 
-### 步骤 R2 — 更新 raw 存档
-1. 重新复制原文到 raw/docs/（覆盖旧存档或创建新存档）
-2. 更新 source 页的 `raw` 字段
+### 步骤 R2 — 更新 source_folder_token（如有变化）
+1. 检查原文是否移到了新文件夹（parent_token 变化）
+2. 如果文件夹变了 → 更新 source 页的 `source_folder_token`
+3. 如果没变 → 不动
+
+> ⚠️ **已废弃 raw 存档更新步骤**。不再重新复制到 raw/docs/。
 
 ### 步骤 R3 — 追溯并更新关联页
 1. 扫描 Wiki Index，找出所有 `derived_from` 包含该 source 页 token 的 concept/capability/scenario 页
@@ -187,7 +200,8 @@ sessions_send(
 
 ### 步骤 R4 — 更新导航
 1. 更新 Wiki Index 中相关条目的版本标记
-2. 追加 Wiki Log：记录 re-ingest 事件
+2. 更新 Wiki Index 的 `## Folder Timestamps` 区块 — 更新原文路径上所有文件夹的 modified_time
+3. 追加 Wiki Log：记录 re-ingest 事件
 
 ### 步骤 R5 — 向用户报告
 1. 哪些页面被更新了（source + 关联页）

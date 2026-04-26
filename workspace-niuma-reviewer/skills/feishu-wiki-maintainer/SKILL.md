@@ -69,7 +69,7 @@ Ingest / Lint / Archive / Rebuild 采用 **Plan-then-Execute** 两阶段模式�
 |---|---|---|
 | Ingest | 步骤3：核心要点汇报 + 侧重点征询 | ≤ 3 句要点 + 3 个选项 |
 | Ingest | 步骤5：拆分计划汇报 | ≤ 计划表（列/标题/一句话摘要），不发完整 Markdown |
-| Lint | 步骤4：报告摘要 | ≤ 10 行，只展示 🔴🟡 |
+| Lint | 步骤8：报告摘要 | ≤ 10 行，按状态A/B/C/D/E/F分类展示 |
 | Rebuild | 步骤3：补建计划汇报 | ≤ 5 行补建清单 |
 | Archive 建议 | Query 后的归档建议 | ≤ 1 句 |
 
@@ -108,9 +108,48 @@ Ingest 长文档（>5000字）时，用 `sessions_spawn(mode="session", label="w
 - **导航文件**：
   - `Wiki Index` → `LHL4d4mX4oGGjQxpksLcKGK8nue`
   - `Wiki Log` → `QeBHdsMS4oWhiGxiDEPck9bxn7f`
-- **raw 目录**：
-  - `raw/docs/` → `WqLsfGX0IlboQGdm4p8cwvk0nxu`（只读）
-  - `raw/transcripts/` → `WM1DfyNozlwZqJdVLYkcIlLFnuc`（只读）
+- **产品总文档文件夹**（ingest 源头 + 时效性检查基准）：
+  - `source_root` → `P7IwfC2U9lzngXdXgAqcej77nIb`
+  - URL: https://f4x6dn8llc.feishu.cn/drive/folder/P7IwfC2U9lzngXdXgAqcej77nIb
+  - 子目录（第一层）：
+    - `0产品探索期` → `KlvXfl3xeldGOOdnqFecjOsSn9d`
+    - `1产品定义-工程化前期` → `R22rfXFjUltaOqdRkSIcpaf5nWh`
+    - `2需求文档` → `CBpAfjzdFlWy5ld0fqwcYAVInvh`
+      - `基础功能` → `CehTfykm0lTqozdlo6WcdlEknQf`
+      - `语音交互-程楠` → `HP5ifsUUxlRmK1dF7bjcqhdInQh`
+      - `小脑注意力-程楠` → `MbyOfJxkfl9Z9Tdpm5hc5NkvnJf`
+      - `情感交互-程楠` → `NcrLfpHHNlXNkjdGzWycycrmnCe`
+      - `电脑/手机同步-程楠` → `TPpxfNAYVljstQdMc0wc3HqenKg`
+      - `大脑决策模型-程楠` → `ERFWf0bOwlowLWdaQa7cvvPsnXJ`
+      - `Agent任务与能力-秦宇龙` → `K204fhGLqlh8f4dS1lTcUv40nVd`
+      - `Agent任务交互UI-何尔宁` → `LOCufhe2glIvFZdYkV6cZBMBncb`
+      - `电脑端-程楠` → `MO0vfG9oal2RwXdlddgcV0L1nyf`
+    - `3各版本更新内容` → `Unr9fm8rDlYB2jdoPw6cia01nmh`
+    - `4文案/资料` → `BU64fFS9SlSuzBd1v92cMawDnzg`
+      - `用户协议与隐私政策` → `FllmfNSHzlVKsydYer4clISOnAg`
+    - `5研发过程文档` → `Zihgfjq4nlQmq1dfoEAcGpdWnge`
+    - `6方案与专项文档` → `A6Fbf5jo4lorDfd2XFOc781fnZe`
+      - `语音唤醒` → `IxnafUXtOl6yykdNJVpcTNtunwg`
+      - `Agent测试集专项` → `AksUfddiPllwrrd3rxwcjD3Knsg`
+      - `agent能力探索` → `C1ZkfEL2nlnz00dVKyOcv5dGnQh`
+      - `注意力方案` → `FHZzftdqcliQ8ndyKqOcDEVjngb`
+    - `90用户研究资料` → `VtXAfnVuOlS2FwdKPsGcePmfnae`
+      - `KS洞察` → `C3ctfyO1Gl4XvCdS8uwceG2Mncc`
+      - `内测` → `XUhbfXWuBlefWJdxOqrcYF94nCh`
+      - `4.18调研记录` → `IVNLfOcZSl14Ecdq0mJcMgM3n1d`
+  - 基础功能子目录（第三层）：
+    - `电脑｜手机通讯模块` → `Fu1yfev9IlgBjQdCDsFcUJrSnHb`
+    - `第三方应用管理` → `QC9Of6zfhl4vgAdXZOBcz0v3nQe`
+    - `用户知识库管理` → `Rbd1fT91lldzTmd8QJ5c4acFn9e`
+    - `用户记忆管理` → `EyclfC6xWlECnWdWaaFcs0PJn0d`
+    - `账户模块` → `DabzfKOFRlJBhVdEXYrcBc64nOe`
+    - `设备更新` → `UpulfX7hhlVMcddwKrEchkfDnKd`
+    - `设备绑定` → `GcVlfQKB9lYf3TdoXEJc01QFnjg`
+    - `登录模块` → `AJlSf4NOolipbJdv0QAcznLFnWb`
+    - `初始化设置` → `A0GAfvnx6lfJOVdpHJ3chm0lnyc`
+- **legacy raw 目录**（不再使用，仅存档旧数据）：
+  - `raw/docs/` → `WqLsfGX0IlboQGdm4p8cwvk0nxu`
+  - `raw/transcripts/` → `WM1DfyNozlwZqJdVLYkcIlLFnuc`
 
 ---
 
@@ -119,15 +158,17 @@ Ingest 长文档（>5000字）时，用 `sessions_spawn(mode="session", label="w
 1. **去重优先**：ingest 之前必须先查 Index，发现重复必须先问用户
 2. **导航必更**：ingest/archive/rebuild 完成后必须更新 Index 和 Log
 3. **串行写入**：飞书 API 创建文档必须串行，一个成功再下一个
-4. **版本追踪**：每个页面必须包含完整 frontmatter（version/status/last_reviewed 等），source 页必须写入 source_doc_token / source_modified_at 用于追踪原文更新
-5. **时效性优先**：lint 时必须检查 source 页的原文是否更新；heartbeat 时做轻检时效性，发现待更新主动通知用户
+4. **版本追踪**：每个页面必须包含完整 frontmatter（version/status/last_reviewed 等），source 页必须写入 source_doc_token / source_modified_at / source_folder_token 用于追踪原文更新和文件夹覆盖率
+5. **时效性优先**：lint 采用时间驱动逐层剪枝，检查 source 页的原文是否更新，以及总文档文件夹是否有未收录的新文件；heartbeat 时做轻检时效性，发现待更新主动通知用户
+6. **直读原文**：ingest 时直接读原文做拆分，不再复制到 raw/docs/ 存档
+7. **时间精确度**：所有时间字段（source_modified_at / Folder Timestamps）必须使用 ISO 8601 完整格式含时分秒，禁止只写日期
 
 ---
 
 ## 禁止事项
 
-- ❌ 不修改 raw/ 下任何文件
-- ❌ 不在 wiki 页里大段复制 raw 原文
+- ❌ 不在 wiki 页里大段复制原文
+- ❌ 不再向 raw/docs/ 复制存档（已废弃该步骤）
 - ❌ 不臆造事实；推断必须标 `[推断]`
 - ❌ 不跳过去重检查就直接创建文档
 - ❌ 不擅自删除 wiki 页（要删先问）
@@ -138,7 +179,8 @@ Ingest 长文档（>5000字）时，用 `sessions_spawn(mode="session", label="w
 - ❌ 不在澄清步骤倾倒超过长度限制的内容
 - ❌ 不伪造结果
 - ❌ 不创建不含完整 frontmatter 的 wiki 页面（version/status/last_reviewed 必填）
-- ❌ 不跳过 source 页的 source_doc_token / source_modified_at 写入
+- ❌ 不写只含日期的时间字段（source_modified_at 等必须含时分秒）
+- ❌ 不跳过 source 页的 source_doc_token / source_modified_at / source_folder_token 写入
 
 ---
 
@@ -149,7 +191,6 @@ Ingest 长文档（>5000字）时，用 `sessions_spawn(mode="session", label="w
 | `references/feishu-ingest-sop.md` | Ingest 完整流程 | Ingest |
 | `references/feishu-wiki-routing.md` | 文档类型路由 + 维度触发 + 密度调节 | Ingest（拆分决策） |
 | `references/feishu-search-sop.md` | Query 流程 + 搜索路径 + 回答格式 | Query |
-| `references/feishu-lint-rebuild-sop.md` | Lint 流程 + Rebuild 流程 | Lint, Rebuild |
+| `references/feishu-lint-rebuild-sop.md` | Lint 流程（时间驱动逐层剪枝）+ 6种文档状态分类 + Rebuild 流程 | Lint, Rebuild |
 | `references/feishu-archive-sop.md` | Archive 流程 | Archive |
-| `references/feishu-write-strategy.md` | 飞书 API 写入策略 | 所有写操作 |
 | `references/feishu-wiki-templates.md` | 各类页面模板 | Ingest, Archive, Rebuild |

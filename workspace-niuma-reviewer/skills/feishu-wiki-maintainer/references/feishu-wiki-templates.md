@@ -20,10 +20,12 @@
 | 字段 | 含义 | 说明 |
 |------|------|------|
 | `source_doc_token` | 原文文档token | 用于 feishu_drive_file get_meta 查询原文是否更新 |
-| `source_modified_at` | ingest时原文最后修改时间 | ISO 8601格式，用于与原文当前时间对比 |
+| `source_modified_at` | ingest时原文最后修改时间 | **必须是 ISO 8601 完整格式含时分秒**（如 `2026-04-26T11:53:10Z`），禁止只写日期 |
 | `source_type` | 原文类型 | docx / sheet / bitable / wiki |
+| `source_folder_token` | 原文所在文件夹token | 用于文件夹覆盖率检查，识别未收录的新文档 |
 | `ingest_version` | 快照版本号 | v1 / v2 / ...，每次re-ingest递增 |
-| `raw` | raw存档token | raw/docs/中的存档文件token |
+
+> ⚠️ `raw` 字段已废弃，新 source 页不再写入。旧页面中的 `raw` 字段保留不删。
 
 ### Concept 页专有字段
 
@@ -83,8 +85,8 @@ last_reviewed: YYYY-MM-DD
 source_doc_token: 原文token
 source_modified_at: YYYY-MM-DDTHH:MM:SS+08:00
 source_type: docx
+source_folder_token: 原文所在文件夹token
 ingest_version: v1
-raw: raw存档token
 
 ---
 
@@ -339,18 +341,60 @@ record_count: 数字
 - source:
   - 飞书文档链接或标题
   - source_doc_token: token
-  - source_modified_at: 时间戳
+  - source_modified_at: 时间戳（ISO 8601 完整格式）
+  - source_folder_token: 文件夹token
 - new pages:
   - sources/xxx (token)
   - capabilities/xxx (token)
   - concepts/xxx (token)
   - scenarios/xxx (token)
 - frontmatter tracking:
-  - 所有source页已写入 source_doc_token / source_modified_at
+  - 所有source页已写入 source_doc_token / source_modified_at / source_folder_token
   - 所有非source页已写入 derived_from
+- Folder Timestamps: 已更新（列出更新的文件夹路径）
 - key findings:
   - 发现 1
   - 发现 2
 - TODO:
   - 待处理事项 1
 ```
+
+## Lint Log Template
+
+```markdown
+## [YYYY-MM-DD] lint | 时效性检查
+
+- 状态A（原文有更新）: N 个
+  - [source页标题] → 原文 [当前时间]，快照 [快照时间] → [仅更新时间 / 建议 re-ingest]
+- 状态B（未收录）: N 个
+  - [文件名] → 位于 [子目录名]
+- 状态C（同名不同token）: N 个
+  - [source页标题] → 旧token → 新token
+- 状态D（无变化）: N 个
+- 状态E（废弃）: N 个
+- 状态F（旧版本）: N 个
+- Folder Timestamps: 已更新 / 首次建立
+- 修复操作:
+  - [具体操作列表]
+- TODO:
+  - 待处理事项
+```
+
+## Folder Timestamps Template
+
+在 Wiki Index 底部维护此区块，记录产品总文档文件夹（source_root）中每个文件夹的 modified_time 基线。用于 lint 的时间驱动逐层剪枝。
+
+```markdown
+## Folder Timestamps
+- source_root (P7IwfC2U9lzngXdXgAqcej77nIb): 2026-04-26T11:25:10Z
+  - 0产品探索期 (KlvXfl3xeldGOOdnqFecjOsSn9d): 2026-04-26T09:40:39Z
+  - 1产品定义 (R22rfXFjUltaOqdRkSIcpaf5nWh): 2026-04-26T08:28:39Z
+  - 2需求文档 (CBpAfjzdFlWy5ld0fqwcYAVInvh): 2026-04-26T11:25:10Z
+    - 基础功能 (CehTfykm0lTqozdlo6WcdlEknQf): 2026-04-26T11:50:59Z
+    - 语音交互 (HP5ifsUUxlRmK1dF7bjcqhdInQh): 2026-04-26T11:25:10Z
+    ...
+```
+
+**更新时机**：每次 ingest / re-ingest / lint 完成后都必须更新。
+
+**时间格式**：必须是 ISO 8601 完整格式含时分秒（如 `2026-04-26T11:25:10Z`），禁止只写日期。

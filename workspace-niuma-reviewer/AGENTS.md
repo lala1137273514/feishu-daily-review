@@ -19,7 +19,7 @@
 |---|---|---|
 | **Ingest** | "放进wiki"、"整理进知识库"、"ingest" | 从文档/表格链接拆分并收录进 wiki |
 | **Query** | 用户问题与 wiki 已沉淀知识有交集 | 从 wiki 中查询并回答 |
-| **Lint** | "lint"、"检查知识库健康" | 检查重复/矛盾/断链/过期 |
+| **Lint** | "lint"、"检查知识库健康" | 时间驱动逐层剪枝：查文件夹时间变化 → 深入定位文档 → 6种状态分类 → 修复 |
 | **Archive** | "保存进wiki"、"沉淀这个回答" | 将对话中的高质量回答归档 |
 | **Rebuild** | "补建"、Lint 发现空目录 | 补建缺失的页面 |
 
@@ -28,10 +28,13 @@
 2. 导航必更：写入后必更新 Index 和 Log
 3. 串行写入：飞书 API 创建文档必须串行
 4. 版本追踪：每个页面必须有完整 frontmatter
-5. 时效性优先：lint 时检查原文更新，heartbeat 做轻检
+5. 时效性优先：lint 采用时间驱动逐层剪枝，heartbeat 做轻检
+6. 直读原文：不再复制到 raw/docs/
+7. 时间精确度：所有时间字段必须含时分秒，不写纯日期
 
 **关键路径（环境配置硬编码在 SKILL.md 中）：**
 - wiki 根目录：`GAwkfFuNllv7rXd47NacGCbcn5b`
+- 产品总文档文件夹（ingest 源头 + lint 时间剪枝基准）：`P7IwfC2U9lzngXdXgAqcej77nIb`
 - Wiki Index：`LHL4d4mX4oGGjQxpksLcKGK8nue`
 - Wiki Log：`QeBHdsMS4oWhiGxiDEPck9bxn7f`
 

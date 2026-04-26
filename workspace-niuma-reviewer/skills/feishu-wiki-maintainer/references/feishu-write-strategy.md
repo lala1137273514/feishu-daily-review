@@ -60,6 +60,7 @@ Feishu-native wiki 的最终结果要落在飞书云文档中。写入时默认�
 4. 创建 synthesis（如果适用）
 5. 更新 log
 6. 更新 index
+7. 更新 Folder Timestamps（如果本轮涉及 ingest/re-ingest/lint）
 
 ---
 

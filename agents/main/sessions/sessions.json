@@ -2113,7 +2113,7 @@
   },
   "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06": {
     "sessionId": "0f8c49bd-6c01-4489-9ac6-8364bcfc348b",
-    "updatedAt": 1777140484923,
+    "updatedAt": 1777170614006,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
@@ -2669,13 +2669,13 @@
       ],
       "version": 0
     },
-    "status": "done",
-    "startedAt": 1777140469406,
+    "status": "running",
+    "startedAt": 1777170396470,
     "modelProvider": "GLM",
     "model": "glm-5.1",
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1777140469376,
+      "generatedAt": 1777170393752,
       "sessionId": "0f8c49bd-6c01-4489-9ac6-8364bcfc348b",
       "sessionKey": "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
       "provider": "glm",
@@ -3230,18 +3230,16 @@
       }
     },
     "totalTokensFresh": true,
-    "cacheRead": 127,
+    "cacheRead": 5119,
     "cacheWrite": 0,
     "fallbackNoticeSelectedModel": "glm/glm-5.1",
     "fallbackNoticeActiveModel": "GLM/glm-5.1",
     "fallbackNoticeReason": "selected model unavailable",
     "contextTokens": 200000,
-    "inputTokens": 55031,
-    "outputTokens": 221,
+    "inputTokens": 50406,
+    "outputTokens": 534,
     "estimatedCostUsd": 0,
-    "totalTokens": 55158,
-    "endedAt": 1777140484831,
-    "runtimeMs": 15425
+    "totalTokens": 55525
   },
   "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06": {
     "sessionId": "089e4a64-4573-43a6-90d6-fda651140709",

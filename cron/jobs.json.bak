@@ -32,7 +32,7 @@
       "description": "每天早上10点搜索哔哩哔哩热点视频，汇总发给用户",
       "enabled": true,
       "createdAtMs": 1777180345026,
-      "updatedAtMs": 1777255546728,
+      "updatedAtMs": 1777276083448,
       "schedule": {
         "kind": "cron",
         "expr": "0 10 * * *",
@@ -43,22 +43,54 @@
       "wakeMode": "now",
       "payload": {
         "kind": "agentTurn",
-        "message": "帮我搜索哔哩哔哩（B站）今天的热点/热门视频。用 web_search 搜索「哔哩哔哩 热门视频」或「bilibili 热门排行榜」，找到当日最热的视频列表。汇总成简洁的列表发给用户：每条包含视频标题、播放量/热度、UP主、简要描述。控制在10条以内，挑最热门的。"
+        "message": "搜索哔哩哔哩（B站）今天的热点/热门视频。\n\n步骤：\n1. 用 web_search 搜索「bilibili 热门视频 今日」和「B站 全站日榜」\n2. 用 web_search 搜索热门视频标题+bilibili，获取BV号链接（最多搜3-4次）\n3. 总搜索次数不超过6次\n\n输出要求（必须严格遵守）：\n\n第一步：用 feishu_im_user_message 工具发送富文本消息，参数：\n- action: send\n- receive_id_type: open_id\n- receive_id: ou_09a66f8f740a74d20369671da437aa06\n- msg_type: post\n- content: 合法的JSON字符串\n\ncontent JSON结构（替换占位符）：\n{\"zh_cn\":{\"title\":\"🦞 B站每日热点视频速报 | {日期}\",\"content\":[[{\"tag\":\"text\",\"text\":\"1. \"},{\"tag\":\"a\",\"text\":\"{视频标题}\",\"href\":\"https://www.bilibili.com/video/{BV号}\"},{\"tag\":\"text\",\"text\":\" | 播放{播放量} | UP主:{UP主} | {简述}\"}],...更多视频...,[{\"tag\":\"text\",\"text\":\"\\n📌 {一句话趋势点评}🦞\"}]]}}\n\n规则：\n- 每个视频占一行（content数组的一个子数组）\n- 序号用tag:text，标题用tag:a超链接（有BV号时），没有BV号的标题用tag:text\n- 最后一个子数组放趋势点评\n- 8-10条视频，只挑最热门的\n- 不要编造BV链接\n- 超时优先保证能发出去！宁可少几条也要完成发送",
+        "timeoutSeconds": 180
       },
       "delivery": {
-        "mode": "announce",
-        "to": "ou_09a66f8f740a74d20369671da437aa06",
-        "channel": "feishu"
+        "mode": "none",
+        "channel": "feishu",
+        "to": "ou_09a66f8f740a74d20369671da437aa06"
       },
       "state": {
         "nextRunAtMs": 1777341862344,
-        "lastRunAtMs": 1777255462349,
+        "lastRunAtMs": 1777271520943,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 84379,
-        "lastDelivered": true,
-        "lastDeliveryStatus": "delivered",
-        "consecutiveErrors": 0
+        "lastDurationMs": 108611,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "c04ed3eb-166c-43fd-9888-7352b3279b56",
+      "agentId": "niuma-reviewer",
+      "sessionKey": "agent:niuma-reviewer:feishu:direct:ou_f782614d9ca28102487637db4428f5b2",
+      "name": "wiki-轻检",
+      "description": "Wiki时效性轻检：每天09:00+18:00北京时间，查文件夹+抽查source页原文时间。状态A/B/C自动处理，事后通知owner。",
+      "enabled": true,
+      "createdAtMs": 1777276324675,
+      "updatedAtMs": 1777276324675,
+      "schedule": {
+        "expr": "0 1,10 * * *",
+        "kind": "cron",
+        "tz": "UTC",
+        "staggerMs": 900000
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "执行Wiki时效性轻检。\n\n步骤：\n1. 读Wiki Index（doc_id: LHL4d4mX4oGGjQxpksLcKGK8nue），提取所有source页的source_doc_token和source_modified_at\n2. 读skills/feishu-wiki-maintainer/SKILL.md、skills/feishu-wiki-maintainer/references/feishu-ingest-sop.md、skills/feishu-wiki-maintainer/references/feishu-wiki-routing.md 获取SOP\n3. 查根目录（P7IwfC2U9lzngXdXgAqcej77nIb）+ 8个一级子目录的当前modified_time\n4. 抽查5个关键source页原文的latest_modify_time：PCsdd7jymo4wLcx7kTYcq0mNnrg, PwWzd0RWHoF0jSxe1nMcJrXfnYc, WFLCdcIidoMVHWxCWgFczzxDnlg, Ct0Ddxx2HooR0Px35AMcL3vnnSe, EEMcdynG4o52qhxQPvPcU6ZFn8c\n5. 比对：文件夹时间有无变化 / source页原文时间是否与Index记录一致\n6. 发现异常时自动处理：\n   - 状态A（原文有更新）：自动re-ingest，更新source页内容+frontmatter+Index\n   - 状态B（新文档未收录）：自动ingest，建source页+按路由拆concept/capability+更新Index和Log\n   - 状态C（source_doc_token需更新）：自动修正Index中的token\n   - 时间不一致：自动修正Index中的source_modified_at\n7. 处理完后，通过飞书DM通知owner（ou_f782614d9ca28102487637db4428f5b2），列出：\n   - 处理了哪些文档（A/B/C/时间修正）\n   - 创建了哪些新页\n   - 无异常则不通知\n\n注意：所有时间必须ISO 8601完整格式含时分秒。串行执行写操作，不并发。",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "feishu",
+        "to": "ou_f782614d9ca28102487637db4428f5b2"
+      },
+      "state": {
+        "nextRunAtMs": 1777284127606
       }
     }
   ]

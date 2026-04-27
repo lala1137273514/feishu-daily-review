@@ -9,21 +9,26 @@
 2. 检查 source_root 根目录 (`P7IwfC2U9lzngXdXgAqcej77nIb`) 当前 modified_time
 3. 对比 Folder Timestamps 基线
 4. **根目录没变 → HEARTBEAT_OK，静默退出**
-5. **根目录变了 → 逐层剪枝深入 → 定位状态 A/B/C 文档 → 飞书消息通知用户**
+5. **根目录变了 → 逐层剪枝深入 → 定位状态 A/B/C 文档 → 自动处理 → 事后通知 owner**
 
-### 通知格式（仅在发现问题时发送）
-> ⚠️ Wiki 时效性提醒：
+### 自动处理规则
+- 状态A（原文有更新）：自动 re-ingest，更新 source 页内容+frontmatter+Index
+- 状态B（新文档未收录）：自动 ingest，建 source 页+按路由拆 concept/capability+更新 Index 和 Log
+- 状态C（source_doc_token需更新）：自动修正 Index 中的 token
+- 时间不一致：自动修正 Index 中的 source_modified_at
+- 状态D/E/F：跳过
+
+### 通知格式（仅在发现并处理了问题时发送）
+> 📚 Wiki 时效性处理完成：
 > 
-> 📄 以下原文有更新（状态A）：
-> - [source页标题] → 原文 [当前时间]，快照 [快照时间]
+> 🔄 已 re-ingest（状态A）：
+> - [source页标题] → 原文更新至 [当前时间]，source页已更新
 > 
-> 🆕 以下文件未收录（状态B）：
-> - [文件名] → 位于 [子目录名]
+> 🆕 已 ingest（状态B）：
+> - [文件名] → 新建 [source页+concept/capability页]
 > 
-> ⚠️ 以下需更新token（状态C）：
-> - [source页标题] → source_doc_token需更新
-> 
-> 回复"更新"执行，回复"跳过"暂时忽略。
+> ✅ 已修正（状态C/时间）：
+> - [source页标题] → token/时间已修正
 
 ### 不打扰条件
-- 根目录时间与基线一致 → 不发消息
+- 无异常 → 不发消息

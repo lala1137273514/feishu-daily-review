@@ -148,18 +148,23 @@ Query 不是"去原始资料里重新研究一遍"，而是：
 
 ### 引用来源格式
 
+所有引用来源必须使用**可点击的 Markdown 链接**格式，并附上时间字段：
+
+- source页：显示 `source_modified_at`（原文最后修改时间）
+- 非source页：显示 `last_reviewed`（wiki页最后审视时间）
+
 ```
 **引用来源**：
-- `目录/页面标题` — 一句话说明该页面贡献了什么信息
-- `目录/页面标题` — 一句话说明该页面贡献了什么信息
+- 目录/[页面标题](飞书URL) — 一句话说明 | source_modified_at: 2026-04-27T04:05:25Z
+- 目录/[页面标题](飞书URL) — 一句话说明 | last_reviewed: 2026-04-27
 ```
 
 示例：
 ```
 **引用来源**：
-- `concepts/Agent-UI三层层级体系` — 三层统一设计原则
-- `capabilities/日程与邮件UI能力` — 日程查询链路具体节点定义
-- `datasets/工具UI展示需求表` — Rive动画ID和预览图数据
+- concepts/[Agent-UI三层层级体系](https://f4x6dn8llc.feishu.cn/docx/xxx) — 三层统一设计原则 | last_reviewed: 2026-04-27
+- capabilities/[日程与邮件UI能力](https://f4x6dn8llc.feishu.cn/docx/xxx) — 日程查询链路具体节点定义 | last_reviewed: 2026-04-27
+- sources/[用户协议Loona Deskmate](https://f4x6dn8llc.feishu.cn/docx/xxx) — 免责声明与高风险用途限制 | source_modified_at: 2026-04-22T04:00:50Z
 ```
 
 ### 知识缺口格式
@@ -204,8 +209,11 @@ Query 不是"去原始资料里重新研究一遍"，而是：
 ```
 
 ### 格式注意事项
-- 引用来源中每个条目必须包含：目录类型 + 页面标题 + 贡献说明
+- 引用来源中每个条目必须包含：目录类型 + **可点击Markdown链接** + 贡献说明 + 时间字段
+- source页用 `source_modified_at`，非source页用 `last_reviewed`
+- 不要用纯文本代码块包裹页面标题（如 `concepts/xxx`），必须用链接格式
 - 不要只写页面名而不说明贡献了什么
+- 不要省略时间字段
 - 不要把引用来源混在正文中，放在末尾独立区块
 - 知识缺口和归档建议不是每次都有，只在符合条件时才出现
 - 归档建议不要主动执行，只向用户建议，等用户确认后再 archive

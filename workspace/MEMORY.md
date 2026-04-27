@@ -8,6 +8,7 @@
 
 - 2026-04-17.md: 牛马赋能师设计、superpowers安装、周报、Codex接入讨论、MD转飞书文档
 - 2026-04-18.md: 飞书云盘开启、Wiki工作流搭建(ingest多轮)、feishu-wiki-maintainer skill迭代
+- 2026-04-27.md: B站热点cron任务调试（超时、富文本格式、权限授权）
 - learnings/：自我改进日志
   - LEARNINGS.md: 教训和发现（纠正、知识盲区、最佳实践）
   - ERRORS.md: 操作失败和异常记录
@@ -26,6 +27,7 @@
 
 - 2026-04-17: 周报完成、牛马赋能师Agent方案初稿产出、superpowers skill安装、Markdown转飞书文档
 - 2026-04-18: 飞书云盘能力开启、多轮wiki ingest、feishu-wiki-maintainer skill创建并迭代到最终版、Wiki Index/Log从md迁移到飞书云文档
+- 2026-04-27: B站热点cron任务多轮调试（超时→精简搜索→权限授权→富文本→interactive卡片格式最终确认）
 
 ## 记忆
 
@@ -42,6 +44,9 @@
 - Wiki Log: https://f4x6dn8llc.feishu.cn/docx/QeBHdsMS4oWhiGxiDEPck9bxn7f
 - 周报(4.13-4.17): https://www.feishu.cn/docx/FGjPdnR8VoQFN2xm3TQcGLWenQd
 
+### 偏好
+- **飞书消息用交互卡片格式**：用户确认过，推送类消息（B站热点、速报等）优先用 `msg_type=interactive` 飞书卡片，蓝色标题头、列表排版、markdown超链接、分割线、趋势点评、底部按钮。不用纯文本或 post 富文本（表格渲染不好）。
+
 ### 教训
 - 飞书创建文档有频率限制，大量写入必须串行慢写，遇到folder locked先跳过后回补
 - 群聊中把`requireMention`改成false后所有群都会自动响应，需谨慎
@@ -50,3 +55,5 @@
 - context溢出是实际问题：长文档+多轮ingest会快速耗尽context，Plan-then-Execute可以缓解
 - subagent无法继承OAuth授权——飞书写操作必须主agent执行
 - 妙搭渠道模型额度容易耗尽，GLM-5.1有API限速问题
+- 飞书post富文本不支持表格，表格渲染用interactive卡片里的markdown也不行；最终用列表排版+超链接效果好
+- isolated agent用feishu_im_user_message需要用户OAuth授权，否则只能用message工具发纯文本

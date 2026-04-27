@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.4.11",
-    "lastTouchedAt": "2026-04-25T11:48:47.447Z"
+    "lastTouchedAt": "2026-04-27T02:20:17.349Z"
   },
   "wizard": {
     "lastRunAt": "2026-03-30T14:54:56.160Z",
@@ -663,10 +663,7 @@
           "appSecret": "sjtqfgG2EOOKbsoiDnRWRdZTEISgDHlY",
           "dmPolicy": "allowlist",
           "enabled": true,
-          "groupAllowFrom": [
-            "ou_f782614d9ca28102487637db4428f5b2"
-          ],
-          "groupPolicy": "allowlist",
+          "groupPolicy": "open",
           "groups": {
             "*": {
               "enabled": true

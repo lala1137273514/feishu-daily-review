@@ -92,6 +92,37 @@
       "state": {
         "nextRunAtMs": 1777284127606
       }
+    },
+    {
+      "id": "dc95b1d3-1820-41e4-b678-1c36c2fa61d4",
+      "agentId": "niuma-reviewer",
+      "sessionKey": "agent:niuma-reviewer:feishu:direct:ou_f782614d9ca28102487637db4428f5b2",
+      "name": "wiki-深度lint",
+      "description": "Wiki深度lint：每周一09:00北京时间，全量文件夹扫描+所有source页时间比对+状态分类+自动处理+通知",
+      "enabled": true,
+      "createdAtMs": 1777276324704,
+      "updatedAtMs": 1777276324704,
+      "schedule": {
+        "expr": "0 1 * * 1",
+        "kind": "cron",
+        "tz": "UTC",
+        "staggerMs": 900000
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "执行Wiki全量深度lint。\n\n步骤：\n1. 读Wiki Index（doc_id: LHL4d4mX4oGGjQxpksLcKGK8nue），提取所有source页的source_doc_token、source_modified_at、source_folder_token\n2. 读skills/feishu-wiki-maintainer/SKILL.md、skills/feishu-wiki-maintainer/references/feishu-ingest-sop.md、skills/feishu-wiki-maintainer/references/feishu-wiki-routing.md 获取SOP\n3. 全量扫描：根目录→8个一级子目录→30+个深层子目录，获取所有文件夹modified_time\n4. 逐层剪枝：文件夹时间没变→跳过子树；有变→深入\n5. 对每个已收录source页，用get_meta比对原文最新modified_time vs Index记录的source_modified_at\n6. 扫描所有未收录文档\n7. 6种状态分类（A原文更新/B未收录/C同名不同token/D无变化/E废弃/F旧版本）\n8. 自动处理：\n   - 状态A：自动re-ingest，更新source页内容+frontmatter+Index\n   - 状态B：自动ingest，建source页+按路由拆concept/capability+更新Index和Log\n   - 状态C：自动修正Index中的source_doc_token\n   - 时间不一致：自动修正Index中的source_modified_at\n   - 状态D/E/F：跳过\n9. 更新Wiki Index的Folder Timestamps基线\n10. 通知owner：列出处理了哪些文档、创建了哪些新页、跳过了哪些\n\n注意：\n- 时间必须ISO 8601完整格式含时分秒\n- 串行执行写操作，不并发\n- 状态E（废弃）和F（旧版本）跳过不处理\n- 状态D（无变化）跳过",
+        "timeoutSeconds": 600
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "feishu",
+        "to": "ou_f782614d9ca28102487637db4428f5b2"
+      },
+      "state": {
+        "nextRunAtMs": 1777857205308
+      }
     }
   ]
 }

@@ -32,7 +32,7 @@
       "description": "每天早上10点搜索哔哩哔哩热点视频，汇总发给用户",
       "enabled": true,
       "createdAtMs": 1777180345026,
-      "updatedAtMs": 1777184281534,
+      "updatedAtMs": 1777255998086,
       "schedule": {
         "kind": "cron",
         "expr": "0 10 * * *",
@@ -43,7 +43,8 @@
       "wakeMode": "now",
       "payload": {
         "kind": "agentTurn",
-        "message": "帮我搜索哔哩哔哩（B站）今天的热点/热门视频。用 web_search 搜索「哔哩哔哩 热门视频」或「bilibili 热门排行榜」，找到当日最热的视频列表。汇总成简洁的列表发给用户：每条包含视频标题、播放量/热度、UP主、简要描述。控制在10条以内，挑最热门的。"
+        "message": "搜索哔哩哔哩（B站）今天的热点/热门视频。\n\n步骤：\n1. 用 web_search 搜索「bilibili 热门视频 今日」或「哔哩哔哩 热门排行榜」，获取当天最热门的视频\n2. 对每个热门视频，再用 web_search 搜索其标题，获取该视频的 bilibili 链接（格式：https://www.bilibili.com/video/BVxxxxxxx）\n\n输出要求：\n- 用 feishu_im_user_message 工具以 msg_type=post 格式发送给用户（receive_id_type=open_id, receive_id=ou_09a66f8f740a74d20369671da437aa06）\n- post 内容使用 zh_cn 格式，标题为「🦞 B站每日热点视频速报 | 今日日期」\n- 正文每个视频用富文本格式呈现：标题用超链接（tag:text + href 指向 bilibili 视频URL），后面跟上播放量、UP主、简要描述\n- 控制在8-10条以内，只挑最热门的\n- 末尾加一句简短点评总结今日趋势\n\n重要：每个视频标题必须是可点击的超链接，指向 bilibili.com 的视频页面！",
+        "timeoutSeconds": 120
       },
       "delivery": {
         "mode": "announce",
@@ -51,11 +52,11 @@
         "channel": "feishu"
       },
       "state": {
-        "nextRunAtMs": 1777255462344,
-        "lastRunAtMs": 1777184186107,
+        "nextRunAtMs": 1777341862344,
+        "lastRunAtMs": 1777255462349,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 95427,
+        "lastDurationMs": 84379,
         "lastDelivered": true,
         "lastDeliveryStatus": "delivered",
         "consecutiveErrors": 0

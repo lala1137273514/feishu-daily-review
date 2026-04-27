@@ -63,45 +63,6 @@
       }
     },
     {
-      "id": "c04ed3eb-166c-43fd-9888-7352b3279b56",
-      "agentId": "niuma-reviewer",
-      "sessionKey": "agent:niuma-reviewer:feishu:direct:ou_f782614d9ca28102487637db4428f5b2",
-      "name": "wiki-轻检",
-      "description": "Wiki时效性轻检：每天09:00+18:00北京时间，查文件夹+抽查source页原文时间。状态A/B/C自动处理，事后通知owner。",
-      "enabled": true,
-      "createdAtMs": 1777276324675,
-      "updatedAtMs": 1777284427623,
-      "schedule": {
-        "expr": "0 1,10 * * *",
-        "kind": "cron",
-        "tz": "UTC",
-        "staggerMs": 900000
-      },
-      "sessionTarget": "isolated",
-      "wakeMode": "now",
-      "payload": {
-        "kind": "agentTurn",
-        "message": "执行Wiki时效性轻检。\n\n步骤：\n1. 读Wiki Index（doc_id: LHL4d4mX4oGGjQxpksLcKGK8nue），提取所有source页的source_doc_token和source_modified_at\n2. 读skills/feishu-wiki-maintainer/SKILL.md、skills/feishu-wiki-maintainer/references/feishu-ingest-sop.md、skills/feishu-wiki-maintainer/references/feishu-wiki-routing.md 获取SOP\n3. 查根目录（P7IwfC2U9lzngXdXgAqcej77nIb）+ 8个一级子目录的当前modified_time\n4. 抽查5个关键source页原文的latest_modify_time：PCsdd7jymo4wLcx7kTYcq0mNnrg, PwWzd0RWHoF0jSxe1nMcJrXfnYc, WFLCdcIidoMVHWxCWgFczzxDnlg, Ct0Ddxx2HooR0Px35AMcL3vnnSe, EEMcdynG4o52qhxQPvPcU6ZFn8c\n5. 比对：文件夹时间有无变化 / source页原文时间是否与Index记录一致\n6. 发现异常时自动处理：\n   - 状态A（原文有更新）：自动re-ingest，更新source页内容+frontmatter+Index\n   - 状态B（新文档未收录）：自动ingest，建source页+按路由拆concept/capability+更新Index和Log\n   - 状态C（source_doc_token需更新）：自动修正Index中的token\n   - 时间不一致：自动修正Index中的source_modified_at\n7. 处理完后，通过飞书DM通知owner（ou_f782614d9ca28102487637db4428f5b2），列出：\n   - 处理了哪些文档（A/B/C/时间修正）\n   - 创建了哪些新页\n   - 无异常则不通知\n\n注意：所有时间必须ISO 8601完整格式含时分秒。串行执行写操作，不并发。",
-        "timeoutSeconds": 300
-      },
-      "delivery": {
-        "mode": "announce",
-        "channel": "feishu",
-        "to": "ou_f782614d9ca28102487637db4428f5b2"
-      },
-      "state": {
-        "nextRunAtMs": 1777338127606,
-        "lastRunAtMs": 1777284127612,
-        "lastRunStatus": "error",
-        "lastStatus": "error",
-        "lastDurationMs": 300011,
-        "lastError": "cron: job execution timed out",
-        "lastErrorReason": "timeout",
-        "lastDeliveryStatus": "unknown",
-        "consecutiveErrors": 1
-      }
-    },
-    {
       "id": "dc95b1d3-1820-41e4-b678-1c36c2fa61d4",
       "agentId": "niuma-reviewer",
       "sessionKey": "agent:niuma-reviewer:feishu:direct:ou_f782614d9ca28102487637db4428f5b2",
@@ -130,6 +91,104 @@
       },
       "state": {
         "nextRunAtMs": 1777857205308
+      }
+    },
+    {
+      "id": "41bd8dae-80e8-4948-b5cf-0fddbc272fbd",
+      "agentId": "main",
+      "sessionKey": "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "name": "日报-10:00检查昨日",
+      "enabled": true,
+      "createdAtMs": 1777301612906,
+      "updatedAtMs": 1777301612906,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 2 * * *",
+        "tz": "UTC",
+        "staggerMs": 900000
+      },
+      "sessionTarget": "session:agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "执行日报skill：10:00检查模式，检查昨日的复盘是否有遗漏。先读skills/daily-review/SKILL.md了解完整流程，然后：1.从复盘日历表获取昨日记录 2.读取昨日复盘云文档 3.重新采集昨日数据比对新增 4.有新增→发飞书卡片确认→append到昨日文档 5.无新增→通知用户确认完成。特别检查昨日标注⚠️无文档的会议是否有新文档了。",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "to": "ou_09a66f8f740a74d20369671da437aa06",
+        "channel": "feishu"
+      },
+      "state": {
+        "nextRunAtMs": 1777342253196
+      }
+    },
+    {
+      "id": "a717d1e5-dc5d-45c7-9859-a7b20597616d",
+      "agentId": "main",
+      "sessionKey": "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "name": "日报-18:00主跑",
+      "enabled": true,
+      "createdAtMs": 1777301612927,
+      "updatedAtMs": 1777301612927,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 10 * * *",
+        "tz": "UTC",
+        "staggerMs": 900000
+      },
+      "sessionTarget": "session:agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "执行日报skill：跑一遍今天的复盘（Step0-10完整流程）。18:00主跑模式不发澄清卡片，直接用采集数据生成。先读skills/daily-review/SKILL.md按流程执行。",
+        "timeoutSeconds": 600
+      },
+      "delivery": {
+        "mode": "announce",
+        "to": "ou_09a66f8f740a74d20369671da437aa06",
+        "channel": "feishu"
+      },
+      "state": {
+        "nextRunAtMs": 1777370801086
+      }
+    },
+    {
+      "id": "fcfb5a07-7962-4a49-9bf0-057eb06b769d",
+      "agentId": "niuma-reviewer",
+      "sessionKey": "agent:niuma-reviewer:feishu:direct:ou_f782614d9ca28102487637db4428f5b2",
+      "name": "wiki-轻检",
+      "description": "Wiki时效性轻检：每天09:00+18:00北京时间，查文件夹+抽查source页原文时间。发现状态A/B/C时只通知owner，不自动处理。",
+      "enabled": true,
+      "createdAtMs": 1777302632626,
+      "updatedAtMs": 1777302959429,
+      "schedule": {
+        "expr": "0 1,10 * * *",
+        "kind": "cron",
+        "tz": "UTC",
+        "staggerMs": 900000
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "执行Wiki时效性轻检。只做检查和比对，不执行写操作。\n\n步骤：\n1. 用feishu_fetch_doc读Wiki Index（doc_id: LHL4d4mX4oGGjQxpksLcKGK8nue），提取所有source页的source_doc_token和source_modified_at\n2. 用feishu_drive_file get_meta查根目录（P7IwfC2U9lzngXdXgAqcej77nIb）+ 8个一级子目录的当前modified_time：CBpAfjzdFlWy5ld0fqwcYAVInvh, A6Fbf5jo4lorDfd2XFOc781fnZe, VtXAfnVuOlS2FwdKPsGcePmfnae, Zihgfjq4nlQmq1dfoEAcGpdWnge, Unr9fm8rDlYB2jdoPw6cia01nmh, KlvXfl3xeldGOOdnqFecjOsSn9d, R22rfXFjUltaOqdRkSIcpaf5nWh, BU64fFS9SlSuzBd1v92cMawDnzg\n3. 用feishu_drive_file get_meta抽查5个关键原文的latest_modify_time：PCsdd7jymo4wLcx7kTYcq0mNnrg, PwWzd0RWHoF0jSxe1nMcJrXfnYc, WFLCdcIidoMVHWxCWgFczzxDnlg, Ct0Ddxx2HooR0Px35AMcL3vnnSe, EEMcdynG4o52qhxQPvPcU6ZFn8c\n4. 比对：\n   - 文件夹modified_time有无变化\n   - source页原文latest_modify_time是否与Index记录的source_modified_at一致\n5. 结果：\n   - 无变化 → 不通知，静默完成\n   - 有变化 → 通过飞书DM通知owner，列出哪些文档有更新/时间不一致/新文件，建议owner在主session中处理\n\n注意：\n- 只做检查和比对，不执行任何飞书写操作（不创建/更新/删除文档）\n- 所有时间必须ISO 8601完整格式含时分秒\n- Unix时间戳需要转换为ISO 8601格式",
+        "timeoutSeconds": 600
+      },
+      "delivery": {
+        "channel": "feishu",
+        "mode": "announce",
+        "to": "ou_f782614d9ca28102487637db4428f5b2"
+      },
+      "state": {
+        "nextRunAtMs": 1777338171884,
+        "lastRunAtMs": 1777302809854,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 149575,
+        "lastDelivered": true,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0
       }
     }
   ]

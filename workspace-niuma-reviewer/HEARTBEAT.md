@@ -12,11 +12,8 @@
 5. **根目录变了 → 逐层剪枝深入 → 定位状态 A/B/C 文档 → 自动处理 → 事后通知 owner**
 
 ### 自动处理规则
-- 状态A（原文有更新）：自动 re-ingest，更新 source 页内容+frontmatter+Index
-- 状态B（新文档未收录）：自动 ingest，建 source 页+按路由拆 concept/capability+更新 Index 和 Log
-- 状态C（source_doc_token需更新）：自动修正 Index 中的 token
-- 时间不一致：自动修正 Index 中的 source_modified_at
-- 状态D/E/F：跳过
+- 轻检：只做检查和比对，不执行写操作；发现异常通知owner，owner在主session中确认后执行修正
+- 深度lint：自动处理状态A/B/C，事后通知owner
 
 ### 通知格式（仅在发现并处理了问题时发送）
 > 📚 Wiki 时效性处理完成：

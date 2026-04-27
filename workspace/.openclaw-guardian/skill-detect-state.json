@@ -76,5 +76,11 @@
     "skill_hash": "fc55af2721ded2f473da6ad580b081642a5f67808d655182577a24c6453f5e2c",
     "is_detected": true,
     "last_detect_ts": 1777247497399
+  },
+  "daily-review": {
+    "skill_name": "daily-review",
+    "skill_hash": "17fa8e21b4ccee8a57c964aefd8c95db48132671acc3839b05cbb97eeb810a3d",
+    "is_detected": true,
+    "last_detect_ts": 1777302205033
   }
 }

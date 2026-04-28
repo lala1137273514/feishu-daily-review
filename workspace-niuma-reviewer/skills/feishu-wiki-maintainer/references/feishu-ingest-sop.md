@@ -79,7 +79,12 @@ sessions_send(
 1. feishu_fetch_doc 直接读取原文（doc_id = source_doc_token）
 2. 如果原文附带多维表格 → feishu_bitable_app_table_record(action=list) 读取记录
    - 记录 `record_count`，用于写入 dataset 页的 frontmatter
-3. 判断长度 → ≤5000 字自己分析 / >5000 字交 wiki-reader 分析
+3. **扫描并处理富内容** → 按 `references/feishu-rich-content-handling.md` 执行
+   - 步骤 2a：扫描 fetch 结果中的 `<image>` / `<whiteboard>` / `<lark-table>` / `<sheet>` / `<bitable>` / `<mention-doc>` / `<!-- Unsupported -->` 标签，分类登记
+   - 步骤 2b：逐类处理（表格解析、图片/画板 download + AI 视觉理解、内嵌引用读数据、不支持块标注缺失）
+   - 步骤 2c：配额控制（AI 视觉理解 ≤5次，lark-table 解析 ≤3个）
+   - 步骤 2d：处理结果融入 wiki 页内容
+4. 判断长度 → ≤5000 字自己分析 / >5000 字交 wiki-reader 分析
 
 > ⚠️ 不再从 raw/docs/ 存档版读取，直接读原文即可
 

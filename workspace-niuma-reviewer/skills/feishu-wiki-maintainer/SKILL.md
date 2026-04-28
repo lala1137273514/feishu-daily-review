@@ -193,4 +193,5 @@ Ingest 长文档（>5000字）时，用 `sessions_spawn(mode="session", label="w
 | `references/feishu-search-sop.md` | Query 流程 + 搜索路径 + 回答格式 | Query |
 | `references/feishu-lint-rebuild-sop.md` | Lint 流程（时间驱动逐层剪枝）+ 6种文档状态分类 + Rebuild 流程 | Lint, Rebuild |
 | `references/feishu-archive-sop.md` | Archive 流程 | Archive |
+| `references/feishu-rich-content-handling.md` | 文档富内容处理（图片/表格/画板/引用/不支持块） | Ingest, Re-ingest |
 | `references/feishu-wiki-templates.md` | 各类页面模板 | Ingest, Archive, Rebuild |

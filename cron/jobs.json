@@ -6,10 +6,10 @@
       "agentId": "main",
       "sessionKey": "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
       "name": "王春推荐的书-购买提醒",
-      "enabled": true,
+      "enabled": false,
       "deleteAfterRun": true,
       "createdAtMs": 1777136769306,
-      "updatedAtMs": 1777136769306,
+      "updatedAtMs": 1777338000011,
       "schedule": {
         "at": "2026-04-28T01:00:00.000Z",
         "kind": "at"
@@ -21,7 +21,13 @@
         "text": "提醒：王春在4月24日给你推荐了两本书（发了一张图片）。请打开与王春的聊天查看图片，然后去购买/下单这两本书。"
       },
       "state": {
-        "nextRunAtMs": 1777338000000
+        "lastRunAtMs": 1777338000005,
+        "lastRunStatus": "skipped",
+        "lastStatus": "skipped",
+        "lastDurationMs": 6,
+        "lastError": "quiet-hours",
+        "lastDeliveryStatus": "not-requested",
+        "consecutiveErrors": 0
       }
     },
     {
@@ -32,7 +38,7 @@
       "description": "每天早上10点搜索哔哩哔哩热点视频，汇总发给用户",
       "enabled": true,
       "createdAtMs": 1777180345026,
-      "updatedAtMs": 1777276431447,
+      "updatedAtMs": 1777342042360,
       "schedule": {
         "kind": "cron",
         "expr": "0 10 * * *",
@@ -52,14 +58,15 @@
         "to": "ou_09a66f8f740a74d20369671da437aa06"
       },
       "state": {
-        "nextRunAtMs": 1777341862344,
-        "lastRunAtMs": 1777271520943,
-        "lastRunStatus": "ok",
-        "lastStatus": "ok",
-        "lastDurationMs": 108611,
-        "lastDeliveryStatus": "not-delivered",
-        "consecutiveErrors": 0,
-        "lastDelivered": false
+        "nextRunAtMs": 1777428262344,
+        "lastRunAtMs": 1777341862348,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 180012,
+        "lastDeliveryStatus": "not-requested",
+        "consecutiveErrors": 1,
+        "lastError": "cron: job execution timed out",
+        "lastErrorReason": "timeout"
       }
     },
     {
@@ -100,7 +107,7 @@
       "name": "日报-10:00检查昨日",
       "enabled": true,
       "createdAtMs": 1777301612906,
-      "updatedAtMs": 1777301612906,
+      "updatedAtMs": 1777342448257,
       "schedule": {
         "kind": "cron",
         "expr": "0 2 * * *",
@@ -120,7 +127,14 @@
         "channel": "feishu"
       },
       "state": {
-        "nextRunAtMs": 1777342253196
+        "nextRunAtMs": 1777428653196,
+        "lastRunAtMs": 1777342253203,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 195054,
+        "lastDelivered": true,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0
       }
     },
     {
@@ -161,7 +175,7 @@
       "description": "Wiki时效性轻检：每天09:00+18:00北京时间，查文件夹+抽查source页原文时间。发现状态A/B/C时只通知owner，不自动处理。",
       "enabled": true,
       "createdAtMs": 1777302632626,
-      "updatedAtMs": 1777302959429,
+      "updatedAtMs": 1777338440624,
       "schedule": {
         "expr": "0 1,10 * * *",
         "kind": "cron",
@@ -181,11 +195,11 @@
         "to": "ou_f782614d9ca28102487637db4428f5b2"
       },
       "state": {
-        "nextRunAtMs": 1777338171884,
-        "lastRunAtMs": 1777302809854,
+        "nextRunAtMs": 1777370571884,
+        "lastRunAtMs": 1777338171895,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 149575,
+        "lastDurationMs": 268729,
         "lastDelivered": true,
         "lastDeliveryStatus": "delivered",
         "consecutiveErrors": 0

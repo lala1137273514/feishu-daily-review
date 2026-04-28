@@ -21,7 +21,8 @@
         "text": "提醒：王春在4月24日给你推荐了两本书（发了一张图片）。请打开与王春的聊天查看图片，然后去购买/下单这两本书。"
       },
       "state": {
-        "nextRunAtMs": 1777338000000
+        "nextRunAtMs": 1777338000000,
+        "runningAtMs": 1777338000003
       }
     },
     {
@@ -151,6 +152,44 @@
       },
       "state": {
         "nextRunAtMs": 1777370801086
+      }
+    },
+    {
+      "id": "fcfb5a07-7962-4a49-9bf0-057eb06b769d",
+      "agentId": "niuma-reviewer",
+      "sessionKey": "agent:niuma-reviewer:feishu:direct:ou_f782614d9ca28102487637db4428f5b2",
+      "name": "wiki-轻检",
+      "description": "Wiki时效性轻检：每天09:00+18:00北京时间，查文件夹+抽查source页原文时间。发现状态A/B/C时只通知owner，不自动处理。",
+      "enabled": true,
+      "createdAtMs": 1777302632626,
+      "updatedAtMs": 1777302959429,
+      "schedule": {
+        "expr": "0 1,10 * * *",
+        "kind": "cron",
+        "tz": "UTC",
+        "staggerMs": 900000
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "执行Wiki时效性轻检。只做检查和比对，不执行写操作。\n\n步骤：\n1. 用feishu_fetch_doc读Wiki Index（doc_id: LHL4d4mX4oGGjQxpksLcKGK8nue），提取所有source页的source_doc_token和source_modified_at\n2. 用feishu_drive_file get_meta查根目录（P7IwfC2U9lzngXdXgAqcej77nIb）+ 8个一级子目录的当前modified_time：CBpAfjzdFlWy5ld0fqwcYAVInvh, A6Fbf5jo4lorDfd2XFOc781fnZe, VtXAfnVuOlS2FwdKPsGcePmfnae, Zihgfjq4nlQmq1dfoEAcGpdWnge, Unr9fm8rDlYB2jdoPw6cia01nmh, KlvXfl3xeldGOOdnqFecjOsSn9d, R22rfXFjUltaOqdRkSIcpaf5nWh, BU64fFS9SlSuzBd1v92cMawDnzg\n3. 用feishu_drive_file get_meta抽查5个关键原文的latest_modify_time：PCsdd7jymo4wLcx7kTYcq0mNnrg, PwWzd0RWHoF0jSxe1nMcJrXfnYc, WFLCdcIidoMVHWxCWgFczzxDnlg, Ct0Ddxx2HooR0Px35AMcL3vnnSe, EEMcdynG4o52qhxQPvPcU6ZFn8c\n4. 比对：\n   - 文件夹modified_time有无变化\n   - source页原文latest_modify_time是否与Index记录的source_modified_at一致\n5. 结果：\n   - 无变化 → 不通知，静默完成\n   - 有变化 → 通过飞书DM通知owner，列出哪些文档有更新/时间不一致/新文件，建议owner在主session中处理\n\n注意：\n- 只做检查和比对，不执行任何飞书写操作（不创建/更新/删除文档）\n- 所有时间必须ISO 8601完整格式含时分秒\n- Unix时间戳需要转换为ISO 8601格式",
+        "timeoutSeconds": 600
+      },
+      "delivery": {
+        "channel": "feishu",
+        "mode": "announce",
+        "to": "ou_f782614d9ca28102487637db4428f5b2"
+      },
+      "state": {
+        "nextRunAtMs": 1777338171884,
+        "lastRunAtMs": 1777302809854,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 149575,
+        "lastDelivered": true,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0
       }
     }
   ]

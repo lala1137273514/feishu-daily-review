@@ -16,3 +16,4 @@ alwaysActive: true
 ## Note
 
 - Lark Markdown differs from standard Markdown in some ways; when unsure, refer to `references/markdown-syntax.md`
+- 需要发送交互卡片（结构化信息输出）时，参考 `references/interactive-card-spec.md`

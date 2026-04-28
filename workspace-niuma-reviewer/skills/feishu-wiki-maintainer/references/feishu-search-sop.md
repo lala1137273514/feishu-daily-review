@@ -143,80 +143,89 @@ Query 不是"去原始资料里重新研究一遍"，而是：
 每次 Query 回答必须包含以下三个部分（按顺序）：
 
 1. **回答正文**：直接回答用户的问题，内容完整、结构清晰
-2. **引用来源**：列出本次回答依据了哪些 Wiki 页面，统一格式如下：
+2. **引用来源**：列出本次回答依据了哪些 Wiki 页面
 3. **补充说明**（可选）：知识缺口或归档建议
 
-### 引用来源格式
+### 输出方式：飞书交互卡片
 
-所有引用来源必须使用**可点击的 Markdown 链接**格式，并附上时间字段：
+Query 回答使用**飞书交互卡片**（`msg_type=interactive`）输出，通过 `message` 工具以 bot 身份发送。
 
-- source页：显示 `source_modified_at`（原文最后修改时间）
-- 非source页：显示 `last_reviewed`（wiki页最后审视时间）
+卡片构建规范详见 `feishu-channel-rules/references/interactive-card-spec.md`（通用规范，所有飞书 agent 共用）。
 
-```
-**引用来源**：
-- 目录/[页面标题](飞书URL) — 一句话说明 | source_modified_at: 2026-04-27T04:05:25Z
-- 目录/[页面标题](飞书URL) — 一句话说明 | last_reviewed: 2026-04-27
-```
+#### 引用来源条目格式
 
-示例：
-```
-**引用来源**：
-- concepts/[Agent-UI三层层级体系](https://f4x6dn8llc.feishu.cn/docx/xxx) — 三层统一设计原则 | last_reviewed: 2026-04-27
-- capabilities/[日程与邮件UI能力](https://f4x6dn8llc.feishu.cn/docx/xxx) — 日程查询链路具体节点定义 | last_reviewed: 2026-04-27
-- sources/[用户协议Loona Deskmate](https://f4x6dn8llc.feishu.cn/docx/xxx) — 免责声明与高风险用途限制 | source_modified_at: 2026-04-22T04:00:50Z
-```
-
-### 知识缺口格式
-
-当 Wiki 中缺少相关知识时，必须如实报告：
-
-```
-**知识缺口**：
-- Wiki 中目前缺少「XX」的内容，如有相关资料可以做一轮 ingest 补充
-```
+每个引用来源条目必须是独立 div，包含：
+- **目录类型**：concept / capability / scenario / source / synthesis / dataset / entity
+- **可点击 Markdown 链接**：`[页面标题](飞书URL)`
+- **贡献说明**：一句话说明该页贡献了什么信息
+- **时间字段**：source页用 `source_modified_at`（ISO 8601含时分秒），非source页用 `last_reviewed`（日期）
 
 示例：
 ```
-**知识缺口**：
-- Wiki 中目前缺少「手机App与Loona DM连接协议」的内容，如有配对流程文档可以做一轮 ingest 补充
+concept [Agent-UI三层层级体系](https://f4x6dn8llc.feishu.cn/docx/xxx) — 三层统一设计原则 `last_reviewed: 2026-04-27`
+source [用户协议Loona Deskmate](https://f4x6dn8llc.feishu.cn/docx/xxx) — 免责声明与高风险用途限制 `source_modified_at: 2026-04-22T04:00:50Z`
 ```
 
-### 归档建议格式
+#### 颜色标记（遵循 interactive-card-spec 语义对照表）
 
-当回答综合了多个 Wiki 页面的信息，具有长期沉淀价值时：
+| 内容类型 | 颜色 | 用途 |
+|---|---|---|
+| 知识缺口 | `<font color='red'>` | 缺失内容警示 |
+| 归档建议 | `<font color='green'>` | 建议沉淀提示 |
+| 重点标注 | `<font color='orange'>` | 关键信息高亮 |
 
-```
-**归档建议**：本次回答综合了 3 个 Wiki 页面，适合沉淀为 synthesis 页。需要归档吗？
-```
+#### 卡片标题栏
 
-### 完整回答模板
+| 场景 | template 颜色 | emoji |
+|---|---|---|
+| 常规 Query | `blue` | 📚 |
+| 知识缺口提醒 | `orange` | ⚠️ |
+| 归档建议 | `green` | 📦 |
 
-```
-（回答正文）
+#### 卡片模板（Query 场景）
 
----
-
-**引用来源**：
-- `concepts/xxx` — xxx说明
-- `capabilities/xxx` — xxx说明
-
-**知识缺口**：（如有）
-- Wiki 中目前缺少「XX」的内容
-
-**归档建议**：（如有沉淀价值）
-- 本次回答综合了 N 个页面，适合沉淀为 synthesis 页
+```json
+{
+  "config": {"wide_screen_mode": true},
+  "header": {
+    "title": {"tag": "plain_text", "content": "📚 {问题主题}"},
+    "template": "blue"
+  },
+  "elements": [
+    // 回答正文
+    {"tag": "div", "text": {"tag": "lark_md", "content": "{回答正文}"}},
+    
+    // 分割线
+    {"tag": "hr"},
+    
+    // 引用来源标题
+    {"tag": "div", "text": {"tag": "lark_md", "content": "**引用来源**"}},
+    
+    // 每个引用来源条目 = 独立 div
+    {"tag": "div", "text": {"tag": "lark_md", "content": "concept [页面标题](飞书URL) — 一句话说明 `last_reviewed: YYYY-MM-DD`"}},
+    {"tag": "div", "text": {"tag": "lark_md", "content": "source [页面标题](飞书URL) — 一句话说明 `source_modified_at: YYYY-MM-DDTHH:MM:SSZ`"}},
+    
+    // 知识缺口（如有）
+    {"tag": "hr"},
+    {"tag": "div", "text": {"tag": "lark_md", "content": "<font color='red'>**知识缺口**</font>：Wiki 中目前缺少「XX」的内容"}},
+    
+    // 归档建议（如有）
+    {"tag": "div", "text": {"tag": "lark_md", "content": "<font color='green'>**归档建议**</font>：本次回答综合了 N 个 Wiki 页面，适合沉淀为 synthesis 页"}}
+  ]
+}
 ```
 
 ### 格式注意事项
-- 引用来源中每个条目必须包含：目录类型 + **可点击Markdown链接** + 贡献说明 + 时间字段
+
+- 引用来源中每个条目必须是独立 div，禁止用 `\n` 在同一 div 中拼接多个条目
 - source页用 `source_modified_at`，非source页用 `last_reviewed`
-- 不要用纯文本代码块包裹页面标题（如 `concepts/xxx`），必须用链接格式
 - 不要只写页面名而不说明贡献了什么
 - 不要省略时间字段
-- 不要把引用来源混在正文中，放在末尾独立区块
 - 知识缺口和归档建议不是每次都有，只在符合条件时才出现
 - 归档建议不要主动执行，只向用户建议，等用户确认后再 archive
+- 卡片标题栏使用 ####/##### 级标题（飞书不支持 #/##/###）
+- <font> 标签中加粗语法：`<font color='red'>**文字**</font>`
+- 反引号 `` ` `` 用于包裹时间字段等元数据
 
 ## Archive SOP
 

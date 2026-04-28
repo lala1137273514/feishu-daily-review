@@ -73,8 +73,9 @@
 
 1. 扫描 fetch 结果，提取所有 `<image token="xxx"/>`
 2. 逐个调用 `feishu_doc_media(action=download, resource_token=token, resource_type=media)` 下载到本地
-3. 用 `image` 工具或 `miaoda-studio-cli image-understanding` 做 AI 视觉理解
-4. 判断信息价值等级 → 决定输出深度
+3. 用 `read` 工具读取本地图片文件，主模型直接看图理解（优先方案，不消耗专用视觉模型配额）
+4. 若主模型视觉能力不足（如手写字识别率低），fallback 到 `image` 工具或 `miaoda-studio-cli image-understanding`（专用视觉模型）
+5. 判断信息价值等级 → 决定输出深度
 
 ### 信息价值分级
 
@@ -106,10 +107,12 @@
 
 1. 扫描 fetch 结果，提取所有 `<whiteboard token="xxx"/>`
 2. 调用 `feishu_doc_media(action=download, resource_token=token, resource_type=whiteboard)` 下载缩略图到本地
-3. AI 视觉理解 → 输出两部分：
+3. 用 `read` 工具读取本地缩略图文件，主模型直接看图理解（优先方案）
+   - 若主模型视觉能力不足，fallback 到 `image` 工具或 `miaoda-studio-cli image-understanding`
+4. AI 视觉理解 → 输出两部分：
    - **结构化元素**：节点名、连线方向、层级关系
    - **补充描述**：手绘标注、自由元素、无法结构化的部分
-4. 判断适合的 mermaid 类型 → 生成代码
+5. 判断适合的 mermaid 类型 → 生成代码
 
 ### mermaid 类型匹配
 
@@ -212,8 +215,8 @@
 ### 步骤 2b — 逐类处理
 
 - **lark-table** → XML 解析为 Markdown 表格/摘要
-- **image** → download + AI 视觉理解 → 分级描述化
-- **whiteboard** → download + AI 视觉理解 → mermaid 或描述化
+- **image** → download 到本地 + `read` 看图（主模型优先）→ 分级描述化；主模型不够时 fallback 专用视觉模型
+- **whiteboard** → download 缩略图到本地 + `read` 看图（主模型优先）→ mermaid 或描述化；主模型不够时 fallback
 - **sheet** → API 读数据 → 表格策略
 - **bitable** → API 读数据 → dataset 路由
 - **mention-doc** → 记录引用关系

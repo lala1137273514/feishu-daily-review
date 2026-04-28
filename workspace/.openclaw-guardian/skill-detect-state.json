@@ -1,9 +1,9 @@
 {
   "feishu-wiki-maintainer": {
     "skill_name": "feishu-wiki-maintainer",
-    "skill_hash": "712c9df62816a33ecd796a3da356ec9a792ad1c2889d02507695930173fe3328",
+    "skill_hash": "6f50d2037c9efc0d0b85d82fa4ebe4542b421e7ec9eac45d87650e125a461d09",
     "is_detected": true,
-    "last_detect_ts": 1777361255170
+    "last_detect_ts": 1777366657867
   },
   "superpowers": {
     "skill_name": "superpowers",

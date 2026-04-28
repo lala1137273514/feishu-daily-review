@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-04-24T17:26:59.352Z",
+  "updatedAt": "2026-04-28T08:46:18.065Z",
   "entries": {
     "memory:memory/2026-04-19.md:1:24": {
       "key": "memory:memory/2026-04-19.md:1:24",
@@ -188,6 +188,162 @@
         "能力",
         "https",
         "www.feishu.cn"
+      ]
+    },
+    "memory:memory/2026-04-18.md:41:67": {
+      "key": "memory:memory/2026-04-18.md:41:67",
+      "path": "memory/2026-04-18.md",
+      "startLine": 41,
+      "endLine": 67,
+      "source": "memory",
+      "snippet": "- 法务文档处理策略：只拆source + concepts + synthesis，不硬拆太多场景 - 产出了：source、concept（个人信息处理范围、用户数据权利、付费规则、免责声明、开发者模式边界）、synthesis **3g. 第四轮ingest：产品定义与软件PRD** - 产出了：source、concept（产品定位、用户体验）、capability、scenario全套 **3h. 导航层清理** - 删除了旧的`index.md`和`log.md` - 新建飞书云文档版Wiki Index和Wiki Log - Wiki Index: https://f4x6dn8llc.feishu.cn/docx/LHL4d4mX4oGGjQxpksLcKGK8nue - Wiki Log: https://f4x6dn8llc.feishu.cn/docx/QeBHdsMS4oWhiGxiDEPck9bxn7f ### 4. Skill最终状态 - `feishu-wiki-maintainer/SKILL.md`已写好，包含： - 触发条件（ingest/query/lint/archive） - 当前环境配置（所有folder_token写死） - 四种操作类型完整SOP - 文档类型路由表 - 搜索SOP（references/feishu-search-sop.md） ### 5. karpathy-llm-wiki skill安装尝试 - 用户想装这个GitHub仓库skill - clone成功但`add-skill`报",
+      "recallCount": 2,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 1.4965188328010988,
+      "maxScore": 0.759047574411731,
+      "firstRecalledAt": "2026-04-28T08:41:20.165Z",
+      "lastRecalledAt": "2026-04-28T08:46:18.065Z",
+      "queryHashes": [
+        "32feec0be734",
+        "d4660a3f81c5"
+      ],
+      "recallDays": [
+        "2026-04-28"
+      ],
+      "conceptTags": [
+        "index.md",
+        "log.md",
+        "feishu-wiki-maintainer/skill.md",
+        "ingest/query/lint/archive",
+        "所有folder-token写死",
+        "references/feishu-search-sop.md",
+        "karpathy-llm-wiki",
+        "add-skill"
+      ]
+    },
+    "memory:memory/2026-04-27.md:1:26": {
+      "key": "memory:memory/2026-04-27.md:1:26",
+      "path": "memory/2026-04-27.md",
+      "startLine": 1,
+      "endLine": 26,
+      "source": "memory",
+      "snippet": "# 2026-04-27 ## 事件 ### daily-review skill 创建与首次完整运行 - 用户要求设计个人日复盘skill → 创建 `skills/daily-review/` - 首次完整跑通流程：采集→草稿→卡片澄清→核查→整合→云文档→飞书任务→追踪文档 - 踩坑经验： - 飞书Task工具首次需OAuth授权，会阻断流程 → 策略：先发卡片再等授权 - 飞书create_doc后编辑API不可用（异步限制），追加内容需cron延迟5-10分钟重试 - append模式比replace_range更稳定 - 会议转录是重要数据源，Step1应自动拉取 - 语音转文字需联网核查（Graphify/Codex/拓展坞等） ### OKR/项目追踪文档创建 - 用户提供了4个OKR（业务认知对齐20%、创新验证闭环25%、Agent体验分析25%、版本迭代需求30%） - 创建了追踪文档，包含OKR维度+项目维度 - 项目维度：430 Agent(Slack接入)、文档生成、记忆功能、手机应用管理、知识库 - 用户明确：追踪文档是日报→周报→月报的统一锚点，周报/月报围绕OKR+项目维度展开 ### 复盘云文档 - 2026-04-27 个人日复盘: https://www.feishu.cn/docx/VCGidytHPom9Ppx5Hw5cW5vTnBd - 会议链接和文档链接待追加（cron重试） ### OKR/项目追踪文档 - https://www.feishu.cn/docx/IrzldYfFBoZXn5x4qEd",
+      "recallCount": 1,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 0.9423615133770562,
+      "maxScore": 0.9423615133770562,
+      "firstRecalledAt": "2026-04-28T08:41:25.183Z",
+      "lastRecalledAt": "2026-04-28T08:41:25.183Z",
+      "queryHashes": [
+        "0312ba03f038"
+      ],
+      "recallDays": [
+        "2026-04-28"
+      ],
+      "conceptTags": [
+        "daily-review",
+        "skills/daily-review",
+        "飞书create-doc后编辑api不可用",
+        "追加内容需cron延迟5-10分钟重试",
+        "append模式比replace-range更稳定",
+        "graphify/codex/拓展坞等",
+        "okr/项目追踪文档创建",
+        "周报/月报围绕okr"
+      ]
+    },
+    "memory:memory/2026-04-27.md:19:50": {
+      "key": "memory:memory/2026-04-27.md:19:50",
+      "path": "memory/2026-04-27.md",
+      "startLine": 19,
+      "endLine": 50,
+      "source": "memory",
+      "snippet": "- 用户明确：追踪文档是日报→周报→月报的统一锚点，周报/月报围绕OKR+项目维度展开 ### 复盘云文档 - 2026-04-27 个人日复盘: https://www.feishu.cn/docx/VCGidytHPom9Ppx5Hw5cW5vTnBd - 会议链接和文档链接待追加（cron重试） ### OKR/项目追踪文档 - https://www.feishu.cn/docx/IrzldYfFBoZXn5x4qEdcGnc0nCs - folder_token: U0H3fNGXol8I2EdYfXwccLNxnRe ### 飞书任务 - 7个明日todo已创建到飞书待办 ## 决策 - 复盘skill的澄清轮用飞书卡片交互（feishu_ask_user_question） - 追踪文档放个人复盘文件夹，OKR+项目双维度 - 先收尾日报skill，后续再延伸周报/月报skill # 2026-04-27 ## 事件 ### daily-review skill 创建与首次完整运行 - 用户要求设计个人日复盘skill → 创建 `skills/daily-review/` - 首次完整跑通流程：采集→草稿→卡片澄清→核查→整合→云文档→飞书任务→追踪文档 - 踩坑经验： - 飞书Task工具首次需OAuth授权，会阻断流程 → 策略：先发卡片再等授权 - 飞书create_doc后编辑API不可用（异步限制），追加内容需cron延迟5-10分钟重试 - append模式比replace_range更稳定 - 会议转录是重要数据源，St",
+      "recallCount": 1,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 0.9421707755690787,
+      "maxScore": 0.9421707755690787,
+      "firstRecalledAt": "2026-04-28T08:41:25.183Z",
+      "lastRecalledAt": "2026-04-28T08:41:25.183Z",
+      "queryHashes": [
+        "0312ba03f038"
+      ],
+      "recallDays": [
+        "2026-04-28"
+      ],
+      "conceptTags": [
+        "周报/月报围绕okr",
+        "okr/项目追踪文档",
+        "folder-token",
+        "feishu-ask-user-question",
+        "后续再延伸周报/月报skill",
+        "daily-review",
+        "skills/daily-review",
+        "飞书create-doc后编辑api不可用"
+      ]
+    },
+    "memory:memory/2026-04-18.md:61:82": {
+      "key": "memory:memory/2026-04-18.md:61:82",
+      "path": "memory/2026-04-18.md",
+      "startLine": 61,
+      "endLine": 82,
+      "source": "memory",
+      "snippet": "### 5. karpathy-llm-wiki skill安装尝试 - 用户想装这个GitHub仓库skill - clone成功但`add-skill`报\"No valid skills found\"（仓库没有规范SKILL.md） - 结论：不能直接安装，但方法论可以改造吸收 ### 6. Skill最终状态 - `feishu-wiki-maintainer/SKILL.md`已升级到v3，核心改动： - **Plan-then-Dispatch 两阶段模式**：Ingest/Lint先由主agent做规划（写team/wiki-exec-plan.md），再spawn subagent执行飞书文档创建+导航更新，避免context溢出 - **去重优先**：ingest前必须先查Index，发现重复先问用户 - **导航必更**：ingest完成后必须更新Index和Log - **串行写入**：严禁并发调用飞书创建API - 轻量操作（1-2个页）可以跳过Dispatch，主agent直接串行执行 ### 7. Session末尾报错 - 最后一条助手回复报错：`<400> InternalError.Algo.InvalidParameter: Range of input length should be [1, 202745]` - 说明context过长触发了模型输入限制，这就是用户要求compact + 加调度模式的原因 ### 8. Wiki目录清理（本轮session） - 删除8个重复docx + 约30个旧.md文件 -",
+      "recallCount": 1,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 0.719048776397525,
+      "maxScore": 0.719048776397525,
+      "firstRecalledAt": "2026-04-28T08:46:18.065Z",
+      "lastRecalledAt": "2026-04-28T08:46:18.065Z",
+      "queryHashes": [
+        "d4660a3f81c5"
+      ],
+      "recallDays": [
+        "2026-04-28"
+      ],
+      "conceptTags": [
+        "karpathy-llm-wiki",
+        "add-skill",
+        "仓库没有规范skill.md",
+        "feishu-wiki-maintainer/skill.md",
+        "plan-then-dispatch",
+        "ingest/lint先由主agent做规划",
+        "写team/wiki-exec-plan.md",
+        "1-2个页"
+      ]
+    },
+    "memory:memory/2026-04-27.md:118:147": {
+      "key": "memory:memory/2026-04-27.md:118:147",
+      "path": "memory/2026-04-27.md",
+      "startLine": 118,
+      "endLine": 147,
+      "source": "memory",
+      "snippet": "- 进度日志(tblKkZp4I91EpYrL): 每日追加，关联OKR+项目 踩坑： - Bitable batch_create传fields时如果JSON有多余括号会报错 - 关联字段type=18需传property{\"table_id\":\"xxx\",\"multiple\":true} - 超链接字段值必须{\"link\":\"URL\",\"text\":\"标题\"}不能传纯URL - Bitable API不支持删除表 - 每次操作可能需OAuth → 建议批量授权feishu_oauth_batch_auth - 用户反馈：OKR/KR/项目混在一张表视觉不清晰 → 拆成两条线（OKR表+项目表）+ 关联交织 ## daily-review skill 最终版收口 SKILL.md已更新为完整版，包含： - Step0去重+探测（同一天跑两次时不重复创建） - Agent记忆机制（读memory文件替代sessions_history） - KR闭环/更新提醒机制 - 项目新增与删改机制 - 无文档会议标注⚠️+跟用户确认 - 仅限个人DM使用 - Cron触发：18:00主跑+10:00检查昨日 - 10步完整流程 - 多维表格v3（OKR+项目两条线分离+关联） ### 4/28 10:00 cron检查触发 — 复盘文档重建 - 10:00 cron自动触发检查昨日(4/27)复盘 - 旧复盘文档(VCGidytHPom9Ppx5Hw5cW5vTnBd)从创建起就无法编辑(API报错CreateDescendant failed) - cron追加也一直失败 -",
+      "recallCount": 1,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 0.7153568291833537,
+      "maxScore": 0.7153568291833537,
+      "firstRecalledAt": "2026-04-28T08:46:18.065Z",
+      "lastRecalledAt": "2026-04-28T08:46:18.065Z",
+      "queryHashes": [
+        "d4660a3f81c5"
+      ],
+      "recallDays": [
+        "2026-04-28"
+      ],
+      "conceptTags": [
+        "table-id",
+        "建议批量授权feishu-oauth-batch-auth",
+        "okr/kr/项目混在一张表视觉不清晰",
+        "daily-review",
+        "skill.md已更新为完整版",
+        "读memory文件替代sessions-history",
+        "kr闭环/更新提醒机制",
+        "4/28"
       ]
     }
   }

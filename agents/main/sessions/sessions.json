@@ -991,17 +991,16 @@
   },
   "agent:main:main": {
     "sessionId": "65817d1a-cd31-4d20-b035-e77e6e080f90",
-    "updatedAt": 1777111922544,
+    "updatedAt": 1777429352182,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
-      "channel": "webchat",
-      "to": "heartbeat"
+      "channel": "webchat"
     },
     "lastChannel": "webchat",
     "origin": {
-      "provider": "heartbeat",
+      "provider": "webchat",
       "surface": "webchat",
       "chatType": "direct",
       "label": "heartbeat",
@@ -1562,15 +1561,15 @@
       ],
       "version": 0
     },
-    "status": "running",
-    "startedAt": 1777111920526,
+    "status": "done",
+    "startedAt": 1777429316628,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1777111917610,
+      "generatedAt": 1777429312028,
       "sessionId": "65817d1a-cd31-4d20-b035-e77e6e080f90",
       "sessionKey": "agent:main:main",
-      "provider": "miaoda",
-      "model": "miaoda-model-flash",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
       "workspaceDir": "/home/gem/workspace/agent/workspace",
       "bootstrapMaxChars": 20000,
       "bootstrapTotalMaxChars": 150000,
@@ -1586,9 +1585,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 37103,
-        "projectContextChars": 11670,
-        "nonProjectContextChars": 25433
+        "chars": 38046,
+        "projectContextChars": 10228,
+        "nonProjectContextChars": 27818
       },
       "injectedWorkspaceFiles": [
         {
@@ -1642,17 +1641,17 @@
         {
           "name": "BOOTSTRAP.md",
           "path": "/home/gem/workspace/agent/workspace/BOOTSTRAP.md",
-          "missing": false,
-          "rawChars": 1900,
-          "injectedChars": 1900,
+          "missing": true,
+          "rawChars": 0,
+          "injectedChars": 71,
           "truncated": false
         },
         {
           "name": "MEMORY.md",
           "path": "/home/gem/workspace/agent/workspace/MEMORY.md",
           "missing": false,
-          "rawChars": 1737,
-          "injectedChars": 1737,
+          "rawChars": 2124,
+          "injectedChars": 2124,
           "truncated": false
         }
       ],
@@ -1783,7 +1782,7 @@
       },
       "tools": {
         "listChars": 0,
-        "schemaChars": 39458,
+        "schemaChars": 61257,
         "entries": [
           {
             "name": "read",
@@ -1805,13 +1804,13 @@
           },
           {
             "name": "exec",
-            "summaryChars": 446,
+            "summaryChars": 539,
             "schemaChars": 1098,
             "propertiesCount": 12
           },
           {
             "name": "process",
-            "summaryChars": 322,
+            "summaryChars": 416,
             "schemaChars": 961,
             "propertiesCount": 12
           },
@@ -1822,9 +1821,21 @@
             "propertiesCount": 18
           },
           {
+            "name": "nodes",
+            "summaryChars": 118,
+            "schemaChars": 1589,
+            "propertiesCount": 32
+          },
+          {
+            "name": "cron",
+            "summaryChars": 3726,
+            "schemaChars": 6700,
+            "propertiesCount": 13
+          },
+          {
             "name": "message",
             "summaryChars": 123,
-            "schemaChars": 5651,
+            "schemaChars": 5639,
             "propertiesCount": 105
           },
           {
@@ -1832,6 +1843,12 @@
             "summaryChars": 387,
             "schemaChars": 1195,
             "propertiesCount": 10
+          },
+          {
+            "name": "gateway",
+            "summaryChars": 494,
+            "schemaChars": 497,
+            "propertiesCount": 12
           },
           {
             "name": "sessions_list",
@@ -2026,6 +2043,30 @@
             "propertiesCount": 4
           },
           {
+            "name": "feishu_task_task",
+            "summaryChars": 167,
+            "schemaChars": 1868,
+            "propertiesCount": 15
+          },
+          {
+            "name": "feishu_task_tasklist",
+            "summaryChars": 163,
+            "schemaChars": 769,
+            "propertiesCount": 7
+          },
+          {
+            "name": "feishu_task_comment",
+            "summaryChars": 95,
+            "schemaChars": 671,
+            "propertiesCount": 9
+          },
+          {
+            "name": "feishu_task_subtask",
+            "summaryChars": 86,
+            "schemaChars": 1128,
+            "propertiesCount": 9
+          },
+          {
             "name": "feishu_bitable_app",
             "summaryChars": 139,
             "schemaChars": 511,
@@ -2050,10 +2091,52 @@
             "propertiesCount": 10
           },
           {
+            "name": "feishu_bitable_app_table_view",
+            "summaryChars": 108,
+            "schemaChars": 692,
+            "propertiesCount": 8
+          },
+          {
             "name": "feishu_search_doc_wiki",
             "summaryChars": 212,
             "schemaChars": 1806,
             "propertiesCount": 5
+          },
+          {
+            "name": "feishu_drive_file",
+            "summaryChars": 703,
+            "schemaChars": 2278,
+            "propertiesCount": 16
+          },
+          {
+            "name": "feishu_doc_comments",
+            "summaryChars": 114,
+            "schemaChars": 1305,
+            "propertiesCount": 11
+          },
+          {
+            "name": "feishu_doc_media",
+            "summaryChars": 200,
+            "schemaChars": 963,
+            "propertiesCount": 9
+          },
+          {
+            "name": "feishu_wiki_space",
+            "summaryChars": 179,
+            "schemaChars": 451,
+            "propertiesCount": 6
+          },
+          {
+            "name": "feishu_wiki_space_node",
+            "summaryChars": 205,
+            "schemaChars": 995,
+            "propertiesCount": 13
+          },
+          {
+            "name": "feishu_sheet",
+            "summaryChars": 474,
+            "schemaChars": 1905,
+            "propertiesCount": 18
           },
           {
             "name": "feishu_im_bot_image",
@@ -2100,20 +2183,25 @@
         ]
       }
     },
-    "totalTokensFresh": false,
-    "cacheRead": 0,
+    "totalTokensFresh": true,
+    "cacheRead": 94336,
     "cacheWrite": 0,
-    "inputTokens": 349471,
-    "outputTokens": 2082,
+    "inputTokens": 95946,
+    "outputTokens": 728,
     "estimatedCostUsd": 0,
-    "modelProvider": "miaoda",
-    "model": "miaoda-model-flash",
-    "contextTokens": 200000,
-    "lastTo": "heartbeat"
+    "totalTokens": 95999,
+    "endedAt": 1777429352080,
+    "runtimeMs": 35452,
+    "fallbackNoticeSelectedModel": "deepseek/deepseek-v4-pro",
+    "fallbackNoticeActiveModel": "Deepseek/deepseek-v4-pro",
+    "fallbackNoticeReason": "selected model unavailable",
+    "modelProvider": "Deepseek",
+    "model": "deepseek-v4-pro",
+    "contextTokens": 200000
   },
   "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06": {
     "sessionId": "6c2e8992-1ee3-4a18-af36-6a293fbd692f",
-    "updatedAt": 1777372718864,
+    "updatedAt": 1777434501667,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
@@ -2688,16 +2776,16 @@
       "version": 0
     },
     "status": "done",
-    "startedAt": 1777372417090,
-    "modelProvider": "GLM",
-    "model": "glm-5.1",
+    "startedAt": 1777434469369,
+    "modelProvider": "Deepseek",
+    "model": "deepseek-v4-pro",
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1777372417054,
+      "generatedAt": 1777434469305,
       "sessionId": "6c2e8992-1ee3-4a18-af36-6a293fbd692f",
       "sessionKey": "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
-      "provider": "glm",
-      "model": "glm-5.1",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
       "workspaceDir": "/home/gem/workspace/agent/workspace",
       "bootstrapMaxChars": 20000,
       "bootstrapTotalMaxChars": 150000,
@@ -2713,9 +2801,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 37943,
+        "chars": 37968,
         "projectContextChars": 10228,
-        "nonProjectContextChars": 27715
+        "nonProjectContextChars": 27740
       },
       "injectedWorkspaceFiles": [
         {
@@ -3316,16 +3404,19 @@
     "cacheWrite": 0,
     "lastHeartbeatText": "LLM request failed: provider rejected the request schema or tool payload.",
     "lastHeartbeatSentAt": 1777291800008,
-    "fallbackNoticeSelectedModel": "glm/glm-5.1",
-    "fallbackNoticeActiveModel": "GLM/glm-5.1",
+    "fallbackNoticeSelectedModel": "deepseek/deepseek-v4-pro",
+    "fallbackNoticeActiveModel": "Deepseek/deepseek-v4-pro",
     "fallbackNoticeReason": "selected model unavailable",
     "contextTokens": 200000,
-    "inputTokens": 252958,
-    "outputTokens": 10814,
+    "inputTokens": 112841,
+    "outputTokens": 1486,
     "estimatedCostUsd": 0,
-    "totalTokens": 127881,
-    "endedAt": 1777372718734,
-    "runtimeMs": 301644
+    "totalTokens": 112841,
+    "memoryFlushAt": 1777429295511,
+    "memoryFlushCompactionCount": 0,
+    "reasoningLevel": "on",
+    "endedAt": 1777434501560,
+    "runtimeMs": 32191
   },
   "agent:main:feishu:default:direct:ou_09a66f8f740a74d20369671da437aa06": {
     "sessionId": "089e4a64-4573-43a6-90d6-fda651140709",
@@ -12053,8 +12144,8 @@
     "runtimeMs": 27740
   },
   "agent:main:cron:f22e6aec-e81d-48bd-b014-d8a754093274": {
-    "sessionId": "a56a9fb6-8c98-40e3-9f82-91929a80a4fd",
-    "updatedAt": 1777341878403,
+    "sessionId": "4d0e2c35-8d37-4acd-907d-c984da774990",
+    "updatedAt": 1777428262353,
     "systemSent": true,
     "label": "Cron: B站每日热点视频",
     "skillsSnapshot": {
@@ -12590,12 +12681,12 @@
       ],
       "version": 0
     },
-    "modelProvider": "glm",
+    "modelProvider": "GLM",
     "model": "glm-5.1",
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1777271534562,
-      "sessionId": "578c23a9-47bd-4914-a905-cffbed02282f",
+      "generatedAt": 1777428276894,
+      "sessionId": "4d0e2c35-8d37-4acd-907d-c984da774990",
       "sessionKey": "agent:main:cron:f22e6aec-e81d-48bd-b014-d8a754093274",
       "provider": "glm",
       "model": "glm-5.1",
@@ -12614,9 +12705,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 27612,
+        "chars": 27831,
         "projectContextChars": 8271,
-        "nonProjectContextChars": 19341
+        "nonProjectContextChars": 19560
       },
       "injectedWorkspaceFiles": [
         {
@@ -12783,7 +12874,7 @@
       },
       "tools": {
         "listChars": 0,
-        "schemaChars": 41736,
+        "schemaChars": 52483,
         "entries": [
           {
             "name": "read",
@@ -13026,6 +13117,30 @@
             "propertiesCount": 4
           },
           {
+            "name": "feishu_task_task",
+            "summaryChars": 167,
+            "schemaChars": 1868,
+            "propertiesCount": 15
+          },
+          {
+            "name": "feishu_task_tasklist",
+            "summaryChars": 163,
+            "schemaChars": 769,
+            "propertiesCount": 7
+          },
+          {
+            "name": "feishu_task_comment",
+            "summaryChars": 95,
+            "schemaChars": 671,
+            "propertiesCount": 9
+          },
+          {
+            "name": "feishu_task_subtask",
+            "summaryChars": 86,
+            "schemaChars": 1128,
+            "propertiesCount": 9
+          },
+          {
             "name": "feishu_bitable_app",
             "summaryChars": 139,
             "schemaChars": 511,
@@ -13050,6 +13165,12 @@
             "propertiesCount": 10
           },
           {
+            "name": "feishu_bitable_app_table_view",
+            "summaryChars": 108,
+            "schemaChars": 692,
+            "propertiesCount": 8
+          },
+          {
             "name": "feishu_search_doc_wiki",
             "summaryChars": 212,
             "schemaChars": 1806,
@@ -13060,6 +13181,36 @@
             "summaryChars": 703,
             "schemaChars": 2278,
             "propertiesCount": 16
+          },
+          {
+            "name": "feishu_doc_comments",
+            "summaryChars": 114,
+            "schemaChars": 1305,
+            "propertiesCount": 11
+          },
+          {
+            "name": "feishu_doc_media",
+            "summaryChars": 200,
+            "schemaChars": 963,
+            "propertiesCount": 9
+          },
+          {
+            "name": "feishu_wiki_space",
+            "summaryChars": 179,
+            "schemaChars": 451,
+            "propertiesCount": 6
+          },
+          {
+            "name": "feishu_wiki_space_node",
+            "summaryChars": 205,
+            "schemaChars": 995,
+            "propertiesCount": 13
+          },
+          {
+            "name": "feishu_sheet",
+            "summaryChars": 474,
+            "schemaChars": 1905,
+            "propertiesCount": 18
           },
           {
             "name": "feishu_im_bot_image",
@@ -13107,11 +13258,11 @@
       }
     },
     "contextTokens": 200000,
-    "inputTokens": 66282,
-    "outputTokens": 4273,
-    "totalTokens": 36332,
+    "inputTokens": 26435,
+    "outputTokens": 2943,
+    "totalTokens": 48255,
     "totalTokensFresh": true,
-    "cacheRead": 139450,
+    "cacheRead": 307584,
     "cacheWrite": 0,
     "estimatedCostUsd": 0,
     "status": "running",
@@ -13139,9 +13290,9 @@
     "lastChannel": "feishu",
     "sessionFile": "/home/gem/workspace/agent/agents/main/sessions/b30166c7-9cf9-4e25-8f7c-fea392c161d4.jsonl"
   },
-  "agent:main:cron:f22e6aec-e81d-48bd-b014-d8a754093274:run:a56a9fb6-8c98-40e3-9f82-91929a80a4fd": {
-    "sessionId": "a56a9fb6-8c98-40e3-9f82-91929a80a4fd",
-    "updatedAt": 1777341862352,
+  "agent:main:cron:f22e6aec-e81d-48bd-b014-d8a754093274:run:4d0e2c35-8d37-4acd-907d-c984da774990": {
+    "sessionId": "4d0e2c35-8d37-4acd-907d-c984da774990",
+    "updatedAt": 1777428262353,
     "systemSent": true,
     "label": "Cron: B站每日热点视频",
     "skillsSnapshot": {
@@ -13677,12 +13828,12 @@
       ],
       "version": 0
     },
-    "modelProvider": "glm",
+    "modelProvider": "GLM",
     "model": "glm-5.1",
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1777271534562,
-      "sessionId": "578c23a9-47bd-4914-a905-cffbed02282f",
+      "generatedAt": 1777428276894,
+      "sessionId": "4d0e2c35-8d37-4acd-907d-c984da774990",
       "sessionKey": "agent:main:cron:f22e6aec-e81d-48bd-b014-d8a754093274",
       "provider": "glm",
       "model": "glm-5.1",
@@ -13701,9 +13852,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 27612,
+        "chars": 27831,
         "projectContextChars": 8271,
-        "nonProjectContextChars": 19341
+        "nonProjectContextChars": 19560
       },
       "injectedWorkspaceFiles": [
         {
@@ -13870,7 +14021,7 @@
       },
       "tools": {
         "listChars": 0,
-        "schemaChars": 41736,
+        "schemaChars": 52483,
         "entries": [
           {
             "name": "read",
@@ -14113,6 +14264,30 @@
             "propertiesCount": 4
           },
           {
+            "name": "feishu_task_task",
+            "summaryChars": 167,
+            "schemaChars": 1868,
+            "propertiesCount": 15
+          },
+          {
+            "name": "feishu_task_tasklist",
+            "summaryChars": 163,
+            "schemaChars": 769,
+            "propertiesCount": 7
+          },
+          {
+            "name": "feishu_task_comment",
+            "summaryChars": 95,
+            "schemaChars": 671,
+            "propertiesCount": 9
+          },
+          {
+            "name": "feishu_task_subtask",
+            "summaryChars": 86,
+            "schemaChars": 1128,
+            "propertiesCount": 9
+          },
+          {
             "name": "feishu_bitable_app",
             "summaryChars": 139,
             "schemaChars": 511,
@@ -14137,6 +14312,12 @@
             "propertiesCount": 10
           },
           {
+            "name": "feishu_bitable_app_table_view",
+            "summaryChars": 108,
+            "schemaChars": 692,
+            "propertiesCount": 8
+          },
+          {
             "name": "feishu_search_doc_wiki",
             "summaryChars": 212,
             "schemaChars": 1806,
@@ -14147,6 +14328,36 @@
             "summaryChars": 703,
             "schemaChars": 2278,
             "propertiesCount": 16
+          },
+          {
+            "name": "feishu_doc_comments",
+            "summaryChars": 114,
+            "schemaChars": 1305,
+            "propertiesCount": 11
+          },
+          {
+            "name": "feishu_doc_media",
+            "summaryChars": 200,
+            "schemaChars": 963,
+            "propertiesCount": 9
+          },
+          {
+            "name": "feishu_wiki_space",
+            "summaryChars": 179,
+            "schemaChars": 451,
+            "propertiesCount": 6
+          },
+          {
+            "name": "feishu_wiki_space_node",
+            "summaryChars": 205,
+            "schemaChars": 995,
+            "propertiesCount": 13
+          },
+          {
+            "name": "feishu_sheet",
+            "summaryChars": 474,
+            "schemaChars": 1905,
+            "propertiesCount": 18
           },
           {
             "name": "feishu_im_bot_image",
@@ -14194,15 +14405,15 @@
       }
     },
     "contextTokens": 200000,
-    "inputTokens": 66282,
-    "outputTokens": 4273,
-    "totalTokens": 36332,
+    "inputTokens": 26435,
+    "outputTokens": 2943,
+    "totalTokens": 48255,
     "totalTokensFresh": true,
-    "cacheRead": 139450,
+    "cacheRead": 307584,
     "cacheWrite": 0,
     "estimatedCostUsd": 0,
     "status": "running",
-    "startedAt": 1777271014224,
+    "startedAt": 1777341878361,
     "abortedLastRun": false
   }
 }

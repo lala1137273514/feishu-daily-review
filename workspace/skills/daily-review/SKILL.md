@@ -10,7 +10,7 @@ description: 个人日复盘。当用户说"复盘"、"今日复盘"、"日复�
 - **仅限个人DM**，不在群聊中使用
 - 每天自动触发两次（cron）：
   - **18:00 UTC+8** — 主跑当日增量复盘
-  - **10:00 UTC+8** — 检查昨日内容，补充遗漏
+  - **9:30 UTC+8** — 检查昨日内容、补充遗漏、推送今日Todo卡片
 
 ## 完整流程
 
@@ -57,7 +57,8 @@ Step1 采集 → Step2 草稿 → Step3 澄清 → Step4 核查 → Step5 整合
 |--------|------|------|
 | 消息 | feishu_im_user_search_messages | sender_ids=[owner], relative_time=today, sort_rule=create_time_asc, page_size=50, 翻页取全 |
 | 日程 | feishu_calendar_event instance_view | start/end覆盖当日, user_open_id=owner |
-| 文档 | feishu_search_doc_wiki search | create_time当日, sort_type=EDIT_TIME, page_size=20 |
+| 文档(新建) | feishu_search_doc_wiki search | create_time当日, creator_ids=[owner], sort_type=CREATE_TIME, page_size=20 |
+| 文档(编辑) | feishu_search_doc_wiki search | edit_time当日, sort_type=EDIT_TIME, page_size=20（不限定creator，捕获协作者编辑） |
 | 任务 | feishu_task_task list | page_size=50 |
 | 会议转录 | feishu_fetch_doc | 从日程提取智能纪要/文字记录doc_id，读取内容摘要 |
 
@@ -75,7 +76,7 @@ Step1 采集 → Step2 草稿 → Step3 澄清 → Step4 核查 → Step5 整合
 Main Agent在AGENTS.md中已配置"每次启动读memory/每天结束时写memory"。日报skill读取 workspace/memory/YYYY-MM-DD.md 获取当日摘要。
 Subagent是临时的，无独立记忆文件，通过 sessions_list 获取产出摘要。
 
-owner_open_id 从 config.md 读取（当前: `ou_09a66f8f740a74d20369671da437aa06`）
+owner_open_id 从 `references/config.md` 读取。首次使用需运行初始化流程（`references/setup.md`）。
 
 ### Step 2: 生成时间线草稿
 
@@ -89,7 +90,7 @@ owner_open_id 从 config.md 读取（当前: `ou_09a66f8f740a74d20369671da437aa0
 
 ⚠️ 日程有会议但没有智能纪要/文字记录时，在草稿中标注"⚠️无会议文档"，生成完报告后跟用户确认。
 
-### Step 3: 澄清轮（飞书卡片）
+### Step 3: 澄清轮（仅手动触发时使用）
 
 `feishu_ask_user_question` 发卡片，两个free-text问题：
 
@@ -97,7 +98,7 @@ owner_open_id 从 config.md 读取（当前: `ou_09a66f8f740a74d20369671da437aa0
 2. **明日计划** — "明天打算做什么？有哪些todo？"
 
 ⚠️ 卡片回复是异步的，不要轮询，等待用户回复消息到达。
-⚠️ 18:00 cron自动触发时不发卡片，直接用采集数据生成。10:00检查时如需补充则发卡片。
+⚠️ 仅用户手动说"复盘"时发卡片。18:00 cron 和 10:00 cron 自动触发时都不发卡片。
 
 ### Step 4: 真实性核查
 
@@ -140,7 +141,7 @@ Owner+协作者，全部附链接
 - folder_token: 从 config.md 读取
 - markdown: Step5完整内容
 
-⚠️ 飞书文档创建是异步的，刚创建后编辑API不可用。追加内容用Step10 cron延迟处理。
+⚠️ 飞书文档创建是异步的，刚创建后编辑API不可用。复杂修复用 `overwrite` 重建（见 Step 10 编辑策略决策表）。
 
 ### Step 7: 创建飞书任务
 
@@ -194,11 +195,26 @@ Owner+协作者，全部附链接
 ⚠️ 超链接字段需传入 {"link": "URL", "text": "标题"} 格式。
 ⚠️ 去重：如已有当日记录，用 `update` 而非 `create`。
 
-### Step 10: 后续追加（cron重试）
+### Step 10: 后续补充与格式修复
 
-如Step6创建后需追加内容：
-- 设cron 5-10分钟后 `feishu_update_doc append` 追加
-- 成功后通知用户，失败则再设下一次重试
+复盘文档创建后如有补充或格式问题：
+
+**补充新内容（少量）：** 用 `feishu_update_doc append` 追到文档末尾
+
+**格式修复（复杂）：** `replace_all` 增量修补容易越改越乱 → 直接 `overwrite` 重建整个文档。先 `feishu_fetch_doc` 获取完整内容，修正后完整覆盖。
+
+**编辑策略决策表：**
+
+| 场景 | 策略 | 原因 |
+|------|------|------|
+| 追加一两段新内容 | `append` | 增量安全 |
+| 替换明确的一处文字 | `replace_all` + 精确定位 | 单点修改 |
+| 多处格式混乱/重复嵌套 | `overwrite` 重建 | 增量修补会越改越乱 |
+| 会议文档从⚠️变成实际链接 | `replace_all` | 精确替换 |
+| 时间线补充1-2个新事件 | `append` | 明确位置 |
+
+⚠️ 飞书文档创建后可能异步未完成，立即编辑可能失败。如 `append` 报错 → 稍后 `overwrite` 重建。
+⚠️ `overwrite` 前一定要先 `feishu_fetch_doc` 获取最新内容。
 
 ## Cron 自动触发
 
@@ -207,10 +223,35 @@ Owner+协作者，全部附链接
 | 时间 | 任务 | 说明 |
 |------|------|------|
 | 18:00 UTC+8 | 主跑当日复盘 | Step0-10完整流程，不发卡片（直接用采集数据），完成后通知用户 |
-| 10:00 UTC+8 | 检查昨日复盘 | 读取昨日复盘文档，检查是否有遗漏（新增的会议文档、任务状态变化等），需补充则发卡片询问 |
+| 9:30 UTC+8 | 检查昨日复盘 + 推送今日Todo卡片 | 1. 检查昨日复盘有遗漏→低风险直接修+通知；高风险操作执行后卡片通知。2. 读昨日复盘文档提取Todo列表→拼interactive卡片推给用户（可补充修改）。3. 附昨日会议文档链接 |
 
 ⚠️ 18:00 cron时不发澄清卡片，直接生成。用户后续可手动说"复盘补充XX"来追加。
-⚠️ 10:00检查时如有遗漏，发卡片让用户确认补充内容。
+
+**9:30检查模式操作策略：**
+
+| 发现类型 | 处理方式 | 示例 |
+|----------|----------|------|
+| 新增文档/链接 | 直接 append 到复盘文档，附在文本通知中 | PRD飞书云文档版 |
+| 格式问题（残留文字等） | 直接 overwrite 或 replace 修复，附在文本通知中 | ⚠️文字残留 |
+| 会议文档已出 | 直接 replace_all 替换标注，附在文本通知中 | ⚠️→实际链接 |
+| 高风险操作（删项目等） | 先执行操作，再以**卡片**通知用户（含操作详情+确认/撤销按钮） | 删除项目记录 |
+
+⚠️ 原则：所有操作都直接执行。低风险→文本通知；高风险→执行后以卡片通知用户，用户可按需撤销。
+
+**9:30检查完整输出（两步）：**
+
+第一步 — 文本通知：简短汇报检查结果+做了什么操作（1-2句话）
+
+第二步 — **今日Todo卡片**（interactive）：
+- 从昨日复盘文档提取"✅ 明日Todo"列表
+- 格式：飞书interactive卡片，蓝色header"🦞 今日重点Todo | {日期}"
+- 内容：Todo列表（编号、支持markdown超链接）+ 昨日复盘文档链接 + 昨日会议文档链接
+- 底部：note提示文字"💡 回复此消息可补充或修改今日todo"
+- ⚠️ 不设applink跳转按钮（跳转不稳定），用文字提示引导回复
+
+**发送策略（含降级）：**
+- 优先：`feishu_im_user_message` 以用户身份发interactive卡片（需OAuth授权）
+- 降级：如失败→`message(action=send)` 以bot身份发interactive卡片
 
 ## 数据采集注意事项
 
@@ -239,7 +280,65 @@ Owner+协作者，全部附链接
 
 ## 配置
 
-存放位置、folder_token、bitable配置在 `references/config.md` 中配置。
+运行时配置存储在 `references/config.md`（本地文件，不提交到 GitHub）。模板见 `references/config.template.md`。
+
+### 配置项说明
+
+| 配置项 | 必填 | 说明 | 被使用的步骤 |
+|--------|:---:|------|-------------|
+| `folder_token` | ✅ | 复盘云文档存放的飞书文件夹 token | Step 6（创建云文档） |
+| `storage_type` | ✅ | 存储类型：`my_space` / `specified_folder` / `new_folder` | Step 6 |
+| `bitable_app_token` | ✅ | 追踪多维表格的 app token | Step 8（更新多维表格）、Step 9（复盘日历） |
+| `bitable_url` | - | 多维表格链接（方便调试） | - |
+| `table_review_calendar` | ✅ | 复盘日历表 ID | Step 0（去重）、Step 9 |
+| `table_okr` | ✅ | OKR 表 ID | Step 8 |
+| `table_projects` | ✅ | 项目表 ID | Step 8 |
+| `table_progress_log` | ✅ | 进度日志表 ID | Step 8 |
+| `open_id` | ✅ | Owner 飞书 Open ID（从消息上下文获取） | Step 1（数据采集所有飞书调用） |
+| `timezone` | ✅ | 时区，默认 `Asia/Shanghai` | Step 1（时间范围计算） |
+| `morning_cron` | ✅ | 早间检查时间，默认 `9:30` | Cron 章节 |
+| `evening_cron` | ✅ | 晚间复盘时间，默认 `18:00` | Cron 章节 |
+| `skip_weekend` | ✅ | 周末行为：`true` / `false` / `saturday_only` | Cron 章节 |
+| `corrections` | - | 语音转文字常见错误对照表 | Step 4（真实性核查） |
+
+### 配置示例
+
+```yaml
+folder_token: "U0H3fNGXol8I2EdYfXwccLNxnRe"
+storage_type: "specified_folder"
+bitable_app_token: "EdlPbzsTwaMgANspA1mcbs6ynxe"
+table_review_calendar: "tbluAmesj88FBnoj"
+table_okr: "tblrCJermiV3VkvW"
+table_projects: "tblyUnKMEfy3I7Kf"
+table_progress_log: "tblKkZp4I91EpYrL"
+open_id: "ou_09a66f8f740a74d20369671da437aa06"
+timezone: "Asia/Shanghai"
+morning_cron: "9:30"
+evening_cron: "18:00"
+skip_weekend: "false"
+corrections:
+  - wrong: "拓展屋"
+    correct: "拓展坞"
+```
+
+⚠️ 上述示例中的 token/open_id 均为虚构示意，实际使用需通过初始化流程生成。
+
+### 初始化生成配置
+
+首次使用运行 `references/setup.md` 中的初始化流程：
+1. Agent 发送引导卡片收集用户信息
+2. Agent 自动创建多维表格（四张表）
+3. 自动写入 `references/config.md`
+
+每次 `config.md` 被删除后，重复上述流程即可迁移到新用户。
+
+## 数据隐私
+
+⚠️ 此skill设计为可公开发布。**绝不**在以下文件中包含敏感信息：`SKILL.md`、`references/setup.md`、`references/config.template.md`。
+
+敏感信息（open_id、token、真实姓名等）仅存放在本地 `references/config.md` 和 `memory/` 目录中，这些文件加入 `.gitignore`，不提交。
+
+初始化流程见 `references/setup.md`。
 
 ## 延伸规划
 

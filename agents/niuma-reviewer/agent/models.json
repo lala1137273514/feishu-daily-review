@@ -2,10 +2,10 @@
   "providers": {
     "miaoda": {
       "baseUrl": "https://innerapi.aiforce.cloud/innerapi/api/v1/sgw/model/proxy",
-      "apiKey": "secretref-managed",
+      "apiKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiI0NTM1MTJfYXBwXzRqeTAxanhncXlueHJfcHJldmlldyIsImV4cCI6MTc3NzY4Mzc2OCwibmJmIjoxNzc3NDI0NTY4LCJpYXQiOjE3Nzc0MjQ1NjgsImp0aSI6ImM1YzJhYzhjLTRiZmYtNThmYy0zZjk4LTUwM2FlYWIwMGRjNyIsInRlbmFudF9pZCI6NDUzNTEyLCJ1c2VyX2lkIjoxODYwNzgwMDAxMjM0MDQwLCJhcHBfaWQiOiJhcHBfNGp5MDFqeGdxeW54ciIsImFwcF9lbnYiOiJwcmV2aWV3IiwiYWNjZXNzX2tleSI6IjQ1MzUxMl9hcHBfNGp5MDFqeGdxeW54cl9wcmV2aWV3Iiwic2FuZGJveF9pZCI6IjE4NjI0Njk2NDc3NjE0NzkifQ.RvWgdiGe_0fF-pdnnCmgzQzabV7ldndM-_9BtOK42lY",
       "api": "openai-completions",
       "headers": {
-        "x-api-key": "secretref-managed"
+        "x-api-key": "453512_app_4jy01jxgqynxr_preview"
       },
       "models": [
         {

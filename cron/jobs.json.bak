@@ -2,30 +2,6 @@
   "version": 1,
   "jobs": [
     {
-      "id": "4735bfb0-f212-4f73-9ae4-b4929046d7a1",
-      "agentId": "main",
-      "sessionKey": "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
-      "name": "王春推荐的书-购买提醒",
-      "enabled": true,
-      "deleteAfterRun": true,
-      "createdAtMs": 1777136769306,
-      "updatedAtMs": 1777136769306,
-      "schedule": {
-        "at": "2026-04-28T01:00:00.000Z",
-        "kind": "at"
-      },
-      "sessionTarget": "main",
-      "wakeMode": "now",
-      "payload": {
-        "kind": "systemEvent",
-        "text": "提醒：王春在4月24日给你推荐了两本书（发了一张图片）。请打开与王春的聊天查看图片，然后去购买/下单这两本书。"
-      },
-      "state": {
-        "nextRunAtMs": 1777338000000,
-        "runningAtMs": 1777338000003
-      }
-    },
-    {
       "id": "f22e6aec-e81d-48bd-b014-d8a754093274",
       "agentId": "main",
       "sessionKey": "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
@@ -33,7 +9,7 @@
       "description": "每天早上10点搜索哔哩哔哩热点视频，汇总发给用户",
       "enabled": true,
       "createdAtMs": 1777180345026,
-      "updatedAtMs": 1777276431447,
+      "updatedAtMs": 1777428387652,
       "schedule": {
         "kind": "cron",
         "expr": "0 10 * * *",
@@ -53,11 +29,11 @@
         "to": "ou_09a66f8f740a74d20369671da437aa06"
       },
       "state": {
-        "nextRunAtMs": 1777341862344,
-        "lastRunAtMs": 1777271520943,
+        "nextRunAtMs": 1777514662344,
+        "lastRunAtMs": 1777428262348,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 108611,
+        "lastDurationMs": 125304,
         "lastDeliveryStatus": "not-delivered",
         "consecutiveErrors": 0,
         "lastDelivered": false
@@ -98,21 +74,21 @@
       "id": "41bd8dae-80e8-4948-b5cf-0fddbc272fbd",
       "agentId": "main",
       "sessionKey": "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
-      "name": "日报-10:00检查昨日",
+      "name": "日报-9:30检查昨日+推送Todo",
       "enabled": true,
       "createdAtMs": 1777301612906,
-      "updatedAtMs": 1777301612906,
+      "updatedAtMs": 1777430232709,
       "schedule": {
         "kind": "cron",
-        "expr": "0 2 * * *",
+        "expr": "30 1 * * *",
         "tz": "UTC",
-        "staggerMs": 900000
+        "staggerMs": 300000
       },
       "sessionTarget": "session:agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
       "wakeMode": "now",
       "payload": {
         "kind": "agentTurn",
-        "message": "执行日报skill：10:00检查模式，检查昨日的复盘是否有遗漏。先读skills/daily-review/SKILL.md了解完整流程，然后：1.从复盘日历表获取昨日记录 2.读取昨日复盘云文档 3.重新采集昨日数据比对新增 4.有新增→发飞书卡片确认→append到昨日文档 5.无新增→通知用户确认完成。特别检查昨日标注⚠️无文档的会议是否有新文档了。",
+        "message": "执行日报skill：9:30检查模式。先读skills/daily-review/SKILL.md了解完整流程，然后按以下步骤：\n\n1. 从复盘日历表获取昨日记录，读取昨日复盘云文档\n2. 重新采集昨日数据，比对新增/遗漏\n3. 执行操作：\n   - 低风险（新增文档/链接、格式修复、会议文档更新）→ 直接修，完成后文本通知\n   - 高风险（删项目等）→ 执行后以卡片通知用户\n4. 完成后，提取昨日复盘文档中\"✅ 明日Todo\"列表\n5. 发送通知（文本总结+Todo卡片）\n\n**今日Todo卡片格式（interactive）：**\n用 feishu_im_user_message 发送，content：\n{\"config\":{\"wide_screen_mode\":true},\"header\":{\"title\":{\"tag\":\"plain_text\",\"content\":\"🦞 今日重点Todo | {日期}\"},\"template\":\"blue\"},\"elements\":[{\"tag\":\"markdown\",\"content\":\"**1.** Todo项1\\n**2.** Todo项2\\n...\"},{\"tag\":\"hr\"},{\"tag\":\"markdown\",\"content\":\"📎 昨日会议:\\n{会议链接列表}\"},{\"tag\":\"action\",\"actions\":[{\"tag\":\"button\",\"text\":{\"tag\":\"plain_text\",\"content\":\"补充Todo\"},\"url\":\"https://applink.feishu.cn/client/todo/\",\"type\":\"primary\"}]}]}\n\n规则：\n- Todo列表从昨日复盘\"✅ 明日Todo\"提取，保持原编号\n- 如有会议文档链接，在卡片中列出\n- 用户回复此卡片可以增加/修改todo\n- 低风险操作通知简洁：1句话总结+Todo卡片\n- 高风险操作单独发一张卡片说明",
         "timeoutSeconds": 300
       },
       "delivery": {
@@ -121,7 +97,14 @@
         "channel": "feishu"
       },
       "state": {
-        "nextRunAtMs": 1777342253196
+        "nextRunAtMs": 1777512653196,
+        "lastRunAtMs": 1777430151768,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 80941,
+        "lastDelivered": true,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0
       }
     },
     {
@@ -131,7 +114,7 @@
       "name": "日报-18:00主跑",
       "enabled": true,
       "createdAtMs": 1777301612927,
-      "updatedAtMs": 1777301612927,
+      "updatedAtMs": 1777371104736,
       "schedule": {
         "kind": "cron",
         "expr": "0 10 * * *",
@@ -151,7 +134,14 @@
         "channel": "feishu"
       },
       "state": {
-        "nextRunAtMs": 1777370801086
+        "nextRunAtMs": 1777457201086,
+        "lastRunAtMs": 1777370825418,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 279318,
+        "lastDelivered": true,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0
       }
     },
     {
@@ -162,7 +152,7 @@
       "description": "Wiki时效性轻检：每天09:00+18:00北京时间，查文件夹+抽查source页原文时间。发现状态A/B/C时只通知owner，不自动处理。",
       "enabled": true,
       "createdAtMs": 1777302632626,
-      "updatedAtMs": 1777302959429,
+      "updatedAtMs": 1777424883975,
       "schedule": {
         "expr": "0 1,10 * * *",
         "kind": "cron",
@@ -182,11 +172,11 @@
         "to": "ou_f782614d9ca28102487637db4428f5b2"
       },
       "state": {
-        "nextRunAtMs": 1777338171884,
-        "lastRunAtMs": 1777302809854,
+        "nextRunAtMs": 1777456971884,
+        "lastRunAtMs": 1777424582386,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 149575,
+        "lastDurationMs": 301589,
         "lastDelivered": true,
         "lastDeliveryStatus": "delivered",
         "consecutiveErrors": 0

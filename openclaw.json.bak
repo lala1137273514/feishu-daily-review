@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.4.11",
-    "lastTouchedAt": "2026-04-27T02:20:17.349Z"
+    "lastTouchedAt": "2026-04-27T07:59:19.893Z"
   },
   "wizard": {
     "lastRunAt": "2026-03-30T14:54:56.160Z",
@@ -544,17 +544,7 @@
     "deny": [
       "web_fetch",
       "tts",
-      "agents_list",
-      "feishu_task_task",
-      "feishu_task_tasklist",
-      "feishu_task_comment",
-      "feishu_task_subtask",
-      "feishu_bitable_app_table_view",
-      "feishu_doc_comments",
-      "feishu_doc_media",
-      "feishu_wiki_space",
-      "feishu_wiki_space_node",
-      "feishu_sheet"
+      "agents_list"
     ],
     "web": {
       "search": {

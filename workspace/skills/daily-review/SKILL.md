@@ -49,20 +49,20 @@ Step1 采集 → Step2 草稿 → Step3 澄清 → Step4 核查 → Step5 整合
 
 ### Step 1: 自动数据采集（并行）
 
-采集以下数据（UTC+8时间范围）：
+采集以下数据（UTC+8时间范围）。**核心原则：存原文，不存摘要。** 周报需要从日报里拿到接近一手的数据，二次摘要会丢失关键细节。
 
 **飞书侧：**
 
-| 数据源 | 工具 | 参数 |
-|--------|------|------|
-| 消息 | feishu_im_user_search_messages | sender_ids=[owner], relative_time=today, sort_rule=create_time_asc, page_size=50, 翻页取全 |
-| 日程 | feishu_calendar_event instance_view | start/end覆盖当日, user_open_id=owner |
-| 文档(新建) | feishu_search_doc_wiki search | create_time当日, creator_ids=[owner], sort_type=CREATE_TIME, page_size=20 |
-| 文档(编辑) | feishu_search_doc_wiki search | edit_time当日, sort_type=EDIT_TIME, page_size=20（不限定creator，捕获协作者编辑） |
-| 任务 | feishu_task_task list | page_size=50 |
-| 会议转录 | feishu_fetch_doc | 从日程提取智能纪要/文字记录doc_id，读取内容摘要 |
+| 数据源 | 工具 | 参数 | 产出格式 |
+|--------|------|------|----------|
+| 消息 | feishu_im_user_search_messages | sender_ids=[owner], relative_time=today, sort_rule=create_time_asc, page_size=50, 翻页取全 | 按聊天对象分组，**保留原文引用**（`> "原文"`格式），非纯摘要 |
+| 日程 | feishu_calendar_event instance_view | start/end覆盖当日, user_open_id=owner | 时间段、标题、参会人 |
+| 会议转录 | feishu_fetch_doc | 从日程提取智能纪要/文字记录doc_id | **读取完整内容，提取关键决策+待办+结论**（非摘要），附链接 |
+| 文档(新建) | feishu_search_doc_wiki search | create_time当日, creator_ids=[owner], sort_type=CREATE_TIME, page_size=20 | 文件名+链接 |
+| 文档(编辑) | feishu_search_doc_wiki search | edit_time当日, sort_type=EDIT_TIME, page_size=20（不限定creator，捕获协作者编辑） | 文件名+链接 |
+| 任务 | feishu_task_task list | page_size=50 | 状态变更 |
 
-**Agent记忆侧（替代sessions_history，更高效）：**
+**Agent记忆侧：**
 
 | 数据源 | 方式 | 采集内容 |
 |--------|------|----------|
@@ -107,25 +107,38 @@ owner_open_id 从 `references/config.md` 读取。首次使用需运行初始化
 - 不通顺词 → 上下文推断（如"拓展屋"→"拓展坞")
 - 常见对照表见 references/config.md
 
-### Step 5: 整合 + 分类
+### Step 5: 整合 + 按项目线分类
 
-草稿+用户补充+核查修正整合，按以下结构：
+草稿+用户补充+核查修正整合。**日报是周报的一手数据源，内容必须详细，不能只写摘要。** 按以下结构组织：
 
 ```
 ## 📅 今日日程
-（含相关文档列：智能纪要+文字记录+需求文档链接，无文档的标注⚠️）
+日程表（含会议相关文档链接：智能纪要+文字记录）
 
-## 📎 会议文档链接
-每场会议的文档链接，无文档的标注"⚠️无会议文档"
+## 📎 会议
+每场会议独立一段：
+- 链接：智能纪要 + 文字记录
+- 关键决策：从转录中提取（非摘要，原文引用决策点）
+- 待办/分工：谁做什么
+- 🎯 关联项目：标注归入哪条项目线
+
+## 💬 关键对话
+按项目线分组，保留原文引用（`> "原文"` 格式）：
+- 与谁聊了什么
+- 做了什么决策
+- 每条关键对话标 🎯 项目线
 
 ## 📄 今日创建/修改的文档
 Owner+协作者，全部附链接
 
 ## 🕐 时间线（详细）
-逐时段描述，尽量详细
+按时间逐段描述，有细节不跳空
 
 ## 📊 按业务线汇总
-按业务归类，每条具体事项
+从以上三个来源（会议/对话/文档）聚合：
+- 每个项目线一段
+- 具体到可回溯的原文细节
+- 不是摘要的摘要
 
 ## 🔍 复盘洞察
 - 时间分配、推进情况、遗留问题、趋势/教训
@@ -133,6 +146,8 @@ Owner+协作者，全部附链接
 ## ✅ 明日 Todo
 编号todo列表
 ```
+
+⚠️ 会议和关键对话是周报的核心数据来源。没有原文引用的日报 → 周报只剩空壳。
 
 ### Step 6: 输出云文档
 
@@ -255,10 +270,10 @@ Owner+协作者，全部附链接
 
 ## 数据采集注意事项
 
-- 消息按 chat_name/chat_partner 分组，去噪
+- 消息按 chat_name/chat_partner 分组，**保留原文引用**（`> "原文"`格式），非摘要
+- 会议转录必须读取完整内容提取决策点，不只是贴链接
+- 每条数据标注 🎯 所属项目线，周报按此归入对应章节
 - 文档区分 owner 创建 vs 协作者创建
-- 会议转录是重要数据源，Step1应自动拉取
-- 无文档的会议标注"⚠️无会议文档"，生成完报告后跟用户确认
 - 语音转文字错误主动核查并修正
 - 文档链接必须附上
 - Agent记忆优先读memory文件，回退读sessions_history摘要

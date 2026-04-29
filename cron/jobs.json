@@ -111,13 +111,13 @@
       "id": "a717d1e5-dc5d-45c7-9859-a7b20597616d",
       "agentId": "main",
       "sessionKey": "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
-      "name": "日报-18:00主跑",
+      "name": "日报-18:20主跑",
       "enabled": true,
       "createdAtMs": 1777301612927,
-      "updatedAtMs": 1777371104736,
+      "updatedAtMs": 1777443474472,
       "schedule": {
         "kind": "cron",
-        "expr": "0 10 * * *",
+        "expr": "20 10 * * *",
         "tz": "UTC",
         "staggerMs": 900000
       },
@@ -134,11 +134,11 @@
         "channel": "feishu"
       },
       "state": {
-        "nextRunAtMs": 1777457201086,
-        "lastRunAtMs": 1777370825418,
+        "nextRunAtMs": 1777458401086,
+        "lastRunAtMs": 1777443164214,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 279318,
+        "lastDurationMs": 310258,
         "lastDelivered": true,
         "lastDeliveryStatus": "delivered",
         "consecutiveErrors": 0
@@ -180,6 +180,73 @@
         "lastDelivered": true,
         "lastDeliveryStatus": "delivered",
         "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "b748d6df-1ddf-4b94-9fe3-7e201a5ede85",
+      "agentId": "main",
+      "sessionKey": "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "name": "周报-周五22:00主跑",
+      "enabled": true,
+      "createdAtMs": 1777435789888,
+      "updatedAtMs": 1777436257564,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 14 * * 5",
+        "tz": "UTC",
+        "staggerMs": 900000
+      },
+      "sessionTarget": "session:agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "执行周报skill：周五22:00主跑模式。先读skills/daily-review/weekly-review/SKILL.md了解完整流程，然后执行Step0-5生成本周周报。覆盖周一~周五的日报。不发澄清卡片，直接用采集数据生成。完成后通知用户。",
+        "timeoutSeconds": 600
+      },
+      "delivery": {
+        "mode": "announce",
+        "to": "ou_09a66f8f740a74d20369671da437aa06",
+        "channel": "feishu"
+      },
+      "state": {
+        "nextRunAtMs": 1777644761961,
+        "lastRunAtMs": 1777436063668,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 193896,
+        "lastDelivered": true,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "ea268275-e5f5-4a33-af24-ca27aeb422ba",
+      "agentId": "main",
+      "sessionKey": "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "name": "周报-周日22:00检查补充",
+      "enabled": true,
+      "createdAtMs": 1777435798226,
+      "updatedAtMs": 1777435798226,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 14 * * 0",
+        "tz": "UTC",
+        "staggerMs": 900000
+      },
+      "sessionTarget": "session:agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "执行周报skill：周日22:00检查补充模式。先读skills/daily-review/weekly-review/SKILL.md了解完整流程。\n\n步骤：\n1. 查周报日历表获取本周周五生成的周报记录和文档链接\n2. 读取周五周报云文档\n3. 采集周六周日的日报数据\n4. 比对新增内容\n5. 有新增→feishu_update_doc append到周报文档，同步更新周报日历表状态\n6. 无新增→通知用户周报已完整\n7. 完成后通知用户",
+        "timeoutSeconds": 600
+      },
+      "delivery": {
+        "mode": "announce",
+        "to": "ou_09a66f8f740a74d20369671da437aa06",
+        "channel": "feishu"
+      },
+      "state": {
+        "nextRunAtMs": 1777817153246
       }
     }
   ]

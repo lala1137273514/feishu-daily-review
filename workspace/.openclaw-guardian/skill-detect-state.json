@@ -79,8 +79,8 @@
   },
   "daily-review": {
     "skill_name": "daily-review",
-    "skill_hash": "97d0930086a3455c97aa20cfa3ec556cab885916ef5ed0bda3ba04f43bb890a5",
+    "skill_hash": "73b9b7b04e849287d9a28e9a655b6c3292f5fd9a772c84900dabf1420de9950c",
     "is_detected": true,
-    "last_detect_ts": 1777434239723
+    "last_detect_ts": 1777436040976
   }
 }

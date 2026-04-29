@@ -23,6 +23,7 @@ table_review_calendar: "{{TABLE_REVIEW_CALENDAR}}"
 table_okr: "{{TABLE_OKR}}"
 table_projects: "{{TABLE_PROJECTS}}"
 table_progress_log: "{{TABLE_PROGRESS_LOG}}"
+table_weekly_review: "{{TABLE_WEEKLY_REVIEW}}"
 ```
 
 ## Owner

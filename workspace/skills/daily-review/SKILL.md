@@ -9,7 +9,7 @@ description: 个人日复盘。当用户说"复盘"、"今日复盘"、"日复�
 
 - **仅限个人DM**，不在群聊中使用
 - 每天自动触发两次（cron）：
-  - **18:00 UTC+8** — 主跑当日增量复盘
+  - **18:20 UTC+8** — 主跑当日增量复盘
   - **9:30 UTC+8** — 检查昨日内容、补充遗漏、推送今日Todo卡片
 
 ## 完整流程
@@ -222,7 +222,7 @@ Owner+协作者，全部附链接
 
 | 时间 | 任务 | 说明 |
 |------|------|------|
-| 18:00 UTC+8 | 主跑当日复盘 | Step0-10完整流程，不发卡片（直接用采集数据），完成后通知用户 |
+| 18:20 UTC+8 | 主跑当日复盘 | Step0-10完整流程，不发卡片（直接用采集数据），完成后通知用户 |
 | 9:30 UTC+8 | 检查昨日复盘 + 推送今日Todo卡片 | 1. 检查昨日复盘有遗漏→低风险直接修+通知；高风险操作执行后卡片通知。2. 读昨日复盘文档提取Todo列表→拼interactive卡片推给用户（可补充修改）。3. 附昨日会议文档链接 |
 
 ⚠️ 18:00 cron时不发澄清卡片，直接生成。用户后续可手动说"复盘补充XX"来追加。
@@ -294,6 +294,7 @@ Owner+协作者，全部附链接
 | `table_okr` | ✅ | OKR 表 ID | Step 8 |
 | `table_projects` | ✅ | 项目表 ID | Step 8 |
 | `table_progress_log` | ✅ | 进度日志表 ID | Step 8 |
+| `table_weekly_review` | ✅ | 周报日历表 ID（周报skill共用） | 周报 skill |
 | `open_id` | ✅ | Owner 飞书 Open ID（从消息上下文获取） | Step 1（数据采集所有飞书调用） |
 | `timezone` | ✅ | 时区，默认 `Asia/Shanghai` | Step 1（时间范围计算） |
 | `morning_cron` | ✅ | 早间检查时间，默认 `9:30` | Cron 章节 |
@@ -311,6 +312,7 @@ table_review_calendar: "tbluAmesj88FBnoj"
 table_okr: "tblrCJermiV3VkvW"
 table_projects: "tblyUnKMEfy3I7Kf"
 table_progress_log: "tblKkZp4I91EpYrL"
+table_weekly_review: "{{TABLE_WEEKLY_REVIEW}}"
 open_id: "ou_09a66f8f740a74d20369671da437aa06"
 timezone: "Asia/Shanghai"
 morning_cron: "9:30"
@@ -342,8 +344,8 @@ corrections:
 
 ## 延伸规划
 
-此skill是日报层。后续将延伸为：
-- **周报skill** — 从7天日报中聚合，围绕追踪文档的OKR+项目维度写周进度
+此skill是日报层。向上一级为：
+- **周报skill** — 从7天日报中聚合，围绕OKR+项目维度写周进度（`weekly-review/SKILL.md`）
 - **月报skill** — 从4周周报中聚合，围绕追踪文档写月度总结
 
 追踪文档（OKR+项目维度）是日报→周报→月报的**统一锚点**，所有复盘都围绕它展开。

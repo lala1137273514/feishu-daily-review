@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "updatedAt": "2026-04-29T06:36:37.135Z",
+  "entries": {
+    "memory:memory/2026-04-27.md:106:123": {
+      "key": "memory:memory/2026-04-27.md:106:123",
+      "path": "memory/2026-04-27.md",
+      "startLine": 106,
+      "endLine": 123,
+      "source": "memory",
+      "snippet": "| 3 | Loona Deskmate 软件PRD | source | LkFFdyNT | | 4 | 电脑｜手机信息同步交互需求（手机端） | source+capability | ClBPdPJY/J42pd7fy | | 5 | 手机端应用管理需求文档 PRD V0.3 | source+capability | ZyXqdZjr/OPkodDpf | | 6 | Loona Deskmate Service Agreement（英文版） | source | NktudJYP | | 7 | Loona Deskmate Privacy Policy（英文版） | source | JHIvdy0a | | 8 | Loona DM & 自主智能体架构核心问题和思路 | source+concept | GxsodF1z/T0osdTkK | | 9 | 决策机｜服务器通讯架构梳理 | source+concept | E5EhdKLo/GvpzdsFN | | 10 | 大脑决策模型（决策机）需求-20260430 | source | HRYJd5vC | | 11 | 电脑/手机/Agent信息同步需求-20260430 | source+capability | XWBgdlQW/BX54drRI | | 12 | 正式1.0版本需求与说明 | source | PRdHdkkP | ### 新增概念页 - concepts/有效输入分类（QD8udRt0）— 三类：核心任务型/补充确认型/无关输入型 - concepts/Loona性格设定（XVOV",
+      "recallCount": 2,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 1.6383288811223196,
+      "maxScore": 0.8191644405611598,
+      "firstRecalledAt": "2026-04-29T06:32:20.284Z",
+      "lastRecalledAt": "2026-04-29T06:36:37.135Z",
+      "queryHashes": [
+        "a18c4a646828",
+        "55a9702f6b08"
+      ],
+      "recallDays": [
+        "2026-04-29"
+      ],
+      "conceptTags": [
+        "clbpdpjy/j42pd7fy",
+        "v0.3",
+        "zyxqdzjr/opkoddpf",
+        "gxsodf1z/t0osdtkk",
+        "e5ehdklo/gvpzdsfn",
+        "需求-20260430",
+        "电脑/手机/agent信息同步需求-20260430",
+        "xwbgdlqw/bx54drri"
+      ]
+    }
+  }
+}

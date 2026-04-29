@@ -77,7 +77,7 @@
       "name": "日报-9:30检查昨日+推送Todo",
       "enabled": true,
       "createdAtMs": 1777301612906,
-      "updatedAtMs": 1777430232709,
+      "updatedAtMs": 1777430750418,
       "schedule": {
         "kind": "cron",
         "expr": "30 1 * * *",
@@ -88,7 +88,7 @@
       "wakeMode": "now",
       "payload": {
         "kind": "agentTurn",
-        "message": "执行日报skill：9:30检查模式。先读skills/daily-review/SKILL.md了解完整流程，然后按以下步骤：\n\n1. 从复盘日历表获取昨日记录，读取昨日复盘云文档\n2. 重新采集昨日数据，比对新增/遗漏\n3. 执行操作：\n   - 低风险（新增文档/链接、格式修复、会议文档更新）→ 直接修，完成后文本通知\n   - 高风险（删项目等）→ 执行后以卡片通知用户\n4. 完成后，提取昨日复盘文档中\"✅ 明日Todo\"列表\n5. 发送通知（文本总结+Todo卡片）\n\n**今日Todo卡片格式（interactive）：**\n用 feishu_im_user_message 发送，content：\n{\"config\":{\"wide_screen_mode\":true},\"header\":{\"title\":{\"tag\":\"plain_text\",\"content\":\"🦞 今日重点Todo | {日期}\"},\"template\":\"blue\"},\"elements\":[{\"tag\":\"markdown\",\"content\":\"**1.** Todo项1\\n**2.** Todo项2\\n...\"},{\"tag\":\"hr\"},{\"tag\":\"markdown\",\"content\":\"📎 昨日会议:\\n{会议链接列表}\"},{\"tag\":\"action\",\"actions\":[{\"tag\":\"button\",\"text\":{\"tag\":\"plain_text\",\"content\":\"补充Todo\"},\"url\":\"https://applink.feishu.cn/client/todo/\",\"type\":\"primary\"}]}]}\n\n规则：\n- Todo列表从昨日复盘\"✅ 明日Todo\"提取，保持原编号\n- 如有会议文档链接，在卡片中列出\n- 用户回复此卡片可以增加/修改todo\n- 低风险操作通知简洁：1句话总结+Todo卡片\n- 高风险操作单独发一张卡片说明",
+        "message": "执行日报skill：9:30检查模式。先读skills/daily-review/SKILL.md了解完整流程，然后按以下步骤：\n\n1. 从复盘日历表获取昨日记录，读取昨日复盘云文档，获取doc_id和链接\n2. 重新采集昨日数据，比对新增/遗漏\n3. 执行操作：\n   - 低风险（新增文档/链接、格式修复、会议文档更新）→ 直接修，完成后文本通知\n   - 高风险（删项目等）→ 执行后以卡片通知用户\n4. 完成后，提取昨日复盘文档中\"✅ 明日Todo\"列表\n5. 发送通知（文本总结+Todo卡片）\n\n**今日Todo卡片格式（interactive）：**\n发送策略：优先用 feishu_im_user_message 以用户身份发interactive卡片；如失败（未授权）→ 降级为 message(action=send) 以bot身份发interactive卡片。\n\n卡片content：\n{\"config\":{\"wide_screen_mode\":true},\"header\":{\"title\":{\"tag\":\"plain_text\",\"content\":\"🦞 今日重点Todo | {日期}\"},\"template\":\"blue\"},\"elements\":[{\"tag\":\"markdown\",\"content\":\"**1.** Todo项1\\n**2.** Todo项2\\n...\"},{\"tag\":\"hr\"},{\"tag\":\"markdown\",\"content\":\"📎 昨日复盘: [完整复盘]({昨日复盘doc链接})\\n📎 昨日会议:\\n{会议链接列表}\"},{\"tag\":\"note\",\"elements\":[{\"tag\":\"plain_text\",\"content\":\"💡 回复此消息可补充或修改今日todo\"}]}]}\n\n⚠️ 不设\"补充Todo\"按钮（applink跳转不稳定），改为底部提示文字引导用户回复消息补充todo\n\n规则：\n- Todo列表从昨日复盘\"✅ 明日Todo\"提取，保持原编号\n- 昨日复盘文档链接必须带上\n- 如有会议文档链接，在卡片中列出\n- 用户回复此消息可增加/修改todo\n- 低风险操作通知简洁：1句话总结+Todo卡片\n- 高风险操作单独发一张卡片说明\n- 发送失败时自动降级为bot身份发message",
         "timeoutSeconds": 300
       },
       "delivery": {
@@ -98,10 +98,10 @@
       },
       "state": {
         "nextRunAtMs": 1777512653196,
-        "lastRunAtMs": 1777430151768,
+        "lastRunAtMs": 1777430668610,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 80941,
+        "lastDurationMs": 81808,
         "lastDelivered": true,
         "lastDeliveryStatus": "delivered",
         "consecutiveErrors": 0
@@ -111,13 +111,13 @@
       "id": "a717d1e5-dc5d-45c7-9859-a7b20597616d",
       "agentId": "main",
       "sessionKey": "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
-      "name": "日报-18:00主跑",
+      "name": "日报-18:20主跑",
       "enabled": true,
       "createdAtMs": 1777301612927,
-      "updatedAtMs": 1777371104736,
+      "updatedAtMs": 1777435693194,
       "schedule": {
         "kind": "cron",
-        "expr": "0 10 * * *",
+        "expr": "20 10 * * *",
         "tz": "UTC",
         "staggerMs": 900000
       },
@@ -134,7 +134,7 @@
         "channel": "feishu"
       },
       "state": {
-        "nextRunAtMs": 1777457201086,
+        "nextRunAtMs": 1777458401086,
         "lastRunAtMs": 1777370825418,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
@@ -180,6 +180,36 @@
         "lastDelivered": true,
         "lastDeliveryStatus": "delivered",
         "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "b748d6df-1ddf-4b94-9fe3-7e201a5ede85",
+      "agentId": "main",
+      "sessionKey": "agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "name": "周报-周五22:00主跑",
+      "enabled": true,
+      "createdAtMs": 1777435789888,
+      "updatedAtMs": 1777435789888,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 14 * * 5",
+        "tz": "UTC",
+        "staggerMs": 900000
+      },
+      "sessionTarget": "session:agent:main:feishu:direct:ou_09a66f8f740a74d20369671da437aa06",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "执行周报skill：周五22:00主跑模式。先读skills/daily-review/weekly-review/SKILL.md了解完整流程，然后执行Step0-5生成本周周报。覆盖周一~周五的日报。不发澄清卡片，直接用采集数据生成。完成后通知用户。",
+        "timeoutSeconds": 600
+      },
+      "delivery": {
+        "mode": "announce",
+        "to": "ou_09a66f8f740a74d20369671da437aa06",
+        "channel": "feishu"
+      },
+      "state": {
+        "nextRunAtMs": 1777644761961
       }
     }
   ]

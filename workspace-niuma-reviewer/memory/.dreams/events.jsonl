@@ -1,0 +1,2 @@
+{"type":"memory.recall.recorded","timestamp":"2026-04-29T06:32:20.284Z","query":"信息同步 通知 同步需求","resultCount":1,"results":[{"path":"memory/2026-04-27.md","startLine":106,"endLine":123,"score":0.8191644405611598}]}
+{"type":"memory.recall.recorded","timestamp":"2026-04-29T06:36:37.135Z","query":"信息同步 需求","resultCount":1,"results":[{"path":"memory/2026-04-27.md","startLine":106,"endLine":123,"score":0.8191644405611598}]}
